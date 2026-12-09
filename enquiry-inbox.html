@@ -33,8 +33,8 @@ function showLogin(){ $('loginPanel').classList.remove('hidden');$('appPanel').c
 async function verifyDeveloper(){
  const {data:{session},error}=await client.auth.getSession();
  if(error||!session){showLogin();return false;}
- const {data,isError}=await client.rpc('is_platform_developer');
- if(isError||data!==true){await client.auth.signOut();showLogin();say('loginStatus','This account is not authorised for the developer inbox.','err');return false;}
+ const {data,error:roleError}=await client.rpc('is_platform_developer');
+ if(roleError||data!==true){await client.auth.signOut();showLogin();say('loginStatus','This account is not authorised for the developer inbox.','err');return false;}
  showApp();await loadRows();return true;
 }
 async function loadRows(){
