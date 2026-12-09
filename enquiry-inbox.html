@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#07111f">
+<title>Developer Enquiry Inbox | Koroma Leone Tech</title>
+<style>
+:root{color-scheme:dark;--bg:#07111f;--panel:#101e31;--panel2:#152840;--line:#2a3b52;--text:#f3f6fb;--muted:#a9b8ca;--gold:#f4b544;--green:#42c99a;--red:#ff8f8f}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#2a281d 0,transparent 34rem),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{width:min(1180px,calc(100% - 30px));margin:36px auto}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:25px}.brand{font-weight:850;letter-spacing:-.02em}.brand span{color:var(--gold)}.sub{color:var(--muted);font-size:.9rem}.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:22px;box-shadow:0 18px 45px #0004}.login{max-width:430px;margin:8vh auto}.h{margin:0 0 7px;font-size:1.45rem}.field{margin:14px 0}.field label{display:block;color:var(--muted);font-size:.85rem;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#091626;color:var(--text);font:inherit}.btn{border:1px solid transparent;border-radius:10px;padding:10px 15px;background:var(--gold);color:#142033;font-weight:800;cursor:pointer}.btn.secondary{background:transparent;border-color:var(--line);color:var(--text)}.btn:disabled{opacity:.6;cursor:wait}.status{min-height:24px;color:var(--muted);font-size:.88rem}.status.err{color:var(--red)}.status.ok{color:var(--green)}.hidden{display:none!important}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0}.toolbar input,.toolbar select{padding:10px;border:1px solid var(--line);border-radius:9px;background:#091626;color:var(--text);font:inherit}.toolbar input{flex:1;min-width:180px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.stat{padding:15px;border:1px solid var(--line);border-radius:12px;background:#0b1929}.stat b{display:block;font-size:1.5rem;color:var(--gold)}.stat small{color:var(--muted)}.list{display:grid;gap:12px}.item{border:1px solid var(--line);border-radius:13px;padding:16px;background:#0b1929}.itemhead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.item h3{margin:0 0 3px;font-size:1.02rem}.meta{color:var(--muted);font-size:.83rem;overflow-wrap:anywhere}.pill{display:inline-block;padding:3px 9px;border-radius:99px;background:#23354b;color:#dce8f6;font-size:.75rem}.details{margin:12px 0;color:#e2eaf4;white-space:pre-wrap;overflow-wrap:anywhere}.editgrid{display:grid;grid-template-columns:180px 1fr auto;gap:10px;align-items:end}.editgrid .field{margin:0}.empty{padding:35px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}.small{font-size:.78rem;color:var(--muted)}@media(max-width:700px){.wrap{margin:20px auto}.panel{padding:16px}.stats{grid-template-columns:repeat(2,1fr)}.itemhead{display:block}.itemhead .pill{margin-top:8px}.editgrid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.top button{align-self:flex-end}}
+</style>
+</head>
+<body><main class="wrap">
+<div class="top"><div><div class="brand"><span>KL</span> Koroma Leone Tech</div><div class="sub">Private developer console · Enquiry management</div></div><button id="signOut" class="btn secondary hidden">Sign out</button></div>
+<section id="loginPanel" class="panel login"><h1 class="h">Developer sign in</h1><p class="sub">This inbox is restricted to the authorised platform developer account.</p>
+<form id="loginForm"><div class="field"><label for="email">Developer email</label><input id="email" type="email" autocomplete="username" required value="koromaalhajiabu0@gmail.com"></div><div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div><button id="loginBtn" class="btn" type="submit">Sign in securely</button><p id="loginStatus" class="status" role="status"></p></form></section>
+<section id="appPanel" class="hidden"><div class="panel"><div class="itemhead"><div><h1 class="h">Website enquiries</h1><div class="sub">Review incoming project requests and update their progress.</div></div><button id="refresh" class="btn secondary">Refresh</button></div>
+<div class="stats"><div class="stat"><b id="countAll">0</b><small>Total enquiries</small></div><div class="stat"><b id="countNew">0</b><small>New</small></div><div class="stat"><b id="countProgress">0</b><small>In progress</small></div><div class="stat"><b id="countClosed">0</b><small>Closed</small></div></div>
+<div class="toolbar"><input id="search" type="search" placeholder="Search name, email, organisation or message"><select id="filter"><option value="All">All statuses</option><option>New</option><option>Contacted</option><option>In Progress</option><option>Closed</option></select><button id="export" class="btn secondary">Export CSV</button></div>
+<p id="appStatus" class="status" role="status"></p><div id="items" class="list"><div class="empty">Loading enquiries…</div></div><p class="small">Customer submissions are private. Internal notes are visible only in this developer inbox.</p></div></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(()=>{
+const URL='https://nclncqlgnxnijlumznnt.supabase.co';
+const KEY='sb_publishable_iPIsAysPnlvPCAoqntoNRg_dKcSZxKX';
+const $=id=>document.getElementById(id);
+const client=window.supabase.createClient(URL,KEY);
+let rows=[];
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const say=(id,msg,type='')=>{const el=$(id);el.textContent=msg;el.className='status '+type};
+function showApp(){ $('loginPanel').classList.add('hidden');$('appPanel').classList.remove('hidden');$('signOut').classList.remove('hidden');}
+function showLogin(){ $('loginPanel').classList.remove('hidden');$('appPanel').classList.add('hidden');$('signOut').classList.add('hidden');}
+async function verifyDeveloper(){
+ const {data:{session},error}=await client.auth.getSession();
+ if(error||!session){showLogin();return false;}
+ const {data,isError}=await client.rpc('is_platform_developer');
+ if(isError||data!==true){await client.auth.signOut();showLogin();say('loginStatus','This account is not authorised for the developer inbox.','err');return false;}
+ showApp();await loadRows();return true;
+}
+async function loadRows(){
+ say('appStatus','Loading enquiries…');
+ const {data,error}=await client.from('website_enquiries').select('id,full_name,organisation,email,phone,interest,message,source,status,internal_notes,created_at,updated_at').order('created_at',{ascending:false}).limit(500);
+ if(error){say('appStatus','Could not load enquiries: '+error.message,'err');return;}
+ rows=data||[];render();say('appStatus',rows.length+' enquiry record(s) loaded.','ok');
+}
+function render(){
+ const q=$('search').value.trim().toLowerCase(),filter=$('filter').value;
+ $('countAll').textContent=rows.length;$('countNew').textContent=rows.filter(x=>x.status==='New').length;$('countProgress').textContent=rows.filter(x=>x.status==='In Progress').length;$('countClosed').textContent=rows.filter(x=>x.status==='Closed').length;
+ const shown=rows.filter(x=>(filter==='All'||x.status===filter)&&[x.full_name,x.organisation,x.email,x.phone,x.interest,x.message].join(' ').toLowerCase().includes(q));
+ if(!shown.length){$('items').innerHTML='<div class="empty">No matching enquiries.</div>';return;}
+ $('items').innerHTML=shown.map(x=>'<article class="item" data-id="'+esc(x.id)+'"><div class="itemhead"><div><h3>'+esc(x.full_name)+'</h3><div class="meta">'+esc(x.email)+(x.phone?' · '+esc(x.phone):'')+(x.organisation?' · '+esc(x.organisation):'')+'</div><div class="meta">'+esc(new Date(x.created_at).toLocaleString())+' · '+esc(x.interest)+'</div></div><span class="pill">'+esc(x.status)+'</span></div>'+(x.message?'<p class="details">'+esc(x.message)+'</p>':'')+'<div class="editgrid"><div class="field"><label>Status</label><select class="rowStatus"><option'+(x.status==='New'?' selected':'')+'>New</option><option'+(x.status==='Contacted'?' selected':'')+'>Contacted</option><option'+(x.status==='In Progress'?' selected':'')+'>In Progress</option><option'+(x.status==='Closed'?' selected':'')+'>Closed</option></select></div><div class="field"><label>Internal notes</label><input class="rowNotes" maxlength="2000" value="'+esc(x.internal_notes||'')+'" placeholder="Private follow-up notes"></div><button class="btn saveRow">Save</button></div></article>').join('');
+}
+async function saveRow(button){
+ const card=button.closest('[data-id]'),id=card.dataset.id;
+ button.disabled=true;button.textContent='Saving…';
+ const status=card.querySelector('.rowStatus').value,internal_notes=card.querySelector('.rowNotes').value.trim()||null;
+ const {error}=await client.from('website_enquiries').update({status,internal_notes,updated_at:new Date().toISOString()}).eq('id',id);
+ button.disabled=false;button.textContent='Save';
+ if(error){say('appStatus','Save failed: '+error.message,'err');return;}
+ const row=rows.find(x=>x.id===id);if(row){row.status=status;row.internal_notes=internal_notes;row.updated_at=new Date().toISOString();}
+ render();say('appStatus','Enquiry updated.','ok');
+}
+function csv(){
+ const cols=['created_at','full_name','organisation','email','phone','interest','message','status','internal_notes'];
+ const quote=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const text=[cols.join(','),...rows.map(r=>cols.map(k=>quote(r[k])).join(','))].join('\r\n');
+ const blob=new Blob([text],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='koroma-leone-tech-enquiries.csv';a.click();URL.revokeObjectURL(url);
+}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginBtn').disabled=true;say('loginStatus','Signing in…');const {error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});$('loginBtn').disabled=false;if(error){say('loginStatus','Sign-in failed: '+error.message,'err');return;}await verifyDeveloper();});
+$('signOut').addEventListener('click',async()=>{await client.auth.signOut();rows=[];showLogin();say('loginStatus','You have signed out.');});
+$('refresh').addEventListener('click',loadRows);$('search').addEventListener('input',render);$('filter').addEventListener('change',render);$('export').addEventListener('click',csv);
+$('items').addEventListener('click',e=>{const b=e.target.closest('.saveRow');if(b)saveRow(b);});
+client.auth.onAuthStateChange((_event,session)=>{if(!session)showLogin();});
+verifyDeveloper().catch(e=>{showLogin();say('loginStatus','Could not verify access: '+e.message,'err');});
+})();
+</script></body></html>
