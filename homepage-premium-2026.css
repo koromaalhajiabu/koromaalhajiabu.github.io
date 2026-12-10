@@ -169,3 +169,65 @@ h2{color:#112f45;letter-spacing:-.055em}
  html{scroll-behavior:auto}
  .klt-reveal,.product-card,.solution,.principle,.contact-option{transition:none}
 }
+
+/* Accessibility and cascade correction: this stylesheet is loaded after legacy inline theme layers. */
+:root{color-scheme:light!important}
+html,body{color:#102334!important;background:#f4f7f5!important}
+body{-webkit-font-smoothing:antialiased!important}
+.klt-reveal{opacity:1!important;visibility:visible!important;transform:none!important}
+h1,h2,h3,h4,h5,h6{color:#112f45!important}
+p,li,dt,dd,blockquote{color:#40586a}
+.hero{background:linear-gradient(135deg,#fff 0%,#eff7f2 58%,#edf4f8 100%)!important}
+.hero h1{color:#102b40!important}
+.hero .gradient-text{-webkit-text-fill-color:transparent!important;background:linear-gradient(100deg,#087d55 0%,#123f68 90%)!important;-webkit-background-clip:text!important;background-clip:text!important}
+.hero-copy,.hero-note{color:#425b6d!important}
+.eyebrow{color:#075e42!important;background:#e7f5ee!important;border-color:#c8e9d8!important}
+.showcase{background:linear-gradient(145deg,#153b55,#0d263a)!important}
+.showcase-top,.showcase-brand{color:#fff!important}
+.preview-label{color:#f7dba7!important}
+.mockup{background:#f7faf9!important;color:#183044!important}
+.mock-sidebar{background:#112b3b!important;color:#e7f0f3!important}
+.mock-logo{color:#fff!important}.mock-nav span{color:#c2d2db!important}.mock-nav span.active{color:#8de5bf!important}
+.mock-main,.mock-title,.mock-chart-head{color:#17394a!important}
+.mock-sub,.mock-stat small{color:#536b78!important}.mock-stat b{color:#17394a!important}.mock-row{color:#425b6b!important}
+.preview-disclaimer{color:#d4e0e6!important}
+.trust-strip{background:#fff!important}.trust-item{color:#344d5e!important}
+.kicker{color:#087d55!important}
+.section-heading p,.contact-copy p,.demo-copy p{color:#526777!important}
+.product-card,.solution,.principle,.process-step,.demo-board,.form-card,.contact-option,.faq-list details{color:#102334!important;background:#fff!important;border-color:#dce6e2!important}
+.product-card h3,.solution h3,.principle h3,.process-step h3,.demo-panel h3,.form-card h3,.faq-list summary{color:#16364d!important}
+.product-card p,.solution p,.principle p,.process-step p,.product-points,.demo-list div,.demo-panel p,.demo-warning,.contact-option small,.form-intro,.faq-list details p{color:#526777!important}
+.product-number{color:#526b7c!important}
+.product-icon,.solution-icon,.trust-icon,.contact-option .ico{color:#087d55!important;background:#e8f5ee!important}
+.pill{color:#075e42!important;background:#e8f5ee!important;border-color:#cde8d9!important}
+.demo-tab{color:#344d5e!important;background:#f5f8f7!important;border-color:#dce6e2!important}
+.demo-tab[aria-selected="true"]{color:#fff!important;background:#087d55!important;border-color:#087d55!important}
+.demo-metrics .metric{background:#f3f7f5!important;border-color:#e0e9e5!important}
+.metric small{color:#526777!important}.metric strong{color:#16364d!important}
+.demo-line{color:#344d5e!important;background:#f3f7f5!important}.demo-line span:last-child{color:#087d55!important}
+.about-band{background:linear-gradient(115deg,#103c55 0%,#0c684b 100%)!important}
+.about-band h2,.about-band h3,.about-band p,.about-band .about-point{color:#fff!important}
+.about-band .about-copy p{color:#e0ecef!important}.about-band .kicker{color:#b9edcf!important}
+.about-point{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.2)!important}.about-point b{color:#b9edcf!important}
+.contact-option strong{color:#16364d!important}
+.field label{color:#344d5e!important}
+.field input,.field select,.field textarea{color:#18364a!important;background:#f8faf9!important;border:1px solid #d4e0da!important}
+.field input::placeholder,.field textarea::placeholder{color:#647987!important;opacity:1!important}
+.field select option{color:#18364a!important;background:#fff!important}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#087d55!important;box-shadow:0 0 0 3px rgba(8,125,85,.12)!important}
+.fine-print{color:#526777!important}.status.ok{color:#087d55!important}.status.err{color:#b42318!important}
+.faq-list details{background:#fff!important}.faq-list summary{color:#16364d!important}.faq-list details p{color:#526777!important}
+.final-cta{color:#fff!important;background:linear-gradient(120deg,#103c55,#087d55)!important}
+.final-cta h2,.final-cta p{color:#fff!important}
+.site-footer{color:#dce8ed!important;background:#0b1c2a!important}
+.site-footer h3,.site-footer p,.site-footer a,.footer-bottom{color:#dce8ed!important}
+.site-footer .footer-brand p,.site-footer .footer-col a{color:#bdcbd3!important}
+.btn-primary{color:#fff!important;background:linear-gradient(120deg,#087d55,#0b9b69)!important}
+.btn-gold{color:#172b3a!important;background:#e9b45d!important}
+.btn-outline{color:#102334!important;background:#fff!important;border-color:#cbd9d3!important}
+.about-band .btn-outline,.final-cta .btn-outline{color:#fff!important;background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.4)!important}
+.nav-links a{color:#425869!important}.nav-links a:hover,.nav-links a.klt-current{color:#087d55!important}
+.menu-toggle{color:#102334!important;background:#f4f8f6!important;border-color:#dce6e2!important}
+:focus-visible{outline:3px solid #9a681d!important;outline-offset:3px!important}
+@media(max-width:800px){.nav-links{background:#fff!important;border-color:#dce6e2!important}.nav-links li a{color:#344d5e!important;border-color:#e5ece8!important}}
+@media(prefers-reduced-motion:reduce){.klt-reveal{transition:none!important}}
