@@ -1,0 +1,171 @@
+/* Koroma Leone Tech — public homepage visual system refresh, December 2026.
+   Additive presentation layer only. Existing content, links, forms and integrations remain intact. */
+:root{
+ --klt-paper:#f4f7f5;--klt-white:#ffffff;--klt-ink:#102334;--klt-muted:#526777;
+ --klt-green:#087d55;--klt-green-bright:#12a875;--klt-blue:#123f68;--klt-gold:#d6a34a;
+ --klt-border:#dce6e2;--klt-shadow:0 22px 60px rgba(16,35,52,.09);
+}
+html{background:var(--klt-paper);scroll-behavior:smooth}
+body{
+ color:var(--klt-ink);
+ background:var(--klt-paper);
+ font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+.wrap{width:min(1200px,calc(100% - 48px))}
+.site-header{
+ background:rgba(255,255,255,.94);border-bottom:1px solid rgba(16,35,52,.09);
+ box-shadow:0 8px 28px rgba(16,35,52,.045);backdrop-filter:blur(18px)
+}
+.nav{height:86px}
+.brand{color:var(--klt-ink);font-size:1.08rem;letter-spacing:-.035em}
+.brand-mark{
+ width:48px;height:48px;border-radius:15px;color:#fff;
+ background:linear-gradient(145deg,var(--klt-green),var(--klt-blue));
+ box-shadow:0 8px 22px rgba(8,125,85,.2)
+}
+.nav-links{gap:clamp(15px,2.1vw,29px)}
+.nav-links a{color:#425869;font-weight:680}
+.nav-links a:hover,.nav-links a.klt-current{color:var(--klt-green)}
+.menu-toggle{color:var(--klt-ink);background:#f4f8f6;border-color:var(--klt-border)}
+.btn{border-radius:12px;font-weight:760;box-shadow:none}
+.btn-primary{
+ color:#fff;background:linear-gradient(120deg,#087d55,#0b9b69);
+ box-shadow:0 9px 22px rgba(8,125,85,.18)
+}
+.btn-primary:hover{background:#066b49}
+.btn-gold{background:var(--klt-gold);color:#172b3a}
+.btn-outline{color:var(--klt-ink);background:#fff;border-color:#cbd9d3}
+.btn-outline:hover{background:#f1f7f4;border-color:var(--klt-green)}
+.hero{
+ padding:clamp(68px,8vw,112px) 0 88px;
+ background:
+  radial-gradient(ellipse at 84% 14%,rgba(18,63,104,.11),transparent 34rem),
+  radial-gradient(ellipse at 7% 4%,rgba(8,125,85,.13),transparent 32rem),
+  linear-gradient(135deg,#fff 0%,#f0f7f3 58%,#edf4f8 100%);
+ border-bottom:1px solid #e0e9e5
+}
+.hero:before{
+ opacity:.38;background-image:linear-gradient(rgba(18,63,104,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(18,63,104,.045) 1px,transparent 1px);
+ mask-image:linear-gradient(90deg,transparent,#000 70%)
+}
+.hero:after{border-color:rgba(8,125,85,.13);box-shadow:0 0 0 34px rgba(8,125,85,.025),0 0 0 70px rgba(18,63,104,.018)}
+.hero-grid{gap:clamp(34px,5vw,72px)}
+.eyebrow{color:#075e42;background:#e7f5ee;border-color:#c8e9d8;letter-spacing:.055em}
+.eyebrow:before{background:var(--klt-green);box-shadow:0 0 0 5px rgba(8,125,85,.1)}
+h1{color:#102b40;font-size:clamp(3rem,5.8vw,5.2rem);letter-spacing:-.072em;line-height:1.01}
+.gradient-text{
+ background:linear-gradient(100deg,#087d55 0%,#123f68 85%);
+ -webkit-background-clip:text;background-clip:text;color:transparent
+}
+.hero-copy{color:#526777;font-size:clamp(1rem,1.25vw,1.12rem);line-height:1.85}
+.hero-note{color:#536b78}
+.hero-note i{background:var(--klt-green)}
+.showcase{
+ background:linear-gradient(145deg,#153b55,#0d263a);
+ border:1px solid rgba(18,63,104,.16);box-shadow:0 30px 75px rgba(16,35,52,.2),0 0 0 8px rgba(18,63,104,.035)
+}
+.showcase-top{color:#fff}
+.showcase-brand{color:#fff}
+.preview-label{color:#f7dba7;border-color:rgba(247,219,167,.3)}
+.mockup{background:#f7faf9;box-shadow:0 16px 38px rgba(0,0,0,.17)}
+.trust-strip{background:#fff;border-color:var(--klt-border)}
+.trust-item{color:#344d5e}
+.trust-icon{background:#e8f5ee;color:var(--klt-green);border:1px solid #d5eadf}
+section{padding:clamp(68px,7vw,98px) 0}
+.section-heading{margin-bottom:48px}
+.kicker{color:var(--klt-green);letter-spacing:.16em}
+h2{color:#112f45;letter-spacing:-.055em}
+.section-heading p{color:var(--klt-muted)}
+.product-card,.solution,.principle,.process-step,.form-card,.demo-board,.contact-option,.about-point{
+ color:var(--klt-ink);background:#fff;border-color:var(--klt-border);box-shadow:0 12px 35px rgba(16,35,52,.055)
+}
+.product-card{border-radius:22px}
+.product-card:after{border-color:rgba(8,125,85,.12)}
+.product-card.featured{
+ background:linear-gradient(145deg,#fff 0%,#eff8f3 100%);border-color:#b8dfcb
+}
+.product-number{color:#668091}
+.product-card h3,.solution h3,.process-step h3,.principle h3{color:#16364d}
+.product-card p,.solution p,.process-step p,.principle p{color:#526777}
+.product-points{color:#344d5e}
+.product-points li:before{color:var(--klt-green)}
+.product-icon,.solution-icon{
+ color:var(--klt-green);background:#e8f5ee;border-color:#d5eadf
+}
+.pill{color:#075e42;background:#e8f5ee;border-color:#cde8d9}
+.section-dark{
+ color:var(--klt-ink);
+ background:linear-gradient(180deg,#eaf2f4 0%,#f4f7f5 100%);
+ border-color:#dce6e2
+}
+.demo-copy p,.demo-list div{color:#526777}
+.demo-list b{color:#fff;background:var(--klt-green)}
+.demo-board{background:#fff;border-radius:24px;box-shadow:var(--klt-shadow)}
+.demo-tab{color:#425869;background:#f5f8f7;border-color:#dce6e2}
+.demo-tab[aria-selected="true"]{color:#fff;background:var(--klt-green);border-color:var(--klt-green)}
+.demo-panel h3{color:#16364d}
+.demo-panel p,.demo-warning{color:#607482}
+.demo-metrics .metric{background:#f3f7f5;border-color:#e0e9e5}
+.metric small{color:#657a87}.metric strong{color:#16364d}
+.demo-line{color:#344d5e;background:#f3f7f5}
+.demo-line span:last-child{color:var(--klt-green)}
+.solution{border-radius:19px;transition:transform .2s,box-shadow .2s,border-color .2s}
+.solution:hover,.principle:hover{transform:translateY(-4px);border-color:#b8dfcb;box-shadow:var(--klt-shadow)}
+.process-step{border-top:3px solid var(--klt-green);border-radius:0 0 15px 15px}
+.process-step b{color:#a87520}
+.about-band{
+ color:#fff;background:linear-gradient(115deg,#103c55 0%,#0c684b 100%);
+ border-color:rgba(255,255,255,.12)
+}
+.about-copy h2{color:#fff}
+.about-copy p{color:#d5e4e9}
+.about-band .kicker{color:#a9e6ca}
+.about-band .btn-outline{color:#fff;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.35)}
+.about-point{color:#fff;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);box-shadow:none}
+.about-point b{color:#b9edcf}
+.contact-copy p{color:var(--klt-muted)}
+.contact-option{color:var(--klt-ink);text-decoration:none}
+.contact-option small{color:#637987}
+.contact-option .ico{color:var(--klt-green);background:#e8f5ee}
+.form-card{background:#fff;border-radius:22px;box-shadow:var(--klt-shadow)}
+.form-card h3{color:#16364d}
+.form-intro{color:#637987}
+.field label{color:#344d5e}
+.field input,.field select,.field textarea{color:#18364a;background:#f8faf9;border:1px solid #d4e0da}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--klt-green);box-shadow:0 0 0 3px rgba(8,125,85,.1)}
+.faq-list details{color:#16364d;background:#fff;border-color:var(--klt-border)}
+.faq-list summary{color:#16364d}
+.faq-list details p{color:#526777}
+.final-cta{color:#fff;background:linear-gradient(120deg,#103c55,#087d55);box-shadow:var(--klt-shadow)}
+.final-cta h2,.final-cta p{color:#fff}
+.site-footer{color:#dce8ed;background:#0b1c2a}
+.site-footer a{color:#dce8ed}
+.floating-contact{background:linear-gradient(135deg,#10a875,#087d55);box-shadow:0 12px 30px rgba(8,125,85,.3)}
+#klt-scroll-progress{background:linear-gradient(90deg,#087d55,#123f68)}
+#klt-back-top{color:#fff;background:#123f68;border:1px solid rgba(255,255,255,.15)}
+.klt-reveal{transition:opacity .55s ease,transform .55s ease}
+:focus-visible{outline-color:#b27b25}
+@media(max-width:800px){
+ .nav{height:74px}
+ .hero{padding:62px 0 58px}
+ .hero-grid{gap:35px}
+ .showcase{transform:none}
+ .trust-items{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .trust-item{justify-content:flex-start}
+}
+@media(max-width:620px){
+ .wrap{width:min(100% - 32px,1200px)}
+ section{padding:64px 0}
+ .hero{padding:48px 0 46px}
+ h1{font-size:clamp(2.65rem,11.5vw,3.65rem)}
+ .hero-copy{font-size:1rem}
+ .hero-actions .btn{width:100%}
+ .trust-items{gap:13px;padding:16px 0}
+ .trust-item{font-size:.76rem}
+ .product-card{padding:24px}
+ .final-cta{padding:40px 20px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .klt-reveal,.product-card,.solution,.principle,.contact-option{transition:none}
+}
