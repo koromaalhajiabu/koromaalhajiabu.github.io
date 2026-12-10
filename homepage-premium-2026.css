@@ -231,3 +231,60 @@ p,li,dt,dd,blockquote{color:#40586a}
 :focus-visible{outline:3px solid #9a681d!important;outline-offset:3px!important}
 @media(max-width:800px){.nav-links{background:#fff!important;border-color:#dce6e2!important}.nav-links li a{color:#344d5e!important;border-color:#e5ece8!important}}
 @media(prefers-reduced-motion:reduce){.klt-reveal{transition:none!important}}
+
+
+/* Sierra Leone identity layer — national palette with restrained, modern detailing. */
+:root{
+ --klt-flag-green:#1f9d55;
+ --klt-flag-white:#ffffff;
+ --klt-flag-blue:#1b75bb;
+ --klt-flag-gold:#c6923b;
+ --klt-green:var(--klt-flag-green);
+}
+.site-header{position:sticky;isolation:isolate}
+.site-header:before{
+ content:"";position:absolute;z-index:2;inset:0 0 auto;height:4px;
+ background:linear-gradient(90deg,var(--klt-flag-green) 0 33.333%,var(--klt-flag-white) 33.333% 66.666%,var(--klt-flag-blue) 66.666% 100%);
+ pointer-events:none
+}
+.brand-crest{filter:drop-shadow(0 5px 12px rgba(18,48,69,.12))}
+.hero{
+ background:
+  radial-gradient(ellipse at 88% 18%,rgba(27,117,187,.13),transparent 27rem),
+  radial-gradient(ellipse at 8% 88%,rgba(31,157,85,.13),transparent 30rem),
+  linear-gradient(135deg,#fff 0%,#f0f8f2 54%,#edf5fb 100%)!important
+}
+.hero:before{
+ content:"";position:absolute;z-index:0;left:0;top:0;bottom:0;width:7px;
+ background:linear-gradient(180deg,var(--klt-flag-green) 0 33.333%,#fff 33.333% 66.666%,var(--klt-flag-blue) 66.666% 100%);
+ opacity:.95
+}
+.hero:after{
+ border-color:rgba(27,117,187,.14);
+ box-shadow:0 0 0 28px rgba(31,157,85,.025),0 0 0 56px rgba(27,117,187,.02)
+}
+.hero .gradient-text{
+ background:linear-gradient(100deg,#167b45 0%,#1b75bb 100%)!important;
+ -webkit-background-clip:text!important;background-clip:text!important
+}
+.eyebrow{border-left:3px solid var(--klt-flag-green)!important}
+.trust-strip{position:relative;border-top:1px solid #e1eae5}
+.trust-strip:before,.site-footer:before{
+ content:"";display:block;height:4px;
+ background:linear-gradient(90deg,#1f9d55 0 33.333%,#fff 33.333% 66.666%,#1b75bb 66.666% 100%)
+}
+.trust-icon,.product-icon,.solution-icon{color:#176caa!important}
+.btn-primary{background:linear-gradient(110deg,#16864a,#1b75bb)!important}
+.btn-primary:hover{background:linear-gradient(110deg,#116d3b,#155f99)!important}
+.kicker{display:inline-flex;align-items:center;gap:9px}
+.kicker:before{content:"";width:22px;height:3px;border-radius:3px;background:linear-gradient(90deg,#1f9d55 0 50%,#1b75bb 50% 100%)}
+.product-card,.solution,.principle{border-top:3px solid rgba(31,157,85,.55)!important}
+.product-card:nth-child(even),.solution:nth-child(even){border-top-color:rgba(27,117,187,.6)!important}
+.about-band{background:linear-gradient(115deg,#123d5a 0%,#12613f 100%)!important}
+.final-cta{background:linear-gradient(115deg,#123d5a 0%,#12613f 100%)!important}
+.site-footer{position:relative}
+.site-footer:before{margin-bottom:0}
+@media(max-width:620px){
+ .hero:before{width:5px}
+ .hero{background-position:center}
+}
