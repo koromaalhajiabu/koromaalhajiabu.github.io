@@ -18,14 +18,51 @@
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <script type="application/ld+json">
 {
-  "@context":"https://schema.org",
-  "@type":"SoftwareCompany",
-  "name":"Koroma Leone Tech",
-  "url":"https://koromaalhajiabu.github.io/",
-  "email":"koromaalhajiabu0@gmail.com",
-  "telephone":"+23275075818",
-  "areaServed":{"@type":"Country","name":"Sierra Leone"},
-  "description":"Software development, business platforms and digital workflow solutions based in Freetown, Sierra Leone."
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://koromaalhajiabu.github.io/#organization",
+      "name": "Koroma Leone Tech",
+      "url": "https://koromaalhajiabu.github.io/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://koromaalhajiabu.github.io/koroma-leone-tech-crest.svg"
+      },
+      "email": "koromaalhajiabu0@gmail.com",
+      "telephone": "+23275075818",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Sierra Leone"
+      },
+      "description": "Software development, business platforms and digital workflow solutions based in Freetown, Sierra Leone."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://koromaalhajiabu.github.io/#website",
+      "url": "https://koromaalhajiabu.github.io/",
+      "name": "Koroma Leone Tech",
+      "alternateName": "Koroma Leone Tech",
+      "publisher": {
+        "@id": "https://koromaalhajiabu.github.io/#organization"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://koromaalhajiabu.github.io/#webpage",
+      "url": "https://koromaalhajiabu.github.io/",
+      "name": "Koroma Leone Tech | Digital Systems for Real Work",
+      "description": "Koroma Leone Tech builds practical business software, digital platforms and workflow solutions for businesses and institutions in Sierra Leone.",
+      "isPartOf": {
+        "@id": "https://koromaalhajiabu.github.io/#website"
+      },
+      "about": {
+        "@id": "https://koromaalhajiabu.github.io/#organization"
+      },
+      "inLanguage": "en"
+    }
+  ]
 }
 </script>
 <style>
