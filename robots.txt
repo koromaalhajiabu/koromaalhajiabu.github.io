@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://koromaalhajiabu.github.io/sitemap.xml
