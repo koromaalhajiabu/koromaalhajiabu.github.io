@@ -315,6 +315,24 @@ section{padding:82px 0!important}
 @media(max-width:620px){section{padding:66px 0!important}.hero{padding:54px 0 48px!important}h1{font-size:clamp(2.45rem,11vw,3.6rem)!important}.hero-copy{font-size:1rem!important}.product-card{padding:24px!important}}
 @media(prefers-reduced-motion:reduce){.product-card,.solution,.btn{transition:none!important}}
 </style>
+
+<style id="klt-dynamic-experience">
+:root{scroll-behavior:smooth}
+#klt-scroll-progress{position:fixed;inset:0 auto auto 0;width:0;height:3px;z-index:9999;background:linear-gradient(90deg,#1eb53a 0%,#f8fafc 52%,#2563eb 100%);box-shadow:0 0 14px rgba(30,181,58,.45);pointer-events:none}
+.klt-reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.klt-reveal.klt-visible{opacity:1;transform:translateY(0)}
+.product-card,.solution,.process-step,.trust-item,.about-point{transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.product-card:hover,.solution:hover,.process-step:hover{transform:translateY(-7px);border-color:rgba(30,181,58,.48);box-shadow:0 22px 50px rgba(0,0,0,.28)}
+.product-card:focus-within,.solution:focus-within{outline:2px solid rgba(30,181,58,.65);outline-offset:3px}
+#klt-back-top{position:fixed;right:22px;bottom:88px;z-index:900;display:grid;place-items:center;width:44px;height:44px;border:1px solid rgba(255,255,255,.2);border-radius:50%;background:rgba(10,24,40,.9);color:#fff;font-size:20px;box-shadow:0 8px 24px rgba(0,0,0,.28);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s ease,transform .2s ease,visibility .2s}
+#klt-back-top.klt-show{opacity:1;visibility:visible;transform:translateY(0)}
+#klt-back-top:hover{background:#15803d;border-color:#30c58b}
+.nav-links a.klt-current{color:#30c58b}
+.hero .showcase{animation:klt-float 7s ease-in-out infinite}
+@keyframes klt-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media(max-width:700px){#klt-back-top{right:14px;bottom:78px}.klt-reveal{transform:translateY(14px)}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.klt-reveal{opacity:1;transform:none;transition:none}.hero .showcase{animation:none}.product-card,.solution,.process-step{transition:none}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -557,6 +575,29 @@ $("enquiryForm").addEventListener("submit",async event=>{
   status.className="status err";button.disabled=false;button.textContent="Try again";
  }
 });
+</script>
+
+<script id="klt-dynamic-experience-script">
+(()=>{
+ "use strict";
+ const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const progress=document.createElement("div");progress.id="klt-scroll-progress";progress.setAttribute("aria-hidden","true");document.body.appendChild(progress);
+ const back=document.createElement("button");back.id="klt-back-top";back.type="button";back.setAttribute("aria-label","Back to top");back.title="Back to top";back.textContent="↑";document.body.appendChild(back);
+ back.addEventListener("click",()=>window.scrollTo({top:0,behavior:reduce?"auto":"smooth"}));
+ const update=()=>{const max=document.documentElement.scrollHeight-window.innerHeight;progress.style.width=(max>0?(window.scrollY/max)*100:0)+"%";back.classList.toggle("klt-show",window.scrollY>520)};
+ window.addEventListener("scroll",update,{passive:true});window.addEventListener("resize",update);update();
+ const targets=document.querySelectorAll("main section,.product-card,.solution,.process-step,.about-point,.trust-item,.form-card");
+ targets.forEach((el,index)=>{el.classList.add("klt-reveal");el.style.transitionDelay=(index%4)*65+"ms"});
+ if(!reduce&&"IntersectionObserver" in window){
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("klt-visible");observer.unobserve(entry.target)}}),{threshold:.12,rootMargin:"0px 0px -35px 0px"});
+  targets.forEach(el=>observer.observe(el));
+ }else{targets.forEach(el=>el.classList.add("klt-visible"))}
+ const sections=[...document.querySelectorAll("main section[id]")],links=[...document.querySelectorAll(".nav-links a[href^='#']")];
+ if("IntersectionObserver" in window){
+  const activeObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){links.forEach(link=>link.classList.toggle("klt-current",link.getAttribute("href")==="#"+entry.target.id))}}),{rootMargin:"-25% 0px -65% 0px"});
+  sections.forEach(section=>activeObserver.observe(section));
+ }
+})();
 </script>
 </body>
 </html>
