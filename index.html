@@ -464,7 +464,7 @@ h2{font-size:clamp(2.2rem,4vw,3.4rem)!important;letter-spacing:-.06em!important}
 "use strict";
 const SUPABASE_URL="https://nclncqlgnxnijlumznnt.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iPIsAysPnlvPCAoqntoNRg_dKcSZxKX";
-const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
 const $=id=>document.getElementById(id);
 $("year").textContent=new Date().getFullYear();
 const menu=$("menuToggle"),nav=$("navLinks");
