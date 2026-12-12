@@ -1,10 +1,12 @@
 "use strict";
-const CACHE_NAME = "koroma-leone-tech-site-v2";
+const CACHE_NAME = "koroma-leone-tech-site-v3";
 const CORE_ASSETS = [
   "/",
   "/index.html",
   "/site.webmanifest",
   "/pwa-icon.svg",
+  "/pwa-icon-192.png",
+  "/pwa-icon-512.png",
   "/icon.svg",
   "/main-site-refinement.css",
   "/homepage-premium-2026.css",
