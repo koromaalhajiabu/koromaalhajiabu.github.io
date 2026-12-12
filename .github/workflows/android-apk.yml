@@ -2,6 +2,9 @@ name: Build Koroma Leone Tech Android App
 
 on:
   push:
+    paths:
+      - "android-app/**"
+      - ".github/workflows/android-apk.yml"
   workflow_dispatch:
 
 permissions:
