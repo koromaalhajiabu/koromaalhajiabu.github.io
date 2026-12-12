@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#091726">
+<meta name="description" content="Local diagnostics for Koroma Leone Tech PWA installation, browser support and offline readiness.">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="manifest" href="./site.webmanifest">
+<title>PWA Health Centre | Koroma Leone Tech</title>
+<style>
+:root{color-scheme:dark;--bg:#091726;--panel:#10283a;--panel2:#132f43;--ink:#f3f7fa;--muted:#a9bac6;--green:#30c58b;--gold:#f1bd61;--line:rgba(207,225,236,.14);--red:#ff8585}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0,rgba(48,197,139,.12),transparent 35rem),var(--bg);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{width:min(980px,calc(100% - 32px));margin:auto}header{border-bottom:1px solid var(--line);background:rgba(8,24,38,.92)}.top{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:850;text-decoration:none;letter-spacing:-.02em}.top a:last-child,.btn{display:inline-flex;align-items:center;justify-content:center;padding:9px 14px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;font-weight:750;background:transparent}.hero{padding:42px 0 24px}.eyebrow{color:#9be6c5;font-size:.73rem;font-weight:850;letter-spacing:.14em;text-transform:uppercase}h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;letter-spacing:-.05em;margin:10px 0}.lead{max-width:760px;color:var(--muted);margin:0}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}.tile,.check{border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,var(--panel2),var(--panel));padding:17px}.tile small{display:block;color:var(--muted);font-size:.76rem}.tile strong{display:block;font-size:1.12rem;margin-top:4px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:25px 0 12px}.section-head h2{font-size:1.15rem;margin:0}.section-head p{font-size:.8rem;color:var(--muted);margin:0}.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.check{display:flex;align-items:flex-start;gap:12px;min-height:104px}.dot{width:11px;height:11px;flex:0 0 11px;border-radius:50%;margin-top:7px;background:#8da0ad}.dot.pass{background:var(--green);box-shadow:0 0 0 4px rgba(48,197,139,.12)}.dot.warn{background:var(--gold);box-shadow:0 0 0 4px rgba(241,189,97,.12)}.dot.fail{background:var(--red);box-shadow:0 0 0 4px rgba(255,133,133,.12)}.check strong{display:block;font-size:.92rem}.check p{color:var(--muted);font-size:.81rem;margin:3px 0 0;overflow-wrap:anywhere}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.primary{background:var(--green);border-color:var(--green);color:#062217}.report{white-space:pre-wrap;overflow-wrap:anywhere;background:#07131f;border:1px solid var(--line);border-radius:12px;padding:15px;color:#c8d7df;font:12px/1.6 ui-monospace,monospace;max-height:260px;overflow:auto}.notice{border-left:3px solid var(--gold);background:rgba(241,189,97,.07);padding:13px 16px;border-radius:0 10px 10px 0;color:#c7d2d9;font-size:.86rem;margin:20px 0 30px}footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:.78rem}
+@media(max-width:650px){.summary{grid-template-columns:1fr}.checks{grid-template-columns:1fr}.top{min-height:62px}.section-head{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="wrap top"><a class="brand" href="./index.html">Koroma Leone Tech</a><a href="./install-help.html">Installation help</a></div></header>
+<main class="wrap">
+<div class="hero"><span class="eyebrow">Device-side diagnostic</span><h1>PWA Reliability &amp; Installation Centre</h1><p class="lead">This page checks the website's install-related resources and browser capabilities on this device. Results are generated locally; no diagnostic data is sent to Koroma Leone Tech.</p></div>
+<div class="summary" aria-live="polite">
+<div class="tile"><small>Overall readiness</small><strong id="overall">Checking…</strong></div>
+<div class="tile"><small>Browser connection</small><strong id="connection">Checking…</strong></div>
+<div class="tile"><small>App display mode</small><strong id="display">Checking…</strong></div>
+</div>
+<div class="section-head"><h2>System checks</h2><p id="checkedAt">Running checks…</p></div>
+<div class="checks" id="checks" aria-live="polite"></div>
+<div class="actions"><button class="btn primary" id="rerun" type="button">Run checks again</button><button class="btn" id="copy" type="button">Copy diagnostic report</button><a class="btn" href="./index.html">Return to website</a></div>
+<h2 style="font-size:1.05rem">Diagnostic report</h2><pre class="report" id="report">Preparing local report…</pre>
+<div class="notice"><strong>Important:</strong> a browser may create a home-screen shortcut instead of an Android WebAPK. A website cannot force the Android installation service to create a native app entry. This diagnostic can report browser signals, but it cannot inspect Google Play services or guarantee WebAPK creation.</div>
+</main>
+<footer><div class="wrap">Koroma Leone Tech · Freetown, Sierra Leone · Local checks only</div></footer>
+<script>
+"use strict";
+(() => {
+ const $ = id => document.getElementById(id);
+ let installPromptSeen = false;
+ let installedEventSeen = false;
+ window.addEventListener("beforeinstallprompt", event => { event.preventDefault(); installPromptSeen = true; renderInstallSignal(); });
+ window.addEventListener("appinstalled", () => { installedEventSeen = true; renderInstallSignal(); });
+ const results = [];
+ function add(name,state,detail){results.push({name,state,detail});}
+ function renderInstallSignal(){
+   const existing = results.findIndex(item => item.name === "Install prompt");
+   const item = {name:"Install prompt",state:installedEventSeen?"pass":installPromptSeen?"pass":"warn",detail:installedEventSeen?"The browser emitted appinstalled during this page session.":installPromptSeen?"The browser exposed beforeinstallprompt; an install prompt is available.":"No beforeinstallprompt event has been observed in this page session. The browser may still offer installation through its menu."};
+   if(existing >= 0) results[existing] = item; else results.push(item);
+   render();
+ }
+ async function resource(url, label, validate){
+   try{
+     const response = await fetch(url,{cache:"no-store"});
+     if(!response.ok){add(label,"fail","Request returned HTTP "+response.status+" for "+url);return;}
+     if(validate) await validate(response);
+     else add(label,"pass","Available at "+url);
+   }catch(error){add(label,"fail","Could not fetch "+url+" ("+(error&&error.message?error.message:"network error")+")");}
+ }
+ async function run(){
+   results.length=0;
+   $("overall").textContent="Checking…"; $("connection").textContent=navigator.onLine?"Online":"Offline";
+   const standalone = window.matchMedia("(display-mode: standalone)").matches || window.matchMedia("(display-mode: fullscreen)").matches || navigator.standalone === true;
+   $("display").textContent=standalone?"Standalone":"Browser tab";
+   add("Secure context",window.isSecureContext?"pass":"fail",window.isSecureContext?"The page is running in a secure context.":"PWA service workers require HTTPS or localhost.");
+   add("Manifest link",document.querySelector('link[rel="manifest"]')?"pass":"fail",document.querySelector('link[rel="manifest"]')?"A web app manifest link is present in this page.":"No manifest link was found.");
+   await resource("./site.webmanifest","Manifest",async response=>{
+     const manifest=await response.json();
+     const required=["name","short_name","start_url","scope","display"];
+     const missing=required.filter(key=>!manifest[key]);
+     if(missing.length){add("Manifest","warn","Manifest loaded, but required fields are missing: "+missing.join(", "));return;}
+     add("Manifest","pass","Valid JSON. Name: "+manifest.name+"; display: "+manifest.display+"; start URL: "+manifest.start_url+".");
+     const icons=Array.isArray(manifest.icons)?manifest.icons:[];
+     for(const size of ["192x192","512x512"]){
+       const icon=icons.find(item=>(item.sizes||"").split(/\s+/).includes(size));
+       if(!icon){add("Icon "+size,"fail","No "+size+" icon is declared in the manifest.");continue;}
+       await resource(new URL(icon.src,location.href).href,"Icon "+size);
+     }
+   });
+   add("Service worker support","serviceWorker" in navigator?"pass":"fail","Service workers "+("serviceWorker" in navigator?"are supported by this browser.":"are not supported by this browser."));
+   if("serviceWorker" in navigator){
+     try{
+       const registration=await navigator.serviceWorker.getRegistration("./");
+       if(registration){
+         add("Service worker registration","pass","Registered. Scope: "+registration.scope+".");
+         add("Service worker control",navigator.serviceWorker.controller?"pass":"warn",navigator.serviceWorker.controller?"This page is controlled by an active service worker.":"Registration exists, but this page is not currently controlled. Reload after activation.");
+       }else add("Service worker registration","warn","No registration was found for this website scope. Open the homepage and reload once.");
+     }catch(error){add("Service worker registration","fail","Could not inspect registration: "+(error.message||"unknown error"));}
+   }
+   if("caches" in window){
+     try{
+       const names=await caches.keys();
+       let entries=0;
+       for(const name of names){const cache=await caches.open(name);entries+=(await cache.keys()).length;}
+       add("Offline cache",entries>0?"pass":"warn",entries+" cached request(s) across "+names.length+" cache(s). This indicates stored resources, not that every feature works offline.");
+     }catch(error){add("Offline cache","warn","Cache storage could not be inspected: "+(error.message||"unknown error"));}
+   }else add("Offline cache","warn","Cache Storage is unavailable in this browser.");
+   add("Network status",navigator.onLine?"pass":"warn",navigator.onLine?"The browser reports an active network connection. This does not verify that every server is reachable.":"The browser reports that it is offline.");
+   add("App display mode",standalone?"pass":"warn",standalone?"The site is running in standalone/fullscreen display mode.":"The site is currently open in a browser tab; this does not establish whether it is installed.");
+   renderInstallSignal();
+   $("checkedAt").textContent="Last checked: "+new Date().toLocaleString();
+ }
+ function render(){
+   const host=$("checks");host.replaceChildren();
+   results.forEach(item=>{
+     const card=document.createElement("article");card.className="check";
+     const dot=document.createElement("span");dot.className="dot "+item.state;dot.setAttribute("aria-hidden","true");
+     const body=document.createElement("div");const title=document.createElement("strong");title.textContent=item.name;
+     const detail=document.createElement("p");detail.textContent=item.detail;body.append(title,detail);card.append(dot,body);host.append(card);
+   });
+   const fails=results.filter(item=>item.state==="fail").length;
+   const warns=results.filter(item=>item.state==="warn").length;
+   $("overall").textContent=fails?fails+" issue(s)":warns? "Checks complete · review notes":"Checks passed";
+   $("report").textContent=["KOROMA LEONE TECH — PWA DIAGNOSTIC REPORT","Generated: "+new Date().toISOString(),"Page: "+location.href,"Browser: "+navigator.userAgent,"Online: "+navigator.onLine,"",...results.map(item=>item.state.toUpperCase()+" | "+item.name+" | "+item.detail)].join("\n");
+ }
+ $("rerun").addEventListener("click",run);
+ $("copy").addEventListener("click",async()=>{
+   try{await navigator.clipboard.writeText($("report").textContent);$("copy").textContent="Report copied";}
+   catch(error){$("copy").textContent="Copy unavailable — select report text";}
+ });
+ window.addEventListener("online",()=>{$("connection").textContent="Online";});
+ window.addEventListener("offline",()=>{$("connection").textContent="Offline";});
+ run();
+})();
+</script>
+</body>
+</html>
