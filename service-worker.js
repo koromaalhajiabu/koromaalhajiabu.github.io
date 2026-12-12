@@ -1,5 +1,5 @@
 "use strict";
-const CACHE_NAME = "koroma-leone-tech-site-v3";
+const CACHE_NAME = "koroma-leone-tech-site-v4";
 const CORE_ASSETS = [
   "/",
   "/index.html",
