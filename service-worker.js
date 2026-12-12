@@ -1,5 +1,5 @@
 "use strict";
-const CACHE_NAME = "koroma-leone-tech-site-v4";
+const CACHE_NAME = "koroma-leone-tech-site-v5";
 const CORE_ASSETS = [
   "/",
   "/index.html",
@@ -8,6 +8,7 @@ const CORE_ASSETS = [
   "/pwa-icon-192.png",
   "/pwa-icon-512.png",
   "/icon.svg",
+  "/koroma-leone-tech-crest.svg",
   "/main-site-refinement.css",
   "/homepage-premium-2026.css",
   "/homepage-dynamic-motion.css",
@@ -17,13 +18,16 @@ const CORE_ASSETS = [
   "/sme-business-os.html",
   "/education.html",
   "/digital-academy.html",
-  "/slfa-league-app.html"
+  "/academy-admin.html",
+  "/slfa-league-app.html",
+  "/install-help.html",
+  "/offline.html"
 ];
 
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    // A missing optional page must never prevent the service worker installing.
+    // Cache core pages independently so one optional missing page cannot block install.
     await Promise.allSettled(CORE_ASSETS.map(async path => {
       const response = await fetch(path, { cache: "reload" });
       if (response.ok) await cache.put(path, response);
@@ -54,11 +58,15 @@ self.addEventListener("fetch", event => {
         const response = await fetch(request);
         if (response.ok) {
           const cache = await caches.open(CACHE_NAME);
-          cache.put(request, response.clone());
+          await cache.put(request, response.clone());
         }
         return response;
       } catch {
-        return (await caches.match(request)) || (await caches.match("/index.html"));
+        const cachedPage = await caches.match(request, { ignoreSearch: true });
+        return cachedPage ||
+          (await caches.match("/offline.html")) ||
+          (await caches.match("/index.html")) ||
+          Response.error();
       }
     })());
     return;
@@ -71,7 +79,7 @@ self.addEventListener("fetch", event => {
       const response = await fetch(request);
       if (response.ok) {
         const cache = await caches.open(CACHE_NAME);
-        cache.put(request, response.clone());
+        await cache.put(request, response.clone());
       }
       return response;
     } catch {
