@@ -1,5 +1,5 @@
 "use strict";
-const CACHE_NAME = "koroma-leone-tech-site-v6";
+const CACHE_NAME = "koroma-leone-tech-site-v7";
 const CORE_ASSETS = [
   "/",
   "/index.html",
@@ -21,6 +21,7 @@ const CORE_ASSETS = [
   "/academy-admin.html",
   "/slfa-league-app.html",
   "/install-help.html",
+  "/pwa-health.html",
   "/offline.html"
 ];
 
