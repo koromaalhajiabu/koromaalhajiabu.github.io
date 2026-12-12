@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#091726">
+<meta name="description" content="Mobile compatibility, accessibility and performance guidance for Koroma Leone Tech.">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="manifest" href="./site.webmanifest">
+<title>Mobile Experience Centre | Koroma Leone Tech</title>
+<style>
+:root{color-scheme:dark;--bg:#091726;--panel:#10283a;--panel2:#143247;--ink:#f3f7fa;--muted:#a9bac6;--green:#30c58b;--gold:#f1bd61;--line:rgba(207,225,236,.14);--scale:1}
+*{box-sizing:border-box}html{font-size:calc(16px * var(--scale));scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 85% 0,rgba(48,197,139,.12),transparent 34rem),var(--bg);color:var(--ink);font:1rem/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:env(safe-area-inset-bottom)}a{color:#9be6c5}button{font:inherit;cursor:pointer}.wrap{width:min(960px,calc(100% - 32px));margin:auto}header{border-bottom:1px solid var(--line);background:rgba(8,24,38,.94);padding-top:env(safe-area-inset-top)}.top{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:850;text-decoration:none;color:var(--ink)}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 14px;border:1px solid var(--line);border-radius:11px;color:var(--ink);text-decoration:none;font-weight:750;background:var(--panel)}.hero{padding:40px 0 22px}.eyebrow{color:#9be6c5;font-size:.75rem;font-weight:850;letter-spacing:.13em;text-transform:uppercase}h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.08;letter-spacing:-.05em;margin:10px 0}.lead{max-width:740px;color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:22px 0}.card{padding:19px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,var(--panel2),var(--panel));min-width:0}.card h2{font-size:1.08rem;margin:0 0 9px}.card p,.card li{color:var(--muted);font-size:.9rem}.card p{margin:0}.card ul{padding-left:20px;margin:8px 0 0}.metric{font-size:1.3rem;font-weight:850;overflow-wrap:anywhere}.muted{color:var(--muted);font-size:.8rem}.controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}.control{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#0a1b2a;color:var(--ink)}.status{display:inline-block;padding:4px 9px;border-radius:99px;background:rgba(48,197,139,.1);color:#9be6c5;font-size:.78rem;font-weight:800}.notice{margin:18px 0 28px;padding:14px 16px;border-left:3px solid var(--gold);background:rgba(241,189,97,.07);border-radius:0 10px 10px 0;color:#d3dce1;font-size:.87rem}footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:.78rem}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.hero{padding-top:30px}.top{min-height:62px}.card{padding:17px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap top"><a class="brand" href="./index.html">Koroma Leone Tech</a><a class="btn" href="./install-help.html">Installation help</a></div></header>
+<main class="wrap">
+<section class="hero"><span class="eyebrow">Mobile-first · Browser compatibility</span><h1>Mobile Experience Centre</h1><p class="lead">A local check of this browser's mobile capabilities, connection hints and accessibility preferences. Nothing is uploaded; the readings stay on this device.</p></section>
+<div class="grid">
+<article class="card"><h2>Device and browser</h2><div class="metric" id="device">Checking…</div><p id="browser" class="muted">Reading browser capabilities…</p></article>
+<article class="card"><h2>Connection</h2><div class="metric" id="network">Checking…</div><p id="networkDetail" class="muted">Connection hints are estimates supplied by the browser.</p></article>
+<article class="card"><h2>Screen and touch</h2><div class="metric" id="screen">Checking…</div><p id="touch" class="muted">Checking touch support…</p></article>
+<article class="card"><h2>Accessibility preferences</h2><div class="metric" id="motion">Checking…</div><p id="contrast" class="muted">Reading system display preferences…</p></article>
+<article class="card"><h2>Display comfort</h2><p>Increase text size for this page. This does not change your phone's system-wide font setting.</p><div class="controls"><button class="control" id="smaller" type="button">A− Smaller</button><button class="control" id="larger" type="button">A+ Larger</button><button class="control" id="reset" type="button">Reset</button></div><p class="muted" id="scaleLabel" aria-live="polite">Text size: 100%</p></article>
+<article class="card"><h2>Quick performance guidance</h2><ul><li>Use the latest stable version of your browser.</li><li>Keep some device storage free for browser cache.</li><li>Use a stable connection for sign-in, payments and live data.</li><li>Close unused tabs if the browser becomes slow.</li></ul></article>
+</div>
+<div class="notice"><strong>Installation distinction:</strong> this page cannot verify whether Android created a WebAPK. If Chrome says “Shortcut created”, that is not proof of a full app installation. Use Chrome's full browser window and the browser's own “Install app” option; the Android installation service ultimately controls WebAPK creation.</div>
+<div class="controls"><a class="btn" href="./pwa-health.html">Run PWA diagnostics</a><a class="btn" href="./index.html">Return to website</a><button class="btn" id="refresh" type="button">Refresh device checks</button></div>
+</main>
+<footer><div class="wrap">Koroma Leone Tech · Local device checks only</div></footer>
+<script>
+"use strict";
+(() => {
+ const $=id=>document.getElementById(id);
+ function browserName(ua){
+  if(/Edg\//.test(ua))return "Microsoft Edge";
+  if(/SamsungBrowser\//.test(ua))return "Samsung Internet";
+  if(/Firefox\//.test(ua))return "Firefox";
+  if(/CriOS\//.test(ua))return "Chrome on iOS";
+  if(/Chrome\//.test(ua))return "Google Chrome";
+  if(/Safari\//.test(ua))return "Safari";
+  return "Browser not identified";
+ }
+ function run(){
+  const ua=navigator.userAgent||"";
+  const android=/Android/i.test(ua), ios=/iPhone|iPad|iPod/i.test(ua);
+  $("device").textContent=android?"Android device":ios?"Apple mobile device":/Windows/i.test(ua)?"Windows device":/Macintosh/i.test(ua)?"Mac device":"Device detected";
+  $("browser").textContent=browserName(ua)+" · "+(navigator.language||"language unavailable");
+  $("network").textContent=navigator.onLine?"Browser reports online":"Browser reports offline";
+  const connection=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+  $("networkDetail").textContent=connection?("Connection hint: "+(connection.effectiveType||"type unavailable")+(connection.saveData?" · Data Saver enabled":"")+(connection.downlink?" · estimated "+connection.downlink+" Mbps":"")):"Detailed network quality is not exposed by this browser.";
+  $("screen").textContent=screen.width+" × "+screen.height+" CSS pixels";
+  $("touch").textContent=("ontouchstart" in window||navigator.maxTouchPoints>0)?("Touch input detected · "+(navigator.maxTouchPoints||"available")+" touch point(s)"):"No touch input reported";
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  $("motion").textContent=reduced?"Reduced motion requested":"Standard motion preference";
+  $("contrast").textContent="High contrast: "+(matchMedia("(prefers-contrast: more)").matches?"requested":"not requested")+" · Dark scheme: "+(matchMedia("(prefers-color-scheme: dark)").matches?"preferred":"not preferred");
+ }
+ let scale=1;
+ function setScale(){document.documentElement.style.setProperty("--scale",String(scale));$("scaleLabel").textContent="Text size: "+Math.round(scale*100)+"%";}
+ $("smaller").addEventListener("click",()=>{scale=Math.max(.85,+(scale-.05).toFixed(2));setScale();});
+ $("larger").addEventListener("click",()=>{scale=Math.min(1.3,+(scale+.05).toFixed(2));setScale();});
+ $("reset").addEventListener("click",()=>{scale=1;setScale();});
+ $("refresh").addEventListener("click",run);
+ window.addEventListener("online",run);window.addEventListener("offline",run);
+ run();
+})();
+</script>
+</body>
+</html>
