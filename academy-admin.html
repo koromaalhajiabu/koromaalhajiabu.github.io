@@ -168,11 +168,15 @@ async function uploadResource(ev){
  if(!file){btn.disabled=false;return;}
  if(file.size>25*1024*1024){setStatus($("resourceStatus"),"File exceeds the 25 MB storage limit.","err");btn.disabled=false;return;}
  const safeName=file.name.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z0-9._-]+/g,"-").slice(-110);
+ const extension=safeName.split(".").pop().toLowerCase();
+ const mime=file.type||({pdf:"application/pdf",zip:"application/zip",pptx:"application/vnd.openxmlformats-officedocument.presentationml.presentation",xlsx:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",csv:"text/csv",txt:"text/plain",py:"text/x-python"}[extension]||"application/octet-stream");
+ const allowedMimes=["application/pdf","application/zip","application/x-zip-compressed","application/vnd.openxmlformats-officedocument.presentationml.presentation","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet","text/csv","text/plain","text/x-python"];
+ if(!allowedMimes.includes(mime)){setStatus($("resourceStatus"),"This file type is not allowed by the Academy resource library.","err");btn.disabled=false;return;}
  const path=courseId+"/"+Date.now()+"-"+safeName;
  setStatus($("resourceStatus"),"Uploading to private course storage…");
- const {error:uploadError}=await academy.storage.from("academy-course-resources").upload(path,file,{upsert:false,contentType:file.type||"application/octet-stream"});
+ const {error:uploadError}=await academy.storage.from("academy-course-resources").upload(path,file,{upsert:false,contentType:mime});
  if(uploadError){setStatus($("resourceStatus"),uploadError.message,"err");btn.disabled=false;return;}
- const payload={business_id:BUSINESS_ID,course_id:courseId,title:$("resourceTitle").value.trim(),resource_type:$("resourceType").value,description:$("resourceDescription").value.trim(),file_name:file.name,bucket_path:path,mime_type:file.type||"application/octet-stream",file_size_bytes:file.size,is_published:$("resourcePublished").checked,created_by:state.user.id};
+ const payload={business_id:BUSINESS_ID,course_id:courseId,title:$("resourceTitle").value.trim(),resource_type:$("resourceType").value,description:$("resourceDescription").value.trim(),file_name:file.name,bucket_path:path,mime_type:mime,file_size_bytes:file.size,is_published:$("resourcePublished").checked,created_by:state.user.id};
  const {error}=await academy.from("academy_resources").insert(payload);
  if(error){await academy.storage.from("academy-course-resources").remove([path]);setStatus($("resourceStatus"),error.message,"err");btn.disabled=false;return;}
  setStatus($("resourceStatus"),"Resource uploaded and saved.","ok");ev.target.reset();await renderResourcesPanel();btn.disabled=false;
