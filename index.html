@@ -833,7 +833,7 @@ $("enquiryForm").addEventListener("submit",async event=>{
   let installPrompt = null;
   const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
 
-  const announce = (message) => {
+  const announce = (message, showHelpLink = false) => {
     let note = document.getElementById("klt-install-status");
     if (!note) {
       note = document.createElement("p");
@@ -843,7 +843,14 @@ $("enquiryForm").addEventListener("submit",async event=>{
       note.style.cssText = "position:fixed;z-index:1000;left:16px;right:16px;bottom:18px;max-width:520px;margin:auto;padding:14px 17px;border-radius:12px;background:#102b3b;color:#fff;border:1px solid rgba(48,197,139,.5);box-shadow:0 12px 35px rgba(0,0,0,.3);font-size:.9rem";
       document.body.appendChild(note);
     }
-    note.textContent = message;
+    note.replaceChildren(document.createTextNode(message));
+    if (showHelpLink) {
+      const link = document.createElement("a");
+      link.href = "./install-help.html";
+      link.textContent = "View installation instructions";
+      link.style.cssText = "display:inline-block;margin-left:8px;color:#9be6c5;font-weight:800";
+      note.appendChild(link);
+    }
   };
 
   if (installButton) {
@@ -851,34 +858,41 @@ $("enquiryForm").addEventListener("submit",async event=>{
       installButton.hidden = true;
     } else {
       installButton.hidden = false;
-      installButton.textContent = "Install app";
+      installButton.textContent = "Installation help";
+
       window.addEventListener("beforeinstallprompt", event => {
         event.preventDefault();
         installPrompt = event;
         installButton.textContent = "Install Koroma Leone Tech";
       });
+
       window.addEventListener("appinstalled", () => {
         installPrompt = null;
         installButton.hidden = true;
-        announce("Koroma Leone Tech is installed on this device.");
+        announce("Koroma Leone Tech has been installed on this device.");
       });
+
       installButton.addEventListener("click", async () => {
         if (!installPrompt) {
-          announce("To install: open this page in Google Chrome, tap the three-dot menu, then choose Install app or Add to Home screen. If the install option is not shown, reload this page and try again after the page has finished loading.");
+          window.location.href = "./install-help.html";
           return;
         }
+        const promptEvent = installPrompt;
+        installPrompt = null;
         installButton.disabled = true;
         try {
-          await installPrompt.prompt();
-          const choice = await installPrompt.userChoice;
+          await promptEvent.prompt();
+          const choice = await promptEvent.userChoice;
           if (choice && choice.outcome === "accepted") {
-            installButton.textContent = "Installing…";
+            announce("Installation was accepted. You can now open Koroma Leone Tech from your home screen.");
           } else {
-            installButton.textContent = "Install Koroma Leone Tech";
+            announce("Installation was cancelled. You can try again from the browser menu or use the installation guide.", true);
           }
-          installPrompt = null;
+          installButton.textContent = "Installation help";
         } catch (error) {
-          announce("Chrome could not open the installation prompt. Use Chrome menu and select Install app.");
+          console.warn("Koroma Leone Tech installation prompt failed:", error);
+          announce("The browser could not open its installation prompt. Use the installation guide for device-specific steps.", true);
+          installButton.textContent = "Installation help";
         } finally {
           installButton.disabled = false;
         }
@@ -892,7 +906,7 @@ $("enquiryForm").addEventListener("submit",async event=>{
         .then(registration => registration.update())
         .catch(error => {
           console.warn("Koroma Leone Tech service worker registration failed:", error);
-          announce("App installation is unavailable because offline support could not be started. Reload the website and try again.");
+          announce("Offline support could not be started. Reload the website or open the installation guide.", true);
         });
     });
   }
