@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#091726"><meta name="description" content="Local security hygiene, service availability and backup-readiness checks for Koroma Leone Tech.">
+<link rel="icon" type="image/svg+xml" href="./icon.svg"><link rel="manifest" href="./site.webmanifest">
+<title>Security & Reliability Centre | Koroma Leone Tech</title>
+<style>
+:root{color-scheme:dark;--bg:#091726;--panel:#10283a;--ink:#f3f7fa;--muted:#a9bac6;--green:#30c58b;--gold:#f1bd61;--line:rgba(207,225,236,.14)}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0,rgba(48,197,139,.12),transparent 34rem),var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}a{color:#9be6c5}.wrap{width:min(1000px,calc(100% - 32px));margin:auto}header{border-bottom:1px solid var(--line);background:#0b1c2b}.top{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:850;color:var(--ink);text-decoration:none}.btn,button{font:inherit}.btn,button{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:9px 14px;border:1px solid var(--line);border-radius:10px;background:#10283a;color:var(--ink);text-decoration:none;font-weight:750;cursor:pointer}.hero{padding:38px 0 20px}.eyebrow{color:#9be6c5;font-size:.75rem;font-weight:850;letter-spacing:.13em;text-transform:uppercase}h1{font-size:clamp(2rem,6vw,3.3rem);line-height:1.08;letter-spacing:-.05em;margin:10px 0}.lead{max-width:780px;color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:20px 0}.card{min-width:0;padding:18px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#143247,#10283a)}.card h2{font-size:1.08rem;margin:0 0 9px}.card p,.card li{color:var(--muted);font-size:.9rem}.card p{margin:0}.status{font-weight:850;color:#9be6c5}.status.warn{color:#f1bd61}.status.fail{color:#ff9a9a}.results{display:grid;gap:8px;margin-top:12px}.row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.86rem}.row:last-child{border:0}.row span:first-child{color:#c8d5dd}.row strong{text-align:right;overflow-wrap:anywhere}.actions{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0 26px}.notice{margin:15px 0;padding:14px 16px;border-left:3px solid var(--gold);background:rgba(241,189,97,.07);border-radius:0 10px 10px 0;color:#d3dce1;font-size:.87rem}label.check{display:flex;gap:10px;align-items:flex-start;margin:10px 0;color:#d3dce1;font-size:.9rem}input[type=checkbox]{width:19px;height:19px;accent-color:var(--green);flex:none;margin-top:2px}footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:.78rem}@media(max-width:650px){.grid{grid-template-columns:1fr}.top{min-height:62px}.card{padding:16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap top"><a class="brand" href="./index.html">Koroma Leone Tech</a><a class="btn" href="./support.html">Support Centre</a></div></header>
+<main class="wrap">
+<section class="hero"><span class="eyebrow">Operational assurance</span><h1>Security & Reliability Centre</h1><p class="lead">Run local website health checks, review browser-visible security hygiene, inventory loaded third-party scripts and prepare a repeatable backup checklist. This page does not access private accounts or send diagnostic data to a server.</p></section>
+<div class="actions"><button id="run" type="button">Run checks</button><button id="export" type="button">Export report</button><a class="btn" href="./pwa-health.html">PWA diagnostics</a><a class="btn" href="./mobile-experience.html">Mobile checks</a></div>
+<div class="grid">
+<section class="card"><h2>Transport and browser security</h2><div id="transport" class="results" aria-live="polite"><p>Checks have not run yet.</p></div></section>
+<section class="card"><h2>Core service availability</h2><div id="services" class="results"><p>Checks have not run yet.</p></div></section>
+<section class="card"><h2>Loaded third-party scripts</h2><p>Inventory of script origins currently visible to this page. This is not a vulnerability scan or a full dependency audit.</p><div id="scripts" class="results"><p>Checks have not run yet.</p></div></section>
+<section class="card"><h2>Browser security capabilities</h2><div id="capabilities" class="results"><p>Checks have not run yet.</p></div></section>
+</div>
+<section class="card"><h2>Backup and recovery readiness</h2><p>Use this checklist during a scheduled backup review. It records your confirmations only in this browser until you export the report.</p>
+<label class="check"><input type="checkbox" data-backup="source"> Current website source is present in the GitHub repository.</label>
+<label class="check"><input type="checkbox" data-backup="database"> Supabase database backup/export has been reviewed separately.</label>
+<label class="check"><input type="checkbox" data-backup="storage"> Important uploaded files and storage objects have a recovery copy.</label>
+<label class="check"><input type="checkbox" data-backup="restore"> A restore procedure has been documented and tested.</label>
+<label class="check"><input type="checkbox" data-backup="access"> Repository and Supabase owner access has secure recovery options.</label>
+<p class="muted" id="backup-count">0 of 5 items confirmed. These checks do not create backups.</p></section>
+<div class="notice"><strong>Important hosting limitation:</strong> this site is hosted on GitHub Pages. Repository HTML and JavaScript cannot set server response headers such as Content-Security-Policy, Strict-Transport-Security, X-Frame-Options or Permissions-Policy. This page therefore does not claim those headers are enabled. Verify response headers through the hosting provider or an independent HTTP security-header test. Never place secrets or service-role keys in public website files.</div>
+<div class="notice"><strong>Scope:</strong> checks are limited to public pages and browser-exposed information. They do not test Supabase access controls, authenticate users, scan code for vulnerabilities, verify database backups, or certify compliance. A successful page response is not a security certification.</div>
+</main>
+<footer><div class="wrap">Koroma Leone Tech · Local checks · No analytics or external diagnostic upload</div></footer>
+<script>
+"use strict";
+(() => {
+ const origin=location.origin;
+ const assets=["/","/site.webmanifest","/service-worker.js","/install-help.html","/pwa-health.html","/mobile-experience.html","/privacy.html","/terms.html"];
+ let report={generatedAt:null,page:location.href,checks:[],thirdPartyScripts:[],backupChecklist:{}};
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ function add(target,label,value,state="ok"){
+  const row=document.createElement("div");row.className="row";
+  const a=document.createElement("span");a.textContent=label;
+  const b=document.createElement("strong");b.className="status"+(state==="warn"?" warn":state==="fail"?" fail":"");b.textContent=value;
+  row.append(a,b);target.append(row);report.checks.push({label,value,state});
+ }
+ async function probe(path){
+  try{const r=await fetch(path,{cache:"no-store",credentials:"same-origin"});return {path,status:r.status,ok:r.ok,type:r.headers.get("content-type")||"not supplied"};}
+  catch(e){return {path,status:null,ok:false,error:String(e)};}
+ }
+ async function run(){
+  report={generatedAt:new Date().toISOString(),page:location.href,checks:[],thirdPartyScripts:[],backupChecklist:{}};
+  const transport=document.getElementById("transport");transport.replaceChildren();
+  add(transport,"HTTPS",location.protocol==="https:"?"Active":"Not using HTTPS",location.protocol==="https:"?"ok":"fail");
+  add(transport,"Secure context",window.isSecureContext?"Browser reports secure context":"Not a secure context",window.isSecureContext?"ok":"fail");
+  add(transport,"Mixed-content resource evidence",performance.getEntriesByType("resource").some(e=>e.name.startsWith("http://"))?"HTTP resource observed":"No HTTP resource observed",performance.getEntriesByType("resource").some(e=>e.name.startsWith("http://"))?"warn":"ok");
+  add(transport,"Content Security Policy meta tag",document.querySelector('meta[http-equiv="Content-Security-Policy"]')?"Meta policy tag present; server policy still needs verification":"No meta policy tag detected; server headers need separate verification","warn");
+  const services=document.getElementById("services");services.replaceChildren();
+  for(const path of assets){const result=await probe(path);add(services,path,result.ok?"HTTP "+result.status:"Unavailable"+(result.status?" · HTTP "+result.status:""),result.ok?"ok":"fail");}
+  const scripts=document.getElementById("scripts");scripts.replaceChildren();
+  const origins=[...new Set([...document.scripts].filter(s=>s.src).map(s=>{try{return new URL(s.src).origin}catch{return "unresolved"}}))];
+  report.thirdPartyScripts=origins.filter(o=>o!==origin);
+  add(scripts,"Script elements",String(document.scripts.length));
+  add(scripts,"First-party script origin",origin);
+  add(scripts,"Third-party script origins",report.thirdPartyScripts.length?report.thirdPartyScripts.join(", "):"None detected",report.thirdPartyScripts.length?"warn":"ok");
+  const caps=document.getElementById("capabilities");caps.replaceChildren();
+  add(caps,"Service worker API","serviceWorker" in navigator?"Supported":"Not supported","serviceWorker" in navigator?"ok":"warn");
+  add(caps,"Subtle crypto API",!!(crypto&&crypto.subtle)?"Available in this context":"Unavailable","crypto" in window&&!!crypto.subtle?"ok":"warn");
+  add(caps,"Cookie access",navigator.cookieEnabled?"Browser cookies enabled":"Browser cookies disabled",navigator.cookieEnabled?"ok":"warn");
+  add(caps,"Do Not Track",navigator.doNotTrack||"Not specified");
+  add(caps,"Third-party dependency vulnerability scan","Not performed","warn");
+  updateBackup();
+ }
+ function updateBackup(){
+  const boxes=[...document.querySelectorAll("[data-backup]")];const done=boxes.filter(x=>x.checked).length;
+  document.getElementById("backup-count").textContent=done+" of "+boxes.length+" items confirmed. These checks do not create backups.";
+  report.backupChecklist=Object.fromEntries(boxes.map(x=>[x.dataset.backup,x.checked]));
+ }
+ document.querySelectorAll("[data-backup]").forEach(x=>x.addEventListener("change",updateBackup));
+ document.getElementById("run").addEventListener("click",run);
+ document.getElementById("export").addEventListener("click",()=>{
+  updateBackup();const blob=new Blob([JSON.stringify(report,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="koroma-leone-tech-reliability-report.json";a.click();URL.revokeObjectURL(url);
+ });
+ run();
+})();
+</script>
+</body>
+</html>
