@@ -25,6 +25,27 @@ jobs:
         with:
           gradle-version: "8.9"
 
+      - name: Restore stable Android debug signing key
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: koroma-leone-tech-android-debug-key-v1-${{ runner.os }}
+
+      - name: Create debug signing key when cache is empty
+        run: |
+          mkdir -p "$HOME/.android"
+          if [ ! -f "$HOME/.android/debug.keystore" ]; then
+            keytool -genkeypair -v \
+              -keystore "$HOME/.android/debug.keystore" \
+              -storepass android \
+              -alias androiddebugkey \
+              -keypass android \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
+
       - name: Build Android APK
         working-directory: android-app
         run: gradle --no-daemon clean assembleDebug
