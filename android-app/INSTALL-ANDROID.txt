@@ -1,0 +1,5 @@
+Koroma Leone Tech Android installer build.
+
+Android compatibility: Android 6.0 and later.
+Package: com.koromaleonetech.official
+Build type: debug-signed APK for direct testing.
