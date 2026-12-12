@@ -1,6 +1,8 @@
 package com.koromaleonetech.official
 
+import android.app.Activity
 import android.content.Intent
+import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
 import android.webkit.WebChromeClient
@@ -8,20 +10,17 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import androidx.activity.ComponentActivity
-import androidx.activity.OnBackPressedCallback
 
-class MainActivity : ComponentActivity() {
+class MainActivity : Activity() {
     private lateinit var webView: WebView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        window.statusBarColor = android.graphics.Color.rgb(6, 21, 34)
-        window.navigationBarColor = android.graphics.Color.rgb(6, 21, 34)
-        window.decorView.systemUiVisibility = 0
+        window.statusBarColor = Color.rgb(6, 21, 34)
+        window.navigationBarColor = Color.rgb(6, 21, 34)
 
         webView = WebView(this)
-        webView.setBackgroundColor(android.graphics.Color.rgb(6, 21, 34))
+        webView.setBackgroundColor(Color.rgb(6, 21, 34))
         webView.settings.apply {
             javaScriptEnabled = true
             domStorageEnabled = true
@@ -36,7 +35,7 @@ class MainActivity : ComponentActivity() {
         webView.webChromeClient = WebChromeClient()
         webView.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
-                val uri = request.url
+                val uri: Uri = request.url
                 if (uri.scheme == "https" && uri.host == "koromaalhajiabu.github.io") return false
                 if (uri.scheme == "http" || uri.scheme == "https" || uri.scheme == "mailto" || uri.scheme == "tel") {
                     return try {
@@ -53,12 +52,11 @@ class MainActivity : ComponentActivity() {
         } else {
             webView.restoreState(savedInstanceState)
         }
+    }
 
-        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
-            override fun handleOnBackPressed() {
-                if (webView.canGoBack()) webView.goBack() else finish()
-            }
-        })
+    @Deprecated("Deprecated in Android API 33; retained for Android 10 compatibility")
+    override fun onBackPressed() {
+        if (::webView.isInitialized && webView.canGoBack()) webView.goBack() else super.onBackPressed()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -67,7 +65,7 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onDestroy() {
-        webView.destroy()
+        if (::webView.isInitialized) webView.destroy()
         super.onDestroy()
     }
 }
