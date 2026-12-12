@@ -184,3 +184,67 @@ section{background:#f3f7fa!important}
  .product-card,.solution{transition:none!important}
  .product-card:hover,.solution:hover{transform:none!important}
 }
+
+/* Focused visibility correction: About Koroma Leone Tech */
+#about.about-band{
+ display:block!important;position:relative!important;isolation:isolate!important;
+ padding:clamp(68px,8vw,100px) 0!important;overflow:hidden!important;
+ background:linear-gradient(125deg,#e5f4ea 0%,#f8fbfd 52%,#e4f0f8 100%)!important;
+ border-top:1px solid #c8dfd1!important;border-bottom:1px solid #c8dceb!important;
+}
+#about.about-band:before{
+ content:"";position:absolute;z-index:-1;left:0;top:0;bottom:0;width:8px;
+ background:linear-gradient(180deg,#087b43 0 33.333%,#fff 33.333% 66.666%,#07549a 66.666% 100%);
+}
+#about .about-grid{
+ display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)!important;
+ gap:clamp(28px,5vw,68px)!important;align-items:center!important;
+}
+#about .about-copy{max-width:650px!important;min-width:0}
+#about .about-copy .kicker{
+ display:inline-flex!important;align-items:center!important;gap:9px!important;
+ padding:8px 13px!important;border-radius:999px!important;
+ background:#d7efe0!important;border:1px solid #b5ddc4!important;
+ color:#075f35!important;font-size:.78rem!important;font-weight:850!important;
+ letter-spacing:.12em!important;text-transform:uppercase!important;
+}
+#about .about-copy h2{
+ display:block!important;color:#092f4e!important;
+ font-size:clamp(2.15rem,4.2vw,3.45rem)!important;
+ line-height:1.08!important;letter-spacing:-.055em!important;
+ font-weight:850!important;margin:20px 0 19px!important;
+ max-width:620px!important;text-wrap:balance!important;
+}
+#about .about-copy p{
+ color:#38566d!important;font-size:1.02rem!important;
+ line-height:1.85!important;margin:0 0 16px!important;
+}
+#about .about-copy .btn-outline{
+ display:inline-flex!important;margin-top:12px!important;
+ background:#07549a!important;color:#fff!important;border:1px solid #07549a!important;
+}
+#about .about-copy .btn-outline:hover{background:#063d70!important;color:#fff!important}
+#about .about-points{display:grid!important;gap:13px!important;min-width:0}
+#about .about-point{
+ display:flex!important;align-items:center!important;gap:16px!important;
+ min-height:76px!important;padding:18px 20px!important;
+ background:#fff!important;border:1px solid #d2e2eb!important;
+ border-left:4px solid #087b43!important;border-radius:15px!important;
+ color:#294c65!important;box-shadow:0 10px 26px rgba(7,47,83,.07)!important;
+ font-size:.96rem!important;line-height:1.55!important;
+}
+#about .about-point b{
+ display:grid!important;place-items:center!important;flex:0 0 39px!important;
+ width:39px!important;height:39px!important;border-radius:12px!important;
+ background:#e4f4ea!important;color:#087b43!important;font-size:.95rem!important;
+}
+@media(max-width:800px){
+ #about.about-band{padding:58px 0!important}
+ #about .about-grid{grid-template-columns:1fr!important;gap:27px!important}
+ #about .about-copy h2{font-size:clamp(2rem,8.5vw,2.8rem)!important}
+ #about .about-point{min-height:68px!important;padding:15px!important}
+}
+@media(max-width:480px){
+ #about .about-copy p{font-size:.96rem!important}
+ #about .about-point{font-size:.9rem!important;gap:12px!important}
+}
