@@ -472,7 +472,7 @@ body{color:var(--klt-text);-webkit-font-smoothing:antialiased}
    </ul>
   </nav>
   <div class="nav-actions">
-   <button class="btn btn-outline btn-small" id="installAppBtn" type="button" hidden>Install app</button>
+   <button class="btn btn-primary btn-small" id="installAppBtn" type="button">Install app</button>
    <a class="btn btn-outline btn-small" href="https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/" target="_blank" rel="noopener noreferrer">Sign in</a>
    <a class="btn btn-primary btn-small" href="https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/" target="_blank" rel="noopener noreferrer">Get started <span aria-hidden="true">↗</span></a>
   </div>
@@ -847,36 +847,38 @@ $("enquiryForm").addEventListener("submit",async event=>{
   };
 
   if (installButton) {
-    // Do not present a home-screen shortcut action as an app installation.
-    installButton.hidden = true;
     if (standalone) {
       installButton.hidden = true;
     } else {
+      installButton.hidden = false;
+      installButton.textContent = "Install app";
       window.addEventListener("beforeinstallprompt", event => {
         event.preventDefault();
         installPrompt = event;
-        installButton.hidden = false;
         installButton.textContent = "Install Koroma Leone Tech";
       });
       window.addEventListener("appinstalled", () => {
         installPrompt = null;
         installButton.hidden = true;
-        announce("Koroma Leone Tech is installed as an app on this device.");
+        announce("Koroma Leone Tech is installed on this device.");
       });
       installButton.addEventListener("click", async () => {
         if (!installPrompt) {
-          announce("Chrome has not offered the app-install prompt yet. Open this website in Chrome, reload it once, then check Chrome menu for “Install app” (not “Add to Home screen”).");
+          announce("To install: open this page in Google Chrome, tap the three-dot menu, then choose Install app or Add to Home screen. If the install option is not shown, reload this page and try again after the page has finished loading.");
           return;
         }
         installButton.disabled = true;
         try {
           await installPrompt.prompt();
           const choice = await installPrompt.userChoice;
-          if (choice && choice.outcome === "accepted") installButton.textContent = "Installing…";
-          else installButton.textContent = "Install Koroma Leone Tech";
+          if (choice && choice.outcome === "accepted") {
+            installButton.textContent = "Installing…";
+          } else {
+            installButton.textContent = "Install Koroma Leone Tech";
+          }
           installPrompt = null;
         } catch (error) {
-          announce("The native installation prompt could not be opened. Check Chrome menu for “Install app”.");
+          announce("Chrome could not open the installation prompt. Use Chrome menu and select Install app.");
         } finally {
           installButton.disabled = false;
         }
@@ -888,7 +890,10 @@ $("enquiryForm").addEventListener("submit",async event=>{
     window.addEventListener("load", () => {
       navigator.serviceWorker.register("/service-worker.js", {scope:"/"})
         .then(registration => registration.update())
-        .catch(error => console.warn("Koroma Leone Tech service worker registration failed:", error));
+        .catch(error => {
+          console.warn("Koroma Leone Tech service worker registration failed:", error);
+          announce("App installation is unavailable because offline support could not be started. Reload the website and try again.");
+        });
     });
   }
 })();
