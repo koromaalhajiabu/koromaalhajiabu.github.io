@@ -16,6 +16,11 @@
 <meta name="twitter:card" content="summary">
 <title>Koroma Leone Tech | Digital Systems for Real Work</title>
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="manifest" href="./site.webmanifest">
+<link rel="apple-touch-icon" href="./icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Koroma Leone Tech">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -464,6 +469,7 @@ body{color:var(--klt-text);-webkit-font-smoothing:antialiased}
    </ul>
   </nav>
   <div class="nav-actions">
+   <button class="btn btn-outline btn-small" id="installAppBtn" type="button" hidden>Install app</button>
    <a class="btn btn-outline btn-small" href="https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/" target="_blank" rel="noopener noreferrer">Sign in</a>
    <a class="btn btn-primary btn-small" href="https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/" target="_blank" rel="noopener noreferrer">Get started <span aria-hidden="true">↗</span></a>
   </div>
@@ -816,5 +822,64 @@ $("enquiryForm").addEventListener("submit",async event=>{
   }
 })();
 </script>
+
+<script id="klt-pwa-install">
+(() => {
+  "use strict";
+  const installButton = document.getElementById("installAppBtn");
+  if (!installButton) return;
+  let installPrompt = null;
+  const announce = (message) => {
+    let note = document.getElementById("klt-install-status");
+    if (!note) {
+      note = document.createElement("p");
+      note.id = "klt-install-status";
+      note.setAttribute("role", "status");
+      note.setAttribute("aria-live", "polite");
+      note.style.cssText = "position:fixed;z-index:1000;left:16px;right:16px;bottom:18px;max-width:520px;margin:auto;padding:14px 17px;border-radius:12px;background:#102b3b;color:#fff;border:1px solid rgba(48,197,139,.5);box-shadow:0 12px 35px rgba(0,0,0,.3);font-size:.9rem";
+      document.body.appendChild(note);
+    }
+    note.textContent = message;
+  };
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    installPrompt = event;
+    installButton.hidden = false;
+    installButton.textContent = "Install app";
+  });
+  window.addEventListener("appinstalled", () => {
+    installPrompt = null;
+    installButton.hidden = true;
+    announce("Koroma Leone Tech has been installed on this device.");
+  });
+  installButton.hidden = false;
+  installButton.addEventListener("click", async () => {
+    if (!installPrompt) {
+      announce("To install: open your browser menu and choose “Install app” or “Add to Home screen”. If that option is not shown, reload the website after it has loaded over a secure connection.");
+      return;
+    }
+    installButton.disabled = true;
+    try {
+      await installPrompt.prompt();
+      const choice = await installPrompt.userChoice;
+      if (choice && choice.outcome === "accepted") installButton.textContent = "Installing…";
+      else installButton.textContent = "Install app";
+      installPrompt = null;
+    } catch (error) {
+      announce("The installation prompt could not be opened. Use your browser menu and select “Install app” or “Add to Home screen”.");
+    } finally {
+      installButton.disabled = false;
+    }
+  });
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./service-worker.js", {scope:"./"})
+        .then(() => console.info("Koroma Leone Tech offline support is ready."))
+        .catch(error => console.warn("Service worker registration failed:", error));
+    });
+  }
+})();
+</script>
+
 </body>
 </html>
