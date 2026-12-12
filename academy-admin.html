@@ -131,10 +131,9 @@ async function renderLessonsPanel(){
  $("resetLesson").addEventListener("click",()=>{$("lessonId").value="";$("lessonTitle").value="";$("lessonContent").value="";$("lessonVideo").value="";$("lessonResource").value="";$("lessonPublished").checked=false;});
  $("lessonList").addEventListener("click",async ev=>{
   const edit=ev.target.closest("[data-edit-lesson]");if(edit){const l=data.find(x=>x.id===edit.dataset.editLesson);$("lessonId").value=l.id;$("lessonTitle").value=l.title;$("lessonOrder").value=l.lesson_order;$("lessonType").value=l.content_type;$("lessonContent").value=l.content;$("lessonVideo").value=l.video_url||"";$("lessonResource").value=l.resource_url||"";$("lessonPublished").checked=l.is_published;return;}
-  const tog=ev.target.closest("[data-toggle-lesson]");if(tog){const {error}=await academy.from("academy_lessons").update({is_published:to gValue(tog.dataset.value),updated_at:new Date().toISOString()}).eq("id",tog.dataset.toggleLesson).eq("business_id",BUSINESS_ID);if(error){notify(error.message,"err");return;}renderLessonsPanel();}
+  const tog=ev.target.closest("[data-toggle-lesson]");if(tog){const {error}=await academy.from("academy_lessons").update({is_published:tog.dataset.value==="true",updated_at:new Date().toISOString()}).eq("id",tog.dataset.toggleLesson).eq("business_id",BUSINESS_ID);if(error){notify(error.message,"err");return;}renderLessonsPanel();}
  });
 }
-function to gValue(v){return v==="true";}
 async function saveLesson(e){
  e.preventDefault();const id=$("lessonId").value;const payload={business_id:BUSINESS_ID,course_id:$("lessonCourse").value,title:$("lessonTitle").value.trim(),lesson_order:Number($("lessonOrder").value),content_type:$("lessonType").value,content:$("lessonContent").value,video_url:$("lessonVideo").value.trim()||null,resource_url:$("lessonResource").value.trim()||null,is_published:$("lessonPublished").checked,updated_at:new Date().toISOString()};
  if(!id)payload.created_by=state.user.id;
@@ -199,7 +198,10 @@ async function addQuestion(ev){
  ev.preventDefault();const quizId=$("questionQuiz").value;if(!quizId){notify("Create a quiz first.","err");return;}
  const options=[$("option0").value.trim(),$("option1").value.trim(),$("option2").value.trim(),$("option3").value.trim()].filter(Boolean);
  const correct=Number($("correctOption").value);if(correct>=options.length){notify("Select a correct option that has been entered.","err");return;}
- const {data,error}=await academy.from("academy_quiz_questions").insert({business_id:BUSINESS_ID,quiz_id:quizId,question_text:$("questionText").value.trim(),options,question_order:1}).select("id").single();
+ const {data:lastQuestion,error:lastError}=await academy.from("academy_quiz_questions").select("question_order").eq("business_id",BUSINESS_ID).eq("quiz_id",quizId).order("question_order",{ascending:false}).limit(1).maybeSingle();
+ if(lastError){notify(lastError.message,"err");return;}
+ const nextOrder=(lastQuestion?.question_order||0)+1;
+ const {data,error}=await academy.from("academy_quiz_questions").insert({business_id:BUSINESS_ID,quiz_id:quizId,question_text:$("questionText").value.trim(),options,question_order:nextOrder}).select("id").single();
  if(error){notify(error.message,"err");return;}
  const {error:keyError}=await academy.from("academy_quiz_answer_keys").insert({question_id:data.id,business_id:BUSINESS_ID,correct_option:correct,explanation:$("questionExplanation").value.trim()});
  if(keyError){await academy.from("academy_quiz_questions").delete().eq("id",data.id).eq("business_id",BUSINESS_ID);notify("Question was not saved because its private answer key could not be stored: "+keyError.message,"err");return;}
