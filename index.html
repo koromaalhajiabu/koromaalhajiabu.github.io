@@ -831,8 +831,8 @@ $("enquiryForm").addEventListener("submit",async event=>{
   "use strict";
   const installButton = document.getElementById("installAppBtn");
   let installPrompt = null;
-  const nativeInstallAvailable = typeof navigator.install === "function";
-  const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  const standalone = window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true;
 
   const announce = (message, showHelpLink = false) => {
     let note = document.getElementById("klt-install-status");
@@ -859,12 +859,13 @@ $("enquiryForm").addEventListener("submit",async event=>{
       installButton.hidden = true;
     } else {
       installButton.hidden = false;
-      installButton.textContent = nativeInstallAvailable ? "Install Koroma Leone Tech" : "Installation help";
+      installButton.textContent = "Install app";
 
+      // This is the standards-based Chromium installation event.
       window.addEventListener("beforeinstallprompt", event => {
         event.preventDefault();
         installPrompt = event;
-        if (!nativeInstallAvailable) installButton.textContent = "Install Koroma Leone Tech";
+        installButton.textContent = "Install Koroma Leone Tech";
       });
 
       window.addEventListener("appinstalled", () => {
@@ -874,31 +875,25 @@ $("enquiryForm").addEventListener("submit",async event=>{
       });
 
       installButton.addEventListener("click", async () => {
-        if (!nativeInstallAvailable && !installPrompt) {
-          window.location.href = "./install-help.html";
+        if (!installPrompt) {
+          announce("Open Chrome's three-dot menu and select Install app. Add to Home screen may create only a shortcut.", true);
           return;
         }
+
         const promptEvent = installPrompt;
         installPrompt = null;
         installButton.disabled = true;
         try {
-          if (nativeInstallAvailable) {
-            await navigator.install();
-            announce("The browser completed the installation request. Check your home screen or app launcher.");
+          await promptEvent.prompt();
+          const choice = await promptEvent.userChoice;
+          if (choice && choice.outcome === "accepted") {
+            announce("Installation accepted. Open Koroma Leone Tech from your app drawer or home screen.");
           } else {
-            await promptEvent.prompt();
-            const choice = await promptEvent.userChoice;
-            if (choice && choice.outcome === "accepted") {
-              announce("Installation was accepted. You can now open Koroma Leone Tech from your home screen.");
-            } else {
-              announce("Installation was cancelled. You can try again from the browser menu or use the installation guide.", true);
-            }
+            announce("Installation was cancelled. You can try again from Chrome's menu.", true);
           }
-          installButton.textContent = "Installation help";
         } catch (error) {
           console.warn("Koroma Leone Tech installation prompt failed:", error);
-          announce("The browser could not open its installation prompt. Use the installation guide for device-specific steps.", true);
-          installButton.textContent = "Installation help";
+          announce("The browser could not open its installation prompt. Use Chrome's menu or the installation guide.", true);
         } finally {
           installButton.disabled = false;
         }
@@ -908,7 +903,7 @@ $("enquiryForm").addEventListener("submit",async event=>{
 
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/service-worker.js", {scope:"/"})
+      navigator.serviceWorker.register("./service-worker.js")
         .then(registration => registration.update())
         .catch(error => {
           console.warn("Koroma Leone Tech service worker registration failed:", error);
