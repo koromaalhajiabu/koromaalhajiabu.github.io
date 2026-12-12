@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1b2a">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Koroma Leone Tech Digital Academy administration. Manage courses, lessons, enrolments, assessments, resources and learning sessions.">
+<title>Digital Academy Administration | Koroma Leone Tech</title>
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<style>
+:root{color-scheme:dark;--bg:#081725;--panel:#10283a;--panel2:#143448;--ink:#f3f7f8;--muted:#aebec9;--line:rgba(211,229,239,.14);--green:#32c78f;--green2:#9be7c5;--gold:#f0bd66;--red:#ff9d9d;--radius:17px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit}button,input,textarea,select{font:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.wrap{width:min(1240px,calc(100% - 34px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(6,18,30,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:850}.brand img{width:40px;height:40px}.nav-right{display:flex;gap:8px;align-items:center}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 12px;border:1px solid transparent;border-radius:9px;text-decoration:none;font-size:.8rem;font-weight:780}.primary{background:var(--green);color:#052218}.outline{border-color:var(--line);background:rgba(255,255,255,.03);color:var(--ink)}.gold{background:var(--gold);color:#1c2934}.danger{background:rgba(240,90,90,.1);border:1px solid rgba(240,90,90,.24);color:#ffb0b0}.muted{background:rgba(255,255,255,.06);border-color:var(--line);color:#d7e2e7}
+main{padding:28px 0 55px}.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin-bottom:20px}.eyebrow{color:var(--green);font-size:.68rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase}h1{font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.1;letter-spacing:-.05em;margin:7px 0}h2{font-size:1.2rem;margin:0 0 6px}h3{font-size:1rem;margin:0 0 6px}.muted-text{color:var(--muted);font-size:.82rem;line-height:1.7}
+.auth-box,.panel{padding:19px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,#112b3d,#0c1e2d)}.auth-box{max-width:560px;margin:30px auto}.field{display:grid;gap:5px;margin-bottom:11px}.field label{color:#cbd7de;font-size:.74rem;font-weight:750}.field input,.field select,.field textarea{width:100%;min-width:0;background:#081a29;color:var(--ink);border:1px solid rgba(211,229,239,.18);border-radius:8px;padding:10px}.field textarea{min-height:100px;resize:vertical}.field select option{background:#081a29}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px}.full{grid-column:1/-1}.status{min-height:20px;color:var(--muted);font-size:.78rem;margin:8px 0 0}.status.ok{color:var(--green2)}.status.err{color:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}.stat{padding:15px;border:1px solid var(--line);border-radius:13px;background:#102637}.stat small{display:block;color:#a9bbc6;font-size:.7rem}.stat strong{font-size:1.55rem;letter-spacing:-.04em}.tabs{display:flex;gap:7px;flex-wrap:wrap;padding:0 0 12px;border-bottom:1px solid var(--line);margin:15px 0}.tab{padding:8px 11px;border-radius:9px;border:1px solid var(--line);background:transparent;color:#c9d6dd;font-size:.78rem;font-weight:780}.tab[aria-selected=true]{background:var(--green);border-color:var(--green);color:#052218}.layout{display:grid;grid-template-columns:.82fr 1.18fr;gap:14px;align-items:start}.form-panel{padding:17px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025)}.list{display:grid;gap:9px}.item{padding:13px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.025)}.item strong{display:block;font-size:.85rem}.item small{display:block;color:#a6b8c4;font-size:.7rem;margin-top:3px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.pill{display:inline-flex;padding:4px 8px;border-radius:99px;border:1px solid rgba(50,199,143,.22);background:rgba(50,199,143,.08);color:#a7eacc;font-size:.64rem;font-weight:800}.pill.goldtag{border-color:rgba(240,189,102,.25);background:rgba(240,189,102,.07);color:#f3d7a2}.pill.redtag{border-color:rgba(255,130,130,.25);background:rgba(255,130,130,.07);color:#ffb3b3}.empty{padding:22px;border:1px dashed var(--line);border-radius:12px;text-align:center;color:var(--muted);font-size:.82rem}.note{border-left:3px solid var(--gold);padding:10px 12px;background:rgba(240,189,102,.06);color:#c7d3da;border-radius:0 9px 9px 0;font-size:.75rem;line-height:1.65;margin:12px 0}.check{display:flex;align-items:center;gap:8px;color:#cbd7dd;font-size:.77rem;margin:8px 0}.check input{width:auto}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.wrap{width:calc(100% - 26px)}.hero{display:block}.grid2{grid-template-columns:1fr}.full{grid-column:auto}.nav{height:62px}.brand span{font-size:.8rem}.nav-right{gap:5px}.nav-right .outline{display:none}.stats{gap:7px}.stat{padding:11px}.stat strong{font-size:1.25rem}.panel,.auth-box{padding:14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="./digital-academy.html"><img src="./koroma-leone-tech-crest.svg" alt=""><span>KOROMA LEONE TECH / ACADEMY ADMIN</span></a><div class="nav-right"><a class="btn outline" href="./digital-academy.html">Student platform ↗</a><a class="btn outline" href="./education.html">Education Hub</a><button id="signOut" class="btn danger hidden" type="button">Sign out</button></div></div></header>
+<main class="wrap">
+ <div class="hero"><div><span class="eyebrow">Private administration</span><h1>Digital Academy control centre</h1><p class="muted-text">Manage the separate Digital Academy's course catalogue, learning content, student enrolments and assessments. Database permissions are checked against your signed-in business role.</p></div></div>
+ <section id="loginPanel" class="auth-box">
+  <h2>Administrator sign in</h2><p class="muted-text">Use the existing Koroma Leone Tech owner or an authorised Academy administrator account.</p>
+  <form id="loginForm"><div class="field"><label for="adminEmail">Email address</label><input id="adminEmail" type="email" autocomplete="username" required></div><div class="field"><label for="adminPassword">Password</label><input id="adminPassword" type="password" autocomplete="current-password" required></div><button class="btn primary" type="submit">Sign in to administration</button><p id="loginStatus" class="status" aria-live="polite"></p></form>
+ </section>
+ <section id="adminApp" class="hidden">
+  <div class="row"><div><h2 id="adminName">Administrator</h2><p id="adminEmailText" class="muted-text"></p></div><span class="pill">ROLE VERIFIED</span></div>
+  <div class="stats"><div class="stat"><small>Courses</small><strong id="statCourses">0</strong></div><div class="stat"><small>Published courses</small><strong id="statPublished">0</strong></div><div class="stat"><small>Enrolment requests</small><strong id="statEnrollments">0</strong></div><div class="stat"><small>Awaiting payment review</small><strong id="statPending">0</strong></div></div>
+  <div class="note">Only publish a course after its teaching materials and assessments have been reviewed. Course level labels are for supplementary learning support; do not describe these courses as accredited degrees or university awards without a verified awarding partnership.</div>
+  <nav class="tabs" id="adminTabs" aria-label="Academy administration sections">
+   <button class="tab" data-panel="courses" aria-selected="true">Courses</button>
+   <button class="tab" data-panel="lessons" aria-selected="false">Lessons</button>
+   <button class="tab" data-panel="enrollments" aria-selected="false">Enrolments</button>
+   <button class="tab" data-panel="resources" aria-selected="false">Resources</button>
+   <button class="tab" data-panel="quizzes" aria-selected="false">Quizzes</button>
+   <button class="tab" data-panel="assignments" aria-selected="false">Assignments</button>
+   <button class="tab" data-panel="sessions" aria-selected="false">Live sessions</button>
+  </nav>
+  <div id="panelBody" class="panel"></div>
+  <p id="globalStatus" class="status" role="status" aria-live="polite"></p>
+ </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+"use strict";
+const SUPABASE_URL="https://nclncqlgnxnijlumznnt.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iPIsAysPnlvPCAoqntoNRg_dKcSZxKX";
+const BUSINESS_ID="50b69fb6-688c-4f28-8755-12cb5c34dc77";
+const academy=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+const $=id=>document.getElementById(id);
+const state={user:null,role:false,courses:[],enrollments:[],selectedCourse:"",selectedQuiz:"",panel:"courses"};
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function setStatus(node,msg,type){node.textContent=msg||"";node.className="status"+(type?" "+type:"");}
+function safeUrl(value){try{const u=new URL(value);return ["https:","http:"].includes(u.protocol)?u.href:"";}catch{return "";}}
+function optionCourses(selected){return state.courses.map(c=>'<option value="'+esc(c.id)+'" '+(c.id===selected?"selected":"")+'>'+esc(c.title)+'</option>').join("");}
+async function refreshAuth(){
+ const {data,error}=await academy.auth.getSession();if(error)console.error(error);
+ state.user=data?.session?.user||null;
+ if(!state.user){showLogin();return;}
+ const {data:allowed,error:roleError}=await academy.rpc("has_business_role",{p_business_id:BUSINESS_ID,p_roles:["owner","admin","manager"]});
+ if(roleError||allowed!==true){await academy.auth.signOut();setStatus($("loginStatus"),"This account does not have an authorised Academy administrator role.","err");showLogin();return;}
+ state.role=true;
+ $("loginPanel").classList.add("hidden");$("adminApp").classList.remove("hidden");$("signOut").classList.remove("hidden");
+ $("adminName").textContent=state.user.user_metadata?.full_name||"Academy administrator";$("adminEmailText").textContent=state.user.email||"";
+ await loadAdminData();await renderPanel(state.panel);
+}
+function showLogin(){$("loginPanel").classList.remove("hidden");$("adminApp").classList.add("hidden");$("signOut").classList.add("hidden");state.role=false;}
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;setStatus($("loginStatus"),"Checking account access…");try{const {error}=await academy.auth.signInWithPassword({email:$("adminEmail").value.trim(),password:$("adminPassword").value});if(error)throw error;await refreshAuth();}catch(err){setStatus($("loginStatus"),err.message||"Sign-in failed.","err");}finally{b.disabled=false;}});
+$("signOut").addEventListener("click",async()=>{await academy.auth.signOut();state.user=null;showLogin();});
+academy.auth.onAuthStateChange((_event,session)=>{const id=session?.user?.id||null;if(id!==state.user?.id)setTimeout(refreshAuth,0);});
+async function loadAdminData(){
+ const [c,e]=await Promise.all([
+  academy.from("academy_courses").select("*").eq("business_id",BUSINESS_ID).order("created_at",{ascending:false}),
+  academy.from("academy_course_enrollments").select("*").eq("business_id",BUSINESS_ID).order("requested_at",{ascending:false})
+ ]);
+ if(c.error)throw c.error;if(e.error)throw e.error;
+ state.courses=c.data||[];state.enrollments=e.data||[];
+ $("statCourses").textContent=state.courses.length;
+ $("statPublished").textContent=state.courses.filter(x=>x.status==="published").length;
+ $("statEnrollments").textContent=state.enrollments.length;
+ $("statPending").textContent=state.enrollments.filter(x=>x.enrollment_status==="pending").length;
+}
+function courseStatus(c){return c.status==="published"?"pill":c.status==="draft"?"pill goldtag":"pill redtag";}
+async function renderPanel(name){
+ state.panel=name;const body=$("panelBody");
+ if(name==="courses")renderCoursesPanel();
+ else if(name==="lessons")await renderLessonsPanel();
+ else if(name==="enrollments")renderEnrollmentsPanel();
+ else if(name==="resources")await renderResourcesPanel();
+ else if(name==="quizzes")await renderQuizzesPanel();
+ else if(name==="assignments")await renderAssignmentsPanel();
+ else if(name==="sessions")await renderSessionsPanel();
+}
+$("adminTabs").addEventListener("click",async e=>{
+ const b=e.target.closest("[data-panel]");if(!b)return;
+ document.querySelectorAll("#adminTabs .tab").forEach(x=>x.setAttribute("aria-selected",String(x===b)));
+ await renderPanel(b.dataset.panel);
+});
+function renderCoursesPanel(){
+ const selected=state.courses.find(c=>c.id===state.selectedCourse);
+ $("panelBody").innerHTML='<div class="layout"><form id="courseForm" class="form-panel"><div class="row"><h3>'+(selected?"Edit course":"Create a course")+'</h3>'+(selected?'<button type="button" class="btn outline" id="newCourse">New</button>':'')+'</div><input type="hidden" id="courseId" value="'+esc(selected?.id||"")+'"><div class="field"><label>Course title</label><input id="courseTitle" required minlength="3" maxlength="160" value="'+esc(selected?.title||"")+'"></div><div class="grid2"><div class="field"><label>Category</label><input id="courseCategory" maxlength="100" value="'+esc(selected?.category||"Academic support")+'"></div><div class="field"><label>Study level</label><select id="courseLevel"><option value="diploma_support">Diploma-level support</option><option value="bachelors_support">Bachelor's-level support</option><option value="masters_support">Master's-level support</option><option value="professional">Professional development</option></select></div><div class="field"><label>Delivery mode</label><select id="courseMode"><option value="self_paced">Self-paced</option><option value="live">Live</option><option value="blended">Blended</option></select></div><div class="field"><label>Duration (weeks)</label><input id="courseDuration" type="number" min="1" max="104" value="'+esc(selected?.duration_weeks||8)+'" required></div><div class="field"><label>Course price</label><input id="coursePrice" type="number" min="0" step="0.01" value="'+esc(selected?.price??0)+'" required></div><div class="field"><label>Currency</label><select id="courseCurrency"><option value="SLE">SLE</option><option value="USD">USD</option></select></div></div><div class="field"><label>Course description</label><textarea id="courseDescription" maxlength="5000">'+esc(selected?.description||"")+'</textarea></div><div class="field"><label>Learning outcomes</label><textarea id="courseOutcomes" maxlength="5000">'+esc(selected?.learning_outcomes||"")+'</textarea></div><div class="field"><label>Publication status</label><select id="courseStatus"><option value="draft">Draft</option><option value="published">Published</option><option value="archived">Archived</option></select></div><label class="check"><input id="courseFeatured" type="checkbox" '+(selected?.is_featured?"checked":"")+'> Feature this course in the catalogue</label><button class="btn primary" type="submit">Save course</button><p class="status" id="courseFormStatus"></p></form><div><div class="row"><h3>Course catalogue records</h3><span class="pill">'+state.courses.length+' courses</span></div><div id="courseList" class="list">'+state.courses.map(c=>'<article class="item"><div class="row"><strong>'+esc(c.title)+'</strong><span class="'+courseStatus(c)+'">'+esc(c.status)+'</span></div><small>'+esc(c.category)+' · '+esc(c.study_level)+' · '+esc(c.currency)+' '+Number(c.price).toLocaleString("en-US")+'</small><div class="actions"><button class="btn outline" data-edit-course="'+esc(c.id)+'">Edit</button>'+(c.status==="published"?'<button class="btn muted" data-status-course="'+esc(c.id)+'" data-status="draft">Move to draft</button>':c.status==="draft"?'<button class="btn primary" data-status-course="'+esc(c.id)+'" data-status="published">Publish</button>':'<button class="btn outline" data-status-course="'+esc(c.id)+'" data-status="draft">Restore as draft</button>')+'</div></article>').join("")||'<div class="empty">No courses found.</div>'}</div></div></div>';
+ if(selected){$("courseLevel").value=selected.study_level;$("courseMode").value=selected.delivery_mode;$("courseCurrency").value=selected.currency;$("courseStatus").value=selected.status;}
+ $("courseForm").addEventListener("submit",saveCourse);
+ $("courseList").addEventListener("click",async ev=>{
+  const edit=ev.target.closest("[data-edit-course]");if(edit){state.selectedCourse=edit.dataset.editCourse;renderCoursesPanel();return;}
+  const change=ev.target.closest("[data-status-course]");if(change){const c=state.courses.find(x=>x.id===change.dataset.statusCourse);if(change.dataset.status==="published"&&!confirm("Publish this course? Verify its lessons, course resources and assessments are ready for students."))return;const {error}=await academy.from("academy_courses").update({status:change.dataset.status,published_at:change.dataset.status==="published"?new Date().toISOString():null,updated_at:new Date().toISOString()}).eq("id",c.id).eq("business_id",BUSINESS_ID);if(error){notify(error.message,"err");return;}state.selectedCourse="";await reload();renderCoursesPanel();}
+ });
+ $("newCourse")?.addEventListener("click",()=>{state.selectedCourse="";renderCoursesPanel();});
+}
+async function saveCourse(e){
+ e.preventDefault();const id=$("courseId").value;const title=$("courseTitle").value.trim();const slug=title.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,90);
+ const payload={business_id:BUSINESS_ID,title,slug,category:$("courseCategory").value.trim()||"Academic support",study_level:$("courseLevel").value,delivery_mode:$("courseMode").value,duration_weeks:Number($("courseDuration").value),price:Number($("coursePrice").value),currency:$("courseCurrency").value,description:$("courseDescription").value.trim(),learning_outcomes:$("courseOutcomes").value.trim(),status:$("courseStatus").value,is_featured:$("courseFeatured").checked,updated_at:new Date().toISOString()};
+ if(!id){payload.created_by=state.user.id;if(payload.status==="published")payload.published_at=new Date().toISOString();}
+ const q=id?academy.from("academy_courses").update(payload).eq("id",id).eq("business_id",BUSINESS_ID):academy.from("academy_courses").insert(payload);
+ const {error}=await q;if(error){setStatus($("courseFormStatus"),error.message,"err");return;}
+ setStatus($("courseFormStatus"),"Course saved.","ok");state.selectedCourse="";await reload();renderCoursesPanel();
+}
+async function reload(){await loadAdminData();updateStatLabels();}
+function updateStatLabels(){$("statCourses").textContent=state.courses.length;$("statPublished").textContent=state.courses.filter(x=>x.status==="published").length;$("statEnrollments").textContent=state.enrollments.length;$("statPending").textContent=state.enrollments.filter(x=>x.enrollment_status==="pending").length;}
+async function renderLessonsPanel(){
+ const courseId=state.selectedCourse||state.courses[0]?.id||"";
+ const {data,error}=await academy.from("academy_lessons").select("*").eq("business_id",BUSINESS_ID).eq("course_id",courseId).order("lesson_order");
+ if(error){notify(error.message,"err");return;}
+ $("panelBody").innerHTML='<div class="layout"><form id="lessonForm" class="form-panel"><h3>Add or edit a lesson</h3><div class="field"><label>Course</label><select id="lessonCourse">'+optionCourses(courseId)+'</select></div><input type="hidden" id="lessonId"><div class="field"><label>Lesson title</label><input id="lessonTitle" required maxlength="180" minlength="2"></div><div class="grid2"><div class="field"><label>Lesson order</label><input id="lessonOrder" type="number" min="1" value="'+(data?.length+1||1)+'" required></div><div class="field"><label>Content type</label><select id="lessonType"><option value="text">Text lesson</option><option value="video">Video lesson</option><option value="resource">Resource lesson</option></select></div></div><div class="field"><label>Lesson content / teaching notes</label><textarea id="lessonContent" style="min-height:190px"></textarea></div><div class="field"><label>Video URL (optional)</label><input id="lessonVideo" type="url" placeholder="https://…"></div><div class="field"><label>Resource URL (optional)</label><input id="lessonResource" type="url" placeholder="https://…"></div><label class="check"><input id="lessonPublished" type="checkbox"> Publish this lesson for enrolled students</label><button class="btn primary" type="submit">Save lesson</button><button class="btn outline" type="button" id="resetLesson">Clear form</button></form><div><div class="row"><h3>Lessons in course</h3><span class="pill">'+(data||[]).length+' records</span></div><div id="lessonList" class="list">'+(data||[]).map(l=>'<article class="item"><div class="row"><strong>'+esc(l.lesson_order)+'. '+esc(l.title)+'</strong><span class="'+(l.is_published?"pill":"pill goldtag")+'">'+(l.is_published?"Published":"Draft")+'</span></div><small>'+esc(l.content_type)+' · '+esc((l.content||"").slice(0,120))+'</small><div class="actions"><button class="btn outline" data-edit-lesson="'+esc(l.id)+'">Edit</button><button class="btn muted" data-toggle-lesson="'+esc(l.id)+'" data-value="'+(!l.is_published)+'">'+(l.is_published?"Unpublish":"Publish")+'</button></div></article>').join("")||'<div class="empty">No lessons yet. Add the first learning unit.</div>'}</div></div></div>';
+ $("lessonCourse").addEventListener("change",()=>{state.selectedCourse=$("lessonCourse").value;renderLessonsPanel();});
+ $("lessonForm").addEventListener("submit",saveLesson);
+ $("resetLesson").addEventListener("click",()=>{$("lessonId").value="";$("lessonTitle").value="";$("lessonContent").value="";$("lessonVideo").value="";$("lessonResource").value="";$("lessonPublished").checked=false;});
+ $("lessonList").addEventListener("click",async ev=>{
+  const edit=ev.target.closest("[data-edit-lesson]");if(edit){const l=data.find(x=>x.id===edit.dataset.editLesson);$("lessonId").value=l.id;$("lessonTitle").value=l.title;$("lessonOrder").value=l.lesson_order;$("lessonType").value=l.content_type;$("lessonContent").value=l.content;$("lessonVideo").value=l.video_url||"";$("lessonResource").value=l.resource_url||"";$("lessonPublished").checked=l.is_published;return;}
+  const tog=ev.target.closest("[data-toggle-lesson]");if(tog){const {error}=await academy.from("academy_lessons").update({is_published:to gValue(tog.dataset.value),updated_at:new Date().toISOString()}).eq("id",tog.dataset.toggleLesson).eq("business_id",BUSINESS_ID);if(error){notify(error.message,"err");return;}renderLessonsPanel();}
+ });
+}
+function to gValue(v){return v==="true";}
+async function saveLesson(e){
+ e.preventDefault();const id=$("lessonId").value;const payload={business_id:BUSINESS_ID,course_id:$("lessonCourse").value,title:$("lessonTitle").value.trim(),lesson_order:Number($("lessonOrder").value),content_type:$("lessonType").value,content:$("lessonContent").value,video_url:$("lessonVideo").value.trim()||null,resource_url:$("lessonResource").value.trim()||null,is_published:$("lessonPublished").checked,updated_at:new Date().toISOString()};
+ if(!id)payload.created_by=state.user.id;
+ const q=id?academy.from("academy_lessons").update(payload).eq("id",id).eq("business_id",BUSINESS_ID):academy.from("academy_lessons").insert(payload);
+ const {error}=await q;if(error){notify(error.message,"err");return;}notify("Lesson saved.","ok");state.selectedCourse=payload.course_id;await renderLessonsPanel();
+}
+async function renderEnrollmentsPanel(){
+ const {data,error}=await academy.from("academy_course_enrollments").select("*").eq("business_id",BUSINESS_ID).order("requested_at",{ascending:false});
+ if(error){notify(error.message,"err");return;}
+ const map=new Map(state.courses.map(c=>[c.id,c.title]));
+ $("panelBody").innerHTML='<h3>Student enrolment requests</h3><p class="muted-text">Review payment references before activating paid courses. Activation is controlled by the Academy administrator.</p><div class="list">'+(data||[]).map(e=>'<article class="item"><div class="row"><strong>'+esc(e.student_name)+' · '+esc(map.get(e.course_id)||"Course")+'</strong><span class="'+(e.enrollment_status==="active"?"pill":e.enrollment_status==="pending"?"pill goldtag":"pill redtag")+'">'+esc(e.enrollment_status)+'</span></div><small>'+esc(e.student_email)+' · '+esc(e.student_phone||"No phone supplied")+'</small><small>Due: SLE '+Number(e.amount_due).toLocaleString("en-US")+' · Paid: SLE '+Number(e.amount_paid).toLocaleString("en-US")+' · Payment: '+esc(e.payment_status)+'</small><small>Method: '+esc(e.payment_method||"Not supplied")+' · Ref: '+esc(e.payment_reference||"Not supplied")+'</small><small>Note: '+esc(e.payment_note||"—")+'</small><div class="actions">'+(e.enrollment_status==="pending"&&e.payment_status==="submitted"?'<button class="btn primary" data-activate="'+esc(e.id)+'">Verify payment & activate</button>':'')+(e.enrollment_status==="pending"?'<button class="btn gold" data-waive="'+esc(e.id)+'">Waive fee & activate</button><button class="btn danger" data-reject="'+esc(e.id)+'">Reject request</button>':'')+'</div></article>').join("")||'<div class="empty">No student enrolment requests yet.</div>'+'</div>';
+ $("panelBody").addEventListener("click",async ev=>{
+  const activate=ev.target.closest("[data-activate]");if(activate){const e=data.find(x=>x.id===activate.dataset.activate);if(!e||e.payment_status!=="submitted")return;if(!confirm("Confirm the payment evidence and activate "+e.student_name+"'s course access?"))return;await updateEnrollment(e,{amount_paid:Number(e.amount_due),payment_status:"paid",enrollment_status:"active",verified_at:new Date().toISOString(),verified_by:state.user.id});return;}
+  const waive=ev.target.closest("[data-waive]");if(waive){const e=data.find(x=>x.id===waive.dataset.waive);if(!e||!confirm("Authorise a fee waiver and activate this enrolment?"))return;await updateEnrollment(e,{amount_paid:0,payment_status:"waived",enrollment_status:"active",verified_at:new Date().toISOString(),verified_by:state.user.id});return;}
+  const reject=ev.target.closest("[data-reject]");if(reject){const e=data.find(x=>x.id===reject.dataset.reject);if(!e||!confirm("Reject this enrolment request?"))return;await updateEnrollment(e,{enrollment_status:"rejected"});}
+ });
+}
+async function updateEnrollment(e,payload){
+ const {error}=await academy.from("academy_course_enrollments").update({...payload,updated_at:new Date().toISOString()}).eq("id",e.id).eq("business_id",BUSINESS_ID);
+ if(error){notify(error.message,"err");return;}notify("Enrolment updated.","ok");await reload();await renderEnrollmentsPanel();
+}
+async function renderResourcesPanel(){
+ $("panelBody").innerHTML='<div class="layout"><form id="resourceForm" class="form-panel"><h3>Upload a course resource</h3><p class="muted-text">Private storage. Only active paid or waived students enrolled in the selected course can download a published resource. Maximum file size: 25 MB.</p><div class="field"><label>Course</label><select id="resourceCourse">'+optionCourses(state.courses[0]?.id||"")+'</select></div><div class="field"><label>Resource title</label><input id="resourceTitle" required maxlength="180"></div><div class="field"><label>Resource type</label><select id="resourceType"><option value="study_notes">Study notes</option><option value="worksheet">Worksheet</option><option value="project_files">Project files</option><option value="instructor_slides">Instructor slides</option><option value="full_bundle">Full bundle</option></select></div><div class="field"><label>Description</label><textarea id="resourceDescription" maxlength="1500"></textarea></div><div class="field"><label>File (PDF, ZIP, PPTX, XLSX, CSV, TXT or Python file)</label><input id="resourceFile" type="file" required accept=".pdf,.zip,.pptx,.xlsx,.csv,.txt,.py,application/pdf,application/zip,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv,text/plain,text/x-python"></div><label class="check"><input id="resourcePublished" type="checkbox"> Publish resource for enrolled students immediately</label><button class="btn primary" type="submit">Upload resource</button><p class="status" id="resourceStatus"></p></form><div><h3>Existing course resources</h3><div id="resourceList" class="list">Loading…</div></div></div>';
+ const {data,error}=await academy.from("academy_resources").select("*").eq("business_id",BUSINESS_ID).order("created_at",{ascending:false});
+ if(error){$("resourceList").textContent=error.message;return;}
+ $("resourceList").innerHTML=(data||[]).map(r=>'<article class="item"><strong>'+esc(r.title)+'</strong><small>'+esc(r.file_name)+' · '+esc(r.resource_type)+' · '+Math.round((r.file_size_bytes||0)/1024)+' KB</small><small>'+esc(r.is_published?"Published":"Draft")+' · '+esc(state.courses.find(c=>c.id===r.course_id)?.title||"Course")+'</small><div class="actions"><button class="btn muted" data-toggle-resource="'+esc(r.id)+'" data-value="'+(!r.is_published)+'">'+(r.is_published?"Unpublish":"Publish")+'</button></div></article>').join("")||'<div class="empty">No resources uploaded yet.</div>';
+ $("resourceForm").addEventListener("submit",uploadResource);
+ $("resourceList").addEventListener("click",async ev=>{const b=ev.target.closest("[data-toggle-resource]");if(!b)return;const {error}=await academy.from("academy_resources").update({is_published:b.dataset.value==="true",updated_at:new Date().toISOString()}).eq("id",b.dataset.toggleResource).eq("business_id",BUSINESS_ID);if(error){notify(error.message,"err");return;}renderResourcesPanel();});
+}
+async function uploadResource(ev){
+ ev.preventDefault();const btn=ev.submitter;btn.disabled=true;const file=$("resourceFile").files[0];const courseId=$("resourceCourse").value;
+ if(!file){btn.disabled=false;return;}
+ if(file.size>25*1024*1024){setStatus($("resourceStatus"),"File exceeds the 25 MB storage limit.","err");btn.disabled=false;return;}
+ const safeName=file.name.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z0-9._-]+/g,"-").slice(-110);
+ const path=courseId+"/"+Date.now()+"-"+safeName;
+ setStatus($("resourceStatus"),"Uploading to private course storage…");
+ const {error:uploadError}=await academy.storage.from("academy-course-resources").upload(path,file,{upsert:false,contentType:file.type||"application/octet-stream"});
+ if(uploadError){setStatus($("resourceStatus"),uploadError.message,"err");btn.disabled=false;return;}
+ const payload={business_id:BUSINESS_ID,course_id:courseId,title:$("resourceTitle").value.trim(),resource_type:$("resourceType").value,description:$("resourceDescription").value.trim(),file_name:file.name,bucket_path:path,mime_type:file.type||"application/octet-stream",file_size_bytes:file.size,is_published:$("resourcePublished").checked,created_by:state.user.id};
+ const {error}=await academy.from("academy_resources").insert(payload);
+ if(error){await academy.storage.from("academy-course-resources").remove([path]);setStatus($("resourceStatus"),error.message,"err");btn.disabled=false;return;}
+ setStatus($("resourceStatus"),"Resource uploaded and saved.","ok");ev.target.reset();await renderResourcesPanel();btn.disabled=false;
+}
+async function renderQuizzesPanel(){
+ $("panelBody").innerHTML='<div class="layout"><div><form id="quizForm" class="form-panel"><h3>Create a quiz</h3><div class="field"><label>Course</label><select id="quizCourse">'+optionCourses(state.courses[0]?.id||"")+'</select></div><div class="field"><label>Quiz title</label><input id="quizTitle" required minlength="3" maxlength="180"></div><div class="field"><label>Instructions</label><textarea id="quizInstructions"></textarea></div><div class="grid2"><div class="field"><label>Time limit (minutes)</label><input id="quizTime" type="number" min="1" max="240" value="30"></div><div class="field"><label>Maximum attempts</label><input id="quizAttempts" type="number" min="1" max="10" value="2"></div></div><button class="btn primary" type="submit">Create quiz</button></form><form id="questionForm" class="form-panel" style="margin-top:12px"><h3>Add a quiz question</h3><div class="field"><label>Quiz</label><select id="questionQuiz"></select></div><div class="field"><label>Question</label><textarea id="questionText" required minlength="5" maxlength="2000"></textarea></div><div class="grid2"><div class="field"><label>Option A</label><input id="option0" required></div><div class="field"><label>Option B</label><input id="option1" required></div><div class="field"><label>Option C (optional)</label><input id="option2"></div><div class="field"><label>Option D (optional)</label><input id="option3"></div></div><div class="field"><label>Correct option</label><select id="correctOption"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></div><div class="field"><label>Explanation shown after marking</label><textarea id="questionExplanation" maxlength="2000"></textarea></div><button class="btn primary" type="submit">Save question and private answer key</button><p class="fine muted-text">The correct answer is stored separately from the student-visible question.</p></form></div><div><h3>Quizzes</h3><div id="quizList" class="list"></div></div></div>';
+ const {data,error}=await academy.from("academy_quizzes").select("*").eq("business_id",BUSINESS_ID).order("created_at",{ascending:false});
+ if(error){notify(error.message,"err");return;}
+ const quizzes=data||[];
+ $("quizList").innerHTML=quizzes.map(q=>'<article class="item"><div class="row"><strong>'+esc(q.title)+'</strong><span class="'+(q.is_published?"pill":"pill goldtag")+'">'+(q.is_published?"Published":"Draft")+'</span></div><small>'+esc(state.courses.find(c=>c.id===q.course_id)?.title||"Course")+' · '+esc(q.time_limit_minutes)+' mins · '+esc(q.max_attempts)+' attempts</small><div class="actions"><button class="btn outline" data-pick-quiz="'+esc(q.id)+'">Add questions</button><button class="btn muted" data-publish-quiz="'+esc(q.id)+'" data-state="'+(!q.is_published)+'">'+(q.is_published?"Unpublish":"Publish")+'</button></div></article>').join("")||'<div class="empty">No quizzes created yet.</div>';
+ $("questionQuiz").innerHTML=quizzes.map(q=>'<option value="'+esc(q.id)+'">'+esc(q.title)+'</option>').join("");
+ $("quizForm").addEventListener("submit",async ev=>{
+  ev.preventDefault();const {data,error}=await academy.from("academy_quizzes").insert({business_id:BUSINESS_ID,course_id:$("quizCourse").value,title:$("quizTitle").value.trim(),instructions:$("quizInstructions").value.trim(),time_limit_minutes:Number($("quizTime").value),max_attempts:Number($("quizAttempts").value),is_published:false,created_by:state.user.id}).select("id").single();
+  if(error){notify(error.message,"err");return;}notify("Quiz created. Add questions before publishing.","ok");await renderQuizzesPanel();$("questionQuiz").value=data.id;
+ });
+ $("quizList").addEventListener("click",async ev=>{
+  const pick=ev.target.closest("[data-pick-quiz]");if(pick){$("questionQuiz").value=pick.dataset.pickQuiz;location.hash="#";return;}
+  const pub=ev.target.closest("[data-publish-quiz]");if(pub){const enable=pub.dataset.state==="true";if(enable){const {count,error}=await academy.from("academy_quiz_questions").select("id",{count:"exact",head:true}).eq("quiz_id",pub.dataset.publishQuiz);if(error||!count||count<1){notify("Add at least one question before publishing.","err");return;}const {count:keys,error:keyErr}=await academy.from("academy_quiz_answer_keys").select("question_id",{count:"exact",head:true}).eq("business_id",BUSINESS_ID).in("question_id",(await academy.from("academy_quiz_questions").select("id").eq("quiz_id",pub.dataset.publishQuiz)).data?.map(x=>x.id)||[]);if(keyErr||keys!==count){notify("Every quiz question must have a private answer key before publication.","err");return;}if(!confirm("Publish this quiz to enrolled students?"))return;}const {error}=await academy.from("academy_quizzes").update({is_published:enable,updated_at:new Date().toISOString()}).eq("id",pub.dataset.publishQuiz).eq("business_id",BUSINESS_ID);if(error){notify(error.message,"err");return;}renderQuizzesPanel();}
+ });
+ $("questionForm").addEventListener("submit",addQuestion);
+}
+async function addQuestion(ev){
+ ev.preventDefault();const quizId=$("questionQuiz").value;if(!quizId){notify("Create a quiz first.","err");return;}
+ const options=[$("option0").value.trim(),$("option1").value.trim(),$("option2").value.trim(),$("option3").value.trim()].filter(Boolean);
+ const correct=Number($("correctOption").value);if(correct>=options.length){notify("Select a correct option that has been entered.","err");return;}
+ const {data,error}=await academy.from("academy_quiz_questions").insert({business_id:BUSINESS_ID,quiz_id:quizId,question_text:$("questionText").value.trim(),options,question_order:1}).select("id").single();
+ if(error){notify(error.message,"err");return;}
+ const {error:keyError}=await academy.from("academy_quiz_answer_keys").insert({question_id:data.id,business_id:BUSINESS_ID,correct_option:correct,explanation:$("questionExplanation").value.trim()});
+ if(keyError){await academy.from("academy_quiz_questions").delete().eq("id",data.id).eq("business_id",BUSINESS_ID);notify("Question was not saved because its private answer key could not be stored: "+keyError.message,"err");return;}
+ ev.target.reset();notify("Question and private answer key saved.","ok");
+}
+async function renderAssignmentsPanel(){
+ const [assign,subs]=await Promise.all([
+  academy.from("academy_assignments").select("*").eq("business_id",BUSINESS_ID).order("created_at",{ascending:false}),
+  academy.from("academy_assignment_submissions").select("*").eq("business_id",BUSINESS_ID).order("submitted_at",{ascending:false})
+ ]);
+ if(assign.error||subs.error){notify(assign.error?.message||subs.error?.message,"err");return;}
+ const assignments=assign.data||[],submissions=subs.data||[];
+ $("panelBody").innerHTML='<div class="layout"><form id="assignmentForm" class="form-panel"><h3>Create an assignment</h3><div class="field"><label>Course</label><select id="assignmentCourse">'+optionCourses(state.courses[0]?.id||"")+'</select></div><div class="field"><label>Assignment title</label><input id="assignmentTitle" required minlength="3" maxlength="180"></div><div class="field"><label>Instructions</label><textarea id="assignmentInstructions" required></textarea></div><div class="grid2"><div class="field"><label>Maximum score</label><input id="assignmentMax" type="number" min="1" value="100"></div><div class="field"><label>Due date (optional)</label><input id="assignmentDue" type="datetime-local"></div></div><label class="check"><input id="assignmentPublish" type="checkbox"> Publish immediately</label><button class="btn primary" type="submit">Save assignment</button></form><div><h3>Published and draft assignments</h3><div class="list">'+assignments.map(a=>'<article class="item"><div class="row"><strong>'+esc(a.title)+'</strong><span class="'+(a.is_published?"pill":"pill goldtag")+'">'+(a.is_published?"Published":"Draft")+'</span></div><small>'+esc(state.courses.find(c=>c.id===a.course_id)?.title||"Course")+' · Max score '+esc(a.max_score)+'</small><div class="actions"><button class="btn muted" data-assignment-toggle="'+esc(a.id)+'" data-value="'+(!a.is_published)+'">'+(a.is_published?"Unpublish":"Publish")+'</button></div></article>').join("")||'<div class="empty">No assignments yet.</div>'+'</div></div></div><div style="margin-top:20px"><h3>Student submissions</h3><div id="submissionList" class="list">'+submissions.map(s=>'<article class="item"><div class="row"><strong>'+esc(assignments.find(a=>a.id===s.assignment_id)?.title||"Assignment")+'</strong><span class="pill">'+(s.score===null?"Awaiting grade":"Graded")+'</span></div><small>Student ID: '+esc(s.student_user_id)+' · Submitted: '+esc(new Date(s.submitted_at).toLocaleString())+'</small><p class="muted-text" style="white-space:pre-wrap">'+esc(s.response_text)+'</p><div class="grid2"><div class="field"><label>Score</label><input id="grade-'+esc(s.id)+'" type="number" min="0" max="'+esc(assignments.find(a=>a.id===s.assignment_id)?.max_score||100)+'" value="'+esc(s.score??"")+'"></div><div class="field"><label>Feedback</label><input id="feedback-'+esc(s.id)+'" maxlength="2000" value="'+esc(s.feedback||"")+'"></div></div><button class="btn primary" data-grade="'+esc(s.id)+'">Save grade</button></article>').join("")||'<div class="empty">No submissions yet.</div>'}</div></div>';
+ $("assignmentForm").addEventListener("submit",async ev=>{ev.preventDefault();const {error}=await academy.from("academy_assignments").insert({business_id:BUSINESS_ID,course_id:$("assignmentCourse").value,title:$("assignmentTitle").value.trim(),instructions:$("assignmentInstructions").value.trim(),max_score:Number($("assignmentMax").value),due_at:$("assignmentDue").value?new Date($("assignmentDue").value).toISOString():null,is_published:$("assignmentPublish").checked,created_by:state.user.id});if(error){notify(error.message,"err");return;}notify("Assignment saved.","ok");renderAssignmentsPanel();});
+ $("panelBody").addEventListener("click",async ev=>{
+  const tog=ev.target.closest("[data-assignment-toggle]");if(tog){const {error}=await academy.from("academy_assignments").update({is_published:tog.dataset.value==="true",updated_at:new Date().toISOString()}).eq("id",tog.dataset.assignmentToggle).eq("business_id",BUSINESS_ID);if(error){notify(error.message,"err");return;}renderAssignmentsPanel();}
+  const grade=ev.target.closest("[data-grade]");if(grade){const id=grade.dataset.grade,score=Number($("grade-"+id).value),feedback=$("feedback-"+id).value.trim();if(!Number.isFinite(score)||score<0){notify("Enter a valid score.","err");return;}const {error}=await academy.from("academy_assignment_submissions").update({score,feedback,graded_at:new Date().toISOString(),graded_by:state.user.id}).eq("id",id).eq("business_id",BUSINESS_ID);if(error){notify(error.message,"err");return;}notify("Submission graded.","ok");renderAssignmentsPanel();}
+ });
+}
+async function renderSessionsPanel(){
+ const {data,error}=await academy.from("academy_live_sessions").select("*").eq("business_id",BUSINESS_ID).order("starts_at",{ascending:false});
+ if(error){notify(error.message,"err");return;}
+ $("panelBody").innerHTML='<div class="layout"><form id="sessionForm" class="form-panel"><h3>Schedule a live learning session</h3><div class="field"><label>Course</label><select id="sessionCourse">'+optionCourses(state.courses[0]?.id||"")+'</select></div><div class="field"><label>Session title</label><input id="sessionTitle" required maxlength="180"></div><div class="field"><label>Description</label><textarea id="sessionDescription"></textarea></div><div class="grid2"><div class="field"><label>Starts at</label><input id="sessionStart" type="datetime-local" required></div><div class="field"><label>Ends at</label><input id="sessionEnd" type="datetime-local" required></div></div><div class="field"><label>Meeting link (https://)</label><input id="sessionUrl" type="url"></div><div class="field"><label>Recording link (optional)</label><input id="recordingUrl" type="url"></div><button class="btn primary" type="submit">Save session</button></form><div><h3>Scheduled sessions</h3><div class="list">'+(data||[]).map(s=>'<article class="item"><strong>'+esc(s.title)+'</strong><small>'+esc(state.courses.find(c=>c.id===s.course_id)?.title||"Course")+' · '+esc(new Date(s.starts_at).toLocaleString())+'</small><small>'+esc(s.session_status)+' · '+(s.is_published?"Published":"Hidden")+'</small><div class="actions"><button class="btn muted" data-session-toggle="'+esc(s.id)+'" data-state="'+(!s.is_published)+'">'+(s.is_published?"Hide":"Publish")+'</button></div></article>').join("")||'<div class="empty">No live sessions scheduled.</div>'+'</div></div></div>';
+ $("sessionForm").addEventListener("submit",async ev=>{ev.preventDefault();const start=new Date($("sessionStart").value),end=new Date($("sessionEnd").value);if(end<=start){notify("End time must be later than start time.","err");return;}const url=$("sessionUrl").value.trim(),recording=$("recordingUrl").value.trim();if((url&&!safeUrl(url))||(recording&&!safeUrl(recording))){notify("Use valid http or https links.","err");return;}const {error}=await academy.from("academy_live_sessions").insert({business_id:BUSINESS_ID,course_id:$("sessionCourse").value,title:$("sessionTitle").value.trim(),description:$("sessionDescription").value.trim(),starts_at:start.toISOString(),ends_at:end.toISOString(),meeting_url:url||null,recording_url:recording||null,is_published:true,session_status:"scheduled",created_by:state.user.id});if(error){notify(error.message,"err");return;}notify("Live session scheduled.","ok");renderSessionsPanel();});
+ $("panelBody").addEventListener("click",async ev=>{const b=ev.target.closest("[data-session-toggle]");if(!b)return;const {error}=await academy.from("academy_live_sessions").update({is_published:b.dataset.state==="true"}).eq("id",b.dataset.sessionToggle).eq("business_id",BUSINESS_ID);if(error){notify(error.message,"err");return;}renderSessionsPanel();});
+}
+function notify(msg,type){setStatus($("globalStatus"),msg,type);}
+$("adminApp").addEventListener("click",ev=>{if(ev.target.closest('a[href^="https://"]'))return;});
+refreshAuth().catch(err=>{console.error(err);setStatus($("loginStatus"),err.message||"Unable to load administration.","err");showLogin();});
+</script>
+</body>
+</html>
