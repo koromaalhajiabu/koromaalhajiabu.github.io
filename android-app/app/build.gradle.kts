@@ -10,9 +10,24 @@ android {
     defaultConfig {
         applicationId = "com.koromaleonetech.official"
         minSdk = 23
-        targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0"
+        // Android 10-compatible target while retaining a current compile SDK.
+        targetSdk = 28
+        versionCode = 2
+        versionName = "1.0.1"
+    }
+
+    signingConfigs {
+        getByName("debug") {
+            // Explicitly retain both signature schemes for older Android installers.
+            enableV1Signing = true
+            enableV2Signing = true
+        }
+    }
+
+    buildTypes {
+        getByName("debug") {
+            signingConfig = signingConfigs.getByName("debug")
+        }
     }
 
     compileOptions {
