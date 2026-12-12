@@ -450,6 +450,7 @@ body{color:var(--klt-text);-webkit-font-smoothing:antialiased}
 </style>
 <style id="klt-official-crest-style">.brand-crest{display:block;width:48px;height:48px;flex:0 0 48px;object-fit:contain;border-radius:12px;filter:drop-shadow(0 5px 12px rgba(0,0,0,.22))}.footer-brand .brand-crest{width:52px;height:52px;flex-basis:52px}@media(max-width:520px){.brand-crest{width:42px;height:42px;flex-basis:42px}}</style>
 <link rel="stylesheet" href="./homepage-premium-2026.css?v=6">
+<link rel="stylesheet" href="./homepage-dynamic-motion.css?v=1">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -711,25 +712,108 @@ $("enquiryForm").addEventListener("submit",async event=>{
 </script>
 
 <script id="klt-dynamic-experience-script">
-(()=>{
- "use strict";
- const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- const progress=document.createElement("div");progress.id="klt-scroll-progress";progress.setAttribute("aria-hidden","true");document.body.appendChild(progress);
- const back=document.createElement("button");back.id="klt-back-top";back.type="button";back.setAttribute("aria-label","Back to top");back.title="Back to top";back.textContent="↑";document.body.appendChild(back);
- back.addEventListener("click",()=>window.scrollTo({top:0,behavior:reduce?"auto":"smooth"}));
- const update=()=>{const max=document.documentElement.scrollHeight-window.innerHeight;progress.style.width=(max>0?(window.scrollY/max)*100:0)+"%";back.classList.toggle("klt-show",window.scrollY>520)};
- window.addEventListener("scroll",update,{passive:true});window.addEventListener("resize",update);update();
- const targets=document.querySelectorAll("main section,.product-card,.solution,.process-step,.about-point,.trust-item,.form-card");
- targets.forEach((el,index)=>{el.classList.add("klt-reveal");el.style.transitionDelay=(index%4)*65+"ms"});
- if(!reduce&&"IntersectionObserver" in window){
-  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("klt-visible");observer.unobserve(entry.target)}}),{threshold:.12,rootMargin:"0px 0px -35px 0px"});
-  targets.forEach(el=>observer.observe(el));
- }else{targets.forEach(el=>el.classList.add("klt-visible"))}
- const sections=[...document.querySelectorAll("main section[id]")],links=[...document.querySelectorAll(".nav-links a[href^='#']")];
- if("IntersectionObserver" in window){
-  const activeObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){links.forEach(link=>link.classList.toggle("klt-current",link.getAttribute("href")==="#"+entry.target.id))}}),{rootMargin:"-25% 0px -65% 0px"});
-  sections.forEach(section=>activeObserver.observe(section));
- }
+(() => {
+  "use strict";
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const header = document.querySelector(".site-header");
+  const progress = document.createElement("div");
+  progress.id = "klt-scroll-progress";
+  progress.setAttribute("aria-hidden", "true");
+  document.body.appendChild(progress);
+
+  const backToTop = document.createElement("button");
+  backToTop.id = "klt-back-top";
+  backToTop.type = "button";
+  backToTop.setAttribute("aria-label", "Back to top");
+  backToTop.title = "Back to top";
+  backToTop.textContent = "↑";
+  document.body.appendChild(backToTop);
+
+  backToTop.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+  });
+
+  let scrollFrame = 0;
+  const updateScrollUI = () => {
+    const y = window.scrollY || document.documentElement.scrollTop || 0;
+    const maximum = document.documentElement.scrollHeight - window.innerHeight;
+    const percentage = maximum > 0 ? Math.min(100, Math.max(0, (y / maximum) * 100)) : 0;
+    progress.style.width = percentage + "%";
+    if (header) header.classList.toggle("klt-scrolled", y > 28);
+    backToTop.classList.toggle("klt-show", y > 520);
+    scrollFrame = 0;
+  };
+  const requestScrollUpdate = () => {
+    if (!scrollFrame) scrollFrame = window.requestAnimationFrame(updateScrollUI);
+  };
+  window.addEventListener("scroll", requestScrollUpdate, { passive: true });
+  window.addEventListener("resize", requestScrollUpdate, { passive: true });
+  updateScrollUI();
+
+  // Reveal meaningful content as it enters the viewport; stagger sibling cards.
+  const revealSelector = [
+    ".hero-grid > div:first-child", ".showcase", ".trust-item",
+    ".section-heading", ".product-card", ".demo-copy", ".demo-board",
+    ".solution", ".process-step", ".about-copy", ".about-point",
+    ".contact-copy", ".form-card", ".faq-list details", ".final-cta"
+  ].join(",");
+  const revealItems = Array.from(document.querySelectorAll(revealSelector));
+  revealItems.forEach((element, index) => {
+    element.classList.add("klt-reveal");
+    element.style.setProperty("--klt-reveal-delay", ((index % 4) * 75) + "ms");
+  });
+
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    revealItems.forEach(element => element.classList.add("klt-visible"));
+  } else {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("klt-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -42px 0px" });
+    revealItems.forEach(element => revealObserver.observe(element));
+  }
+
+  // Rotate the hero's closing phrase with a calm, readable transition.
+  const heroPhrase = document.querySelector(".hero h1 .gradient-text");
+  if (heroPhrase && !reduceMotion) {
+    const phrases = [
+      "Sierra Leone’s reality.",
+      "everyday business operations.",
+      "schools and public services.",
+      "real-world local challenges."
+    ];
+    let phraseIndex = 0;
+    heroPhrase.setAttribute("aria-label", phrases[0]);
+    window.setInterval(() => {
+      phraseIndex = (phraseIndex + 1) % phrases.length;
+      heroPhrase.classList.remove("klt-text-change");
+      heroPhrase.textContent = phrases[phraseIndex];
+      heroPhrase.setAttribute("aria-label", phrases[phraseIndex]);
+      void heroPhrase.offsetWidth;
+      heroPhrase.classList.add("klt-text-change");
+    }, 4600);
+  }
+
+  // Keep the navigation in step with the section currently being viewed.
+  const sections = Array.from(document.querySelectorAll("main section[id]"));
+  const sectionLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+  if ("IntersectionObserver" in window && sections.length && sectionLinks.length) {
+    const activeObserver = new IntersectionObserver(entries => {
+      const current = entries
+        .filter(entry => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (!current) return;
+      sectionLinks.forEach(link => {
+        link.classList.toggle("klt-current", link.getAttribute("href") === "#" + current.target.id);
+      });
+    }, { rootMargin: "-28% 0px -60% 0px", threshold: [0, 0.1, 0.25, 0.45] });
+    sections.forEach(section => activeObserver.observe(section));
+  }
 })();
 </script>
 </body>
