@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#091726">
+<meta name="robots" content="noindex,nofollow">
+<title>Offline | Koroma Leone Tech</title>
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<style>
+:root{color-scheme:dark;--bg:#091726;--panel:#10283a;--ink:#f3f7fa;--muted:#a9bac6;--green:#30c58b;--gold:#f1bd61}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 0,rgba(48,197,139,.14),transparent 30rem),var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(620px,100%);padding:34px;border:1px solid rgba(207,225,236,.15);border-radius:24px;background:linear-gradient(145deg,#112b3e,#0c1d2c);box-shadow:0 24px 70px rgba(0,0,0,.25);text-align:center}
+img{width:76px;height:76px;object-fit:contain;margin-bottom:8px}h1{font-size:clamp(2rem,6vw,3rem);letter-spacing:-.05em;line-height:1.1;margin:10px 0 14px}p{color:var(--muted);margin:0 0 22px}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:45px;padding:10px 16px;border-radius:11px;text-decoration:none;font-weight:800}.primary{background:var(--green);color:#062217;border:0}.secondary{border:1px solid rgba(223,237,245,.25);color:var(--ink)}
+small{display:block;color:#8197a5;margin-top:22px;font-size:.78rem}
+</style>
+</head>
+<body>
+<main>
+<img src="./pwa-icon-192.png" alt="Koroma Leone Tech">
+<p style="color:#9be6c5;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.75rem;margin-bottom:4px">Connection interrupted</p>
+<h1>You’re currently offline.</h1>
+<p>Koroma Leone Tech could not reach the network. Pages you have already opened may remain available on this device. Reconnect to continue using live services, sign-in, enquiries and account features.</p>
+<div class="actions"><button class="btn primary" type="button" onclick="location.reload()">Try again</button><a class="btn secondary" href="./index.html">Return to website</a></div>
+<small>Offline mode does not submit forms or synchronise account changes.</small>
+</main>
+</body>
+</html>
