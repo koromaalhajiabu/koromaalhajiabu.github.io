@@ -65,7 +65,7 @@
   add(scripts,"Third-party script origins",report.thirdPartyScripts.length?report.thirdPartyScripts.join(", "):"None detected",report.thirdPartyScripts.length?"warn":"ok");
   const caps=document.getElementById("capabilities");caps.replaceChildren();
   add(caps,"Service worker API","serviceWorker" in navigator?"Supported":"Not supported","serviceWorker" in navigator?"ok":"warn");
-  add(caps,"Subtle crypto API",!!(crypto&&crypto.subtle)?"Available in this context":"Unavailable","crypto" in window&&!!crypto.subtle?"ok":"warn");
+  add(caps,"Subtle crypto API",!!(window.crypto&&window.crypto.subtle)?"Available in this context":"Unavailable","crypto" in window&&!!window.crypto.subtle?"ok":"warn");
   add(caps,"Cookie access",navigator.cookieEnabled?"Browser cookies enabled":"Browser cookies disabled",navigator.cookieEnabled?"ok":"warn");
   add(caps,"Do Not Track",navigator.doNotTrack||"Not specified");
   add(caps,"Third-party dependency vulnerability scan","Not performed","warn");
