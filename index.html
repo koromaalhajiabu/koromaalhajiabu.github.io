@@ -831,6 +831,7 @@ $("enquiryForm").addEventListener("submit",async event=>{
   "use strict";
   const installButton = document.getElementById("installAppBtn");
   let installPrompt = null;
+  const nativeInstallAvailable = typeof navigator.install === "function";
   const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
 
   const announce = (message, showHelpLink = false) => {
@@ -858,12 +859,12 @@ $("enquiryForm").addEventListener("submit",async event=>{
       installButton.hidden = true;
     } else {
       installButton.hidden = false;
-      installButton.textContent = "Installation help";
+      installButton.textContent = nativeInstallAvailable ? "Install Koroma Leone Tech" : "Installation help";
 
       window.addEventListener("beforeinstallprompt", event => {
         event.preventDefault();
         installPrompt = event;
-        installButton.textContent = "Install Koroma Leone Tech";
+        if (!nativeInstallAvailable) installButton.textContent = "Install Koroma Leone Tech";
       });
 
       window.addEventListener("appinstalled", () => {
@@ -873,7 +874,7 @@ $("enquiryForm").addEventListener("submit",async event=>{
       });
 
       installButton.addEventListener("click", async () => {
-        if (!installPrompt) {
+        if (!nativeInstallAvailable && !installPrompt) {
           window.location.href = "./install-help.html";
           return;
         }
@@ -881,12 +882,17 @@ $("enquiryForm").addEventListener("submit",async event=>{
         installPrompt = null;
         installButton.disabled = true;
         try {
-          await promptEvent.prompt();
-          const choice = await promptEvent.userChoice;
-          if (choice && choice.outcome === "accepted") {
-            announce("Installation was accepted. You can now open Koroma Leone Tech from your home screen.");
+          if (nativeInstallAvailable) {
+            await navigator.install();
+            announce("The browser completed the installation request. Check your home screen or app launcher.");
           } else {
-            announce("Installation was cancelled. You can try again from the browser menu or use the installation guide.", true);
+            await promptEvent.prompt();
+            const choice = await promptEvent.userChoice;
+            if (choice && choice.outcome === "accepted") {
+              announce("Installation was accepted. You can now open Koroma Leone Tech from your home screen.");
+            } else {
+              announce("Installation was cancelled. You can try again from the browser menu or use the installation guide.", true);
+            }
           }
           installButton.textContent = "Installation help";
         } catch (error) {
