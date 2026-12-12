@@ -246,6 +246,80 @@ h2{font-size:clamp(2rem,3.5vw,3rem);line-height:1.12;letter-spacing:-.05em;margi
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 #installAppBtn[hidden]{display:none!important}
+
+/* Koroma Leone Tech — Sierra Leone national identity refresh */
+:root{
+ color-scheme:light;
+ --ink:#102b45;--muted:#526a7c;--navy:#073b75;--navy2:#0b4b88;
+ --panel:#ffffff;--panel2:#f0f7fb;--line:rgba(8,59,117,.14);
+ --green:#168b45;--green2:#08783b;--gold:#ffffff;--white:#fff;
+ --shadow:0 22px 60px rgba(5,43,82,.12);
+}
+body{background:#f5f9fc;color:var(--ink)}
+.site-header{background:rgba(5,48,94,.96);border-bottom:1px solid rgba(255,255,255,.18)}
+.site-header:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(to right,#168b45 0 33.333%,#fff 33.333% 66.666%,#0873c5 66.666% 100%)}
+.brand-mark{background:linear-gradient(to bottom,#168b45 0 33.333%,#fff 33.333% 66.666%,#0873c5 66.666% 100%);color:#073b75;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.nav-links a{color:#e7f1fa}.nav-links a:hover,.footer-col a:hover{color:#fff}
+.menu-toggle{background:#0d4c86;color:#fff;border-color:rgba(255,255,255,.25)}
+.btn-primary{background:#168b45;color:#fff;box-shadow:0 9px 24px rgba(22,139,69,.2)}
+.btn-primary:hover{background:#08783b}
+.btn-gold{background:#fff;color:#073b75}
+.btn-outline{border-color:rgba(255,255,255,.48);color:inherit}
+.hero{background:linear-gradient(118deg,#08783b 0%,#0a5b70 47%,#073b75 100%)}
+.hero:after{border-color:rgba(255,255,255,.2)}
+.eyebrow{color:#fff;border-color:rgba(255,255,255,.42);background:rgba(255,255,255,.1)}
+.eyebrow:before{background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.15)}
+.gradient-text{background:linear-gradient(95deg,#fff 0%,#e7f4ff 52%,#d8ffe7 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-copy,.hero-note{color:#edf6fb}
+.showcase{background:linear-gradient(145deg,#fff,#eaf3f8);border-color:rgba(255,255,255,.6);box-shadow:0 25px 70px rgba(0,24,55,.25)}
+.showcase-brand{color:#103b60}.preview-label{color:#174d77;border-color:#c8d9e5}
+.preview-disclaimer{color:#526a7c}
+.trust-strip{background:#fff;border-color:var(--line)}
+.trust-item{color:#183d5d}.trust-icon{background:#e7f5ec;color:#08783b}
+section{background:#f5f9fc}
+.section-heading p,.demo-copy p,.final-cta p{color:#526a7c}
+.kicker{color:#08783b}
+.product-card,.solution,.principle,.faq-list details,.contact-option,.form-card,.demo-board,.process-step{
+ background:#fff;color:#102b45;border-color:rgba(8,59,117,.14);box-shadow:0 12px 34px rgba(5,43,82,.06)
+}
+.product-card.featured{background:linear-gradient(145deg,#eaf7ef,#fff);border-color:rgba(22,139,69,.35)}
+.product-card p,.solution p,.principle p,.faq-list details p,.contact-copy p,.form-intro{color:#526a7c}
+.product-points{color:#284b65}
+.product-number{color:#587084}
+.pill{background:#e8f5ec;border-color:#c7e7d1;color:#08783b}
+.product-icon,.demo-list b,.contact-option .ico{background:#e8f5ec;color:#08783b}
+.section-dark{background:#eaf2f8;border-color:var(--line)}
+.demo-board{background:#fff}
+.demo-tab{border-color:#cad9e5;color:#214864}
+.demo-tab[aria-selected="true"]{background:#0873c5;border-color:#0873c5;color:#fff}
+.demo-panel h3{color:#102b45}.demo-panel p{color:#526a7c}
+.metric,.demo-line{background:#f1f6fa;border-color:#dce7ee;color:#23445c}
+.metric small{color:#526a7c}.metric strong{color:#073b75}
+.demo-line span:last-child{color:#08783b}
+.demo-warning{color:#60788a}
+.process-step{border-top-color:#168b45}
+.process-step b{color:#0873c5}
+.about-band{background:linear-gradient(110deg,#e8f5ec,#eaf3fb);border-color:var(--line)}
+.about-copy p{color:#526a7c}
+.about-point{background:#fff;border-color:#d8e4ec;color:#183d5d}
+.about-point b{color:#08783b}
+.form-card{background:#fff}
+.form-card h3{color:#102b45}
+.field label{color:#284b65}
+.field input,.field select,.field textarea{background:#f7fafc;color:#102b45;border-color:#cbdbe6}
+.field select option{background:#fff;color:#102b45}
+.status.ok{color:#08783b}.status.err{color:#b42318}
+.faq-list summary{color:#173c5a}.faq-list summary:after{color:#08783b}
+.final-cta{background:linear-gradient(120deg,#08783b,#0873c5);border-color:rgba(255,255,255,.35);color:#fff}
+.final-cta p{color:#eff7fc}.final-cta .kicker{color:#fff}
+.site-footer{background:#062f5d;border-top:5px solid transparent;border-image:linear-gradient(to right,#168b45 0 33.333%,#fff 33.333% 66.666%,#0873c5 66.666% 100%) 1}
+.footer-col h3{color:#fff}.footer-col a,.footer-brand p,.footer-bottom{color:#d2e1ee}
+.floating-contact{background:#168b45;color:#fff}
+#klt-scroll-progress{background:linear-gradient(to right,#168b45 0 33.333%,#fff 33.333% 66.666%,#0873c5 66.666% 100%)}
+#klt-back-top{background:#0873c5;color:#fff}
+@media(max-width:800px){.nav-links{background:#073b75}.nav-links a{color:#fff}}
+@media(prefers-reduced-motion:reduce){.hero,.showcase,.product-card{scroll-behavior:auto}}
+
 </style>
 <link rel="stylesheet" href="./main-site-refinement.css?v=1">
 
