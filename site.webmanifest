@@ -1,29 +1,24 @@
 {
-  "id": "./",
+  "id": "/",
   "name": "Koroma Leone Tech",
   "short_name": "Koroma Leone",
   "description": "Official Koroma Leone Tech website — practical digital platforms and software solutions from Sierra Leone.",
   "lang": "en",
-  "start_url": "./?source=installed-app",
-  "scope": "./",
+  "start_url": "/?source=pwa",
+  "scope": "/",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
   "orientation": "any",
   "background_color": "#091726",
   "theme_color": "#087d55",
   "categories": ["business", "productivity", "utilities"],
+  "prefer_related_applications": false,
   "icons": [
     {
-      "src": "./icon.svg",
-      "sizes": "192x192",
+      "src": "/pwa-icon.svg",
+      "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any"
-    },
-    {
-      "src": "./icon.svg",
-      "sizes": "512x512",
-      "type": "image/svg+xml",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ]
 }
