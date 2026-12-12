@@ -1,34 +1,18 @@
 "use strict";
-const CACHE_NAME = "koroma-leone-tech-site-v7";
+const CACHE_NAME = "koroma-leone-tech-site-v8";
 const CORE_ASSETS = [
-  "/",
-  "/index.html",
-  "/site.webmanifest",
-  "/pwa-icon.svg",
-  "/pwa-icon-192.png",
-  "/pwa-icon-512.png",
-  "/icon.svg",
-  "/koroma-leone-tech-crest.svg",
-  "/main-site-refinement.css",
-  "/homepage-premium-2026.css",
-  "/homepage-dynamic-motion.css",
-  "/support.html",
-  "/privacy.html",
-  "/terms.html",
-  "/sme-business-os.html",
-  "/education.html",
-  "/digital-academy.html",
-  "/academy-admin.html",
-  "/slfa-league-app.html",
-  "/install-help.html",
-  "/pwa-health.html",
-  "/offline.html"
+  "/", "/index.html", "/site.webmanifest", "/pwa-icon.svg",
+  "/pwa-icon-192.png", "/pwa-icon-512.png", "/icon.svg",
+  "/koroma-leone-tech-crest.svg", "/main-site-refinement.css",
+  "/homepage-premium-2026.css", "/homepage-dynamic-motion.css",
+  "/support.html", "/privacy.html", "/terms.html",
+  "/sme-business-os.html", "/education.html", "/digital-academy.html",
+  "/academy-admin.html", "/slfa-league-app.html", "/install-help.html",
+  "/pwa-health.html", "/mobile-experience.html", "/offline.html"
 ];
-
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    // Cache core pages independently so one optional missing page cannot block install.
     await Promise.allSettled(CORE_ASSETS.map(async path => {
       const response = await fetch(path, { cache: "reload" });
       if (response.ok) await cache.put(path, response);
@@ -36,23 +20,20 @@ self.addEventListener("install", event => {
     await self.skipWaiting();
   })());
 });
-
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys
-      .filter(key => key.startsWith("koroma-leone-tech-site-") && key !== CACHE_NAME)
-      .map(key => caches.delete(key)));
+    await Promise.all(keys.filter(key =>
+      key.startsWith("koroma-leone-tech-site-") && key !== CACHE_NAME
+    ).map(key => caches.delete(key)));
     await self.clients.claim();
   })());
 });
-
 self.addEventListener("fetch", event => {
   const request = event.request;
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-
   if (request.mode === "navigate") {
     event.respondWith((async () => {
       try {
@@ -63,16 +44,13 @@ self.addEventListener("fetch", event => {
         }
         return response;
       } catch {
-        const cachedPage = await caches.match(request, { ignoreSearch: true });
-        return cachedPage ||
+        return (await caches.match(request, { ignoreSearch: true })) ||
           (await caches.match("/offline.html")) ||
-          (await caches.match("/index.html")) ||
-          Response.error();
+          (await caches.match("/index.html")) || Response.error();
       }
     })());
     return;
   }
-
   event.respondWith((async () => {
     const cached = await caches.match(request);
     if (cached) return cached;
@@ -83,8 +61,6 @@ self.addEventListener("fetch", event => {
         await cache.put(request, response.clone());
       }
       return response;
-    } catch {
-      return cached || Response.error();
-    }
+    } catch { return cached || Response.error(); }
   })());
 });
