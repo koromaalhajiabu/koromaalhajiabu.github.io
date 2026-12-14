@@ -42,6 +42,7 @@
   box-shadow:0 7px 17px rgba(8,123,67,.16)!important;
 }
 .site-header .nav-mobile-action{display:none!important}
+.site-header .install-controller{display:none!important;position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important}
 .site-header .nav-mobile-action button{
   display:flex;
   width:100%;
