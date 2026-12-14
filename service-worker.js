@@ -1,5 +1,5 @@
 "use strict";
-const CACHE_NAME = "koroma-leone-tech-site-v25";
+const CACHE_NAME = "koroma-leone-tech-site-v26";
 // Keep first installation small; other same-origin pages and assets are cached on first visit.
 const CORE_ASSETS = [
   "/", "/index.html", "/site.webmanifest",
