@@ -537,14 +537,14 @@ body{color:var(--klt-text);-webkit-font-smoothing:antialiased}
 <link rel="stylesheet" href="./homepage-android-enterprise-design.css?v=1">
 <link rel="stylesheet" href="./homepage-premium-enterprise-v2.css">
 <link rel="stylesheet" href="./homepage-premium-visuals-v3.css?v=1">
-<link rel="stylesheet" href="./homepage-header-professional-v1.css?v=2">
+<link rel="stylesheet" href="./homepage-header-professional-v1.css?v=3">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-header">
  <div class="wrap nav">
   <a class="brand" href="#top" aria-label="Koroma Leone Tech home"><img class="brand-crest" src="./koroma-leone-tech-crest.svg" alt="" width="48" height="48"><span class="brand-full">Koroma Leone Tech</span><span class="brand-compact">Koroma Leone</span></a>
-  <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open navigation">Menu ☰</button>
+  <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open navigation"><span class="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span></button>
   <nav aria-label="Main navigation">
    <ul class="nav-links" id="navLinks">
     <li><a href="#platforms">Products</a></li><li><a href="#solutions">Solutions</a></li><li><a href="./education.html">Education Hub</a></li><li><a href="./digital-academy.html">Digital Academy</a></li><li><a href="#about">About</a></li><li><a href="./support.html">Support</a></li><li><a href="#contact">Contact</a></li>
@@ -799,8 +799,145 @@ const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHA
 const $=id=>document.getElementById(id);
 $("year").textContent=new Date().getFullYear();
 const menu=$("menuToggle"),nav=$("navLinks");
-menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));menu.setAttribute("aria-label",open?"Close navigation":"Open navigation");menu.textContent=open?"Close ✕":"Menu ☰";});
-nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false");menu.setAttribute("aria-label","Open navigation");menu.textContent="Menu ☰";}));
+(() => {
+  if (!menu || !nav) return;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const mobileQuery = window.matchMedia("(max-width: 1080px)");
+  const backdrop = document.createElement("div");
+  backdrop.className = "klt-nav-backdrop";
+  backdrop.setAttribute("aria-hidden", "true");
+  document.body.appendChild(backdrop);
+
+  let menuOpen = false;
+  let historyEntryAdded = false;
+  let savedScrollY = 0;
+  let pendingAfterHistory = null;
+
+  const setButtonState = open => {
+    menu.setAttribute("aria-expanded", String(open));
+    menu.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+    menu.querySelector(".menu-label").textContent = open ? "Close" : "Menu";
+    menu.classList.toggle("is-open", open);
+  };
+
+  const unlockPage = () => {
+    document.body.classList.remove("klt-menu-open");
+    document.body.style.position = "";
+    document.body.style.top = "";
+    document.body.style.left = "";
+    document.body.style.right = "";
+    document.body.style.width = "";
+    document.body.style.overflow = "";
+    window.scrollTo(0, savedScrollY);
+  };
+
+  const openMenu = () => {
+    if (menuOpen || !mobileQuery.matches) return;
+    menuOpen = true;
+    savedScrollY = window.scrollY || window.pageYOffset || 0;
+    document.body.style.position = "fixed";
+    document.body.style.top = "-" + savedScrollY + "px";
+    document.body.style.left = "0";
+    document.body.style.right = "0";
+    document.body.style.width = "100%";
+    document.body.style.overflow = "hidden";
+    document.body.classList.add("klt-menu-open");
+    nav.classList.add("open");
+    setButtonState(true);
+    try {
+      const currentState = history.state && typeof history.state === "object" ? history.state : {};
+      history.pushState({ ...currentState, __kltMobileMenu: true }, "", location.href);
+      historyEntryAdded = true;
+    } catch (error) {
+      historyEntryAdded = false;
+    }
+  };
+
+  const closeMenu = ({ fromPopState = false, focusButton = false, afterHistory = null } = {}) => {
+    if (!menuOpen) {
+      if (typeof afterHistory === "function") afterHistory();
+      return;
+    }
+    menuOpen = false;
+    nav.classList.remove("open");
+    setButtonState(false);
+    unlockPage();
+
+    const shouldReturnHistory = historyEntryAdded && !fromPopState;
+    historyEntryAdded = false;
+    if (shouldReturnHistory) {
+      pendingAfterHistory = typeof afterHistory === "function" ? afterHistory : null;
+      history.back();
+      if (pendingAfterHistory) {
+        window.setTimeout(() => {
+          if (!pendingAfterHistory) return;
+          const callback = pendingAfterHistory;
+          pendingAfterHistory = null;
+          callback();
+        }, 320);
+      }
+    } else if (typeof afterHistory === "function") {
+      afterHistory();
+    }
+
+    if (focusButton) menu.focus();
+  };
+
+  menu.addEventListener("click", () => {
+    if (menuOpen) closeMenu({ focusButton: true });
+    else openMenu();
+  });
+  backdrop.addEventListener("click", () => closeMenu({ focusButton: true }));
+
+  nav.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", event => {
+      const href = link.getAttribute("href") || "";
+      if (href.startsWith("#")) {
+        event.preventDefault();
+        const targetId = href.slice(1);
+        closeMenu({
+          afterHistory: () => {
+            const target = targetId ? document.getElementById(targetId) : document.getElementById("top");
+            if (target) {
+              history.replaceState(history.state, "", href || "#top");
+              target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+            }
+          }
+        });
+      } else {
+        closeMenu();
+      }
+    });
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && menuOpen) {
+      event.preventDefault();
+      closeMenu({ focusButton: true });
+    }
+  });
+
+  window.addEventListener("popstate", () => {
+    if (menuOpen) closeMenu({ fromPopState: true, focusButton: true });
+    if (pendingAfterHistory) {
+      const callback = pendingAfterHistory;
+      pendingAfterHistory = null;
+      callback();
+    }
+  });
+
+  const handleViewportChange = event => {
+    if (!event.matches && menuOpen) closeMenu();
+  };
+  if (mobileQuery.addEventListener) mobileQuery.addEventListener("change", handleViewportChange);
+  else mobileQuery.addListener(handleViewportChange);
+
+  window.KLTNav = {
+    close: () => closeMenu(),
+    open: openMenu,
+    isOpen: () => menuOpen
+  };
+})();
 const demos={
  overview:{title:"Business overview",description:"A sample interface showing how a business can review its main activities.",metrics:[["Sales records","Track"],["Stock records","Manage"],["Reports","Review"]],lines:[["Business workspace","Organised"],["Team permissions","Role-based"],["Operational reports","By module"]]},
  sales:{title:"Sales and POS",description:"A sample workflow preview for recording sales and reviewing checkout activity.",metrics:[["Checkout","Record"],["Payments","Track"],["Receipts","Issue"]],lines:[["Cash and digital payment records","Supported options"],["Sales history","Reviewable"],["Branch activity","Where configured"]]},
@@ -932,7 +1069,10 @@ $("enquiryForm").addEventListener("submit",async event=>{
         .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
       if (!current) return;
       sectionLinks.forEach(link => {
-        link.classList.toggle("klt-current", link.getAttribute("href") === "#" + current.target.id);
+        const isCurrent = link.getAttribute("href") === "#" + current.target.id;
+        link.classList.toggle("klt-current", isCurrent);
+        if (isCurrent) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
       });
     }, { rootMargin: "-28% 0px -60% 0px", threshold: [0, 0.1, 0.25, 0.45] });
     sections.forEach(section => activeObserver.observe(section));
@@ -1032,7 +1172,6 @@ $("enquiryForm").addEventListener("submit",async event=>{
 (() => {
   const source = document.getElementById("installAppBtn");
   const nav = document.getElementById("navLinks");
-  const menu = document.getElementById("menuToggle");
   const proxies = document.querySelectorAll("[data-install-proxy]");
   if (!source || !proxies.length) return;
   const sync = () => proxies.forEach(button => { button.hidden = source.hidden; });
@@ -1040,12 +1179,8 @@ $("enquiryForm").addEventListener("submit",async event=>{
   if ("MutationObserver" in window) new MutationObserver(sync).observe(source, { attributes: true, attributeFilter: ["hidden"] });
   proxies.forEach(button => button.addEventListener("click", () => {
     source.click();
-    if (nav) nav.classList.remove("open");
-    if (menu) {
-      menu.setAttribute("aria-expanded", "false");
-      menu.setAttribute("aria-label", "Open navigation");
-      menu.textContent = "Menu ☰";
-    }
+    if (window.KLTNav) window.KLTNav.close();
+    else if (nav) nav.classList.remove("open");
   }));
 })();
 </script>
