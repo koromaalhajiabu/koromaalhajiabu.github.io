@@ -325,7 +325,7 @@
   .site-header .nav-links a{font-size:.81rem!important}
   .site-header .nav-actions .btn{padding:8px 10px!important;font-size:.73rem!important}
 }
-@media(max-width:900px){
+@media(max-width:1080px){
   .site-header .nav{position:relative!important}
   .site-header .nav-links{
     gap:0!important;
