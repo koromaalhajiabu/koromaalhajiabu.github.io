@@ -537,22 +537,25 @@ body{color:var(--klt-text);-webkit-font-smoothing:antialiased}
 <link rel="stylesheet" href="./homepage-android-enterprise-design.css?v=1">
 <link rel="stylesheet" href="./homepage-premium-enterprise-v2.css">
 <link rel="stylesheet" href="./homepage-premium-visuals-v3.css?v=1">
+<link rel="stylesheet" href="./homepage-header-professional-v1.css?v=1">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-header">
  <div class="wrap nav">
-  <a class="brand" href="#top" aria-label="Koroma Leone Tech home"><img class="brand-crest" src="./koroma-leone-tech-crest.svg" alt="" width="48" height="48"><span>Koroma Leone Tech</span></a>
+  <a class="brand" href="#top" aria-label="Koroma Leone Tech home"><img class="brand-crest" src="./koroma-leone-tech-crest.svg" alt="" width="48" height="48"><span class="brand-full">Koroma Leone Tech</span><span class="brand-compact">Koroma Leone</span></a>
   <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open navigation">Menu ☰</button>
   <nav aria-label="Main navigation">
    <ul class="nav-links" id="navLinks">
     <li><a href="#platforms">Products</a></li><li><a href="#solutions">Solutions</a></li><li><a href="./education.html">Education Hub</a></li><li><a href="./digital-academy.html">Digital Academy</a></li><li><a href="#about">About</a></li><li><a href="./support.html">Support</a></li><li><a href="#contact">Contact</a></li>
+    <li class="nav-mobile-action"><a href="https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/" target="_blank" rel="noopener noreferrer">Sign in to your workspace ↗</a></li>
+    <li class="nav-mobile-action"><button type="button" data-install-proxy>Install Koroma Leone Tech ↓</button></li>
    </ul>
   </nav>
   <div class="nav-actions">
-   <button class="btn btn-primary btn-small" id="installAppBtn" type="button">Install app</button>
-   <a class="btn btn-outline btn-small" href="https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/" target="_blank" rel="noopener noreferrer">Sign in</a>
-   <a class="btn btn-primary btn-small" href="https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/" target="_blank" rel="noopener noreferrer">Get started <span aria-hidden="true">↗</span></a>
+   <button class="btn btn-primary btn-small nav-install" id="installAppBtn" type="button">Install app</button>
+   <a class="btn btn-outline btn-small nav-signin" href="https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/" target="_blank" rel="noopener noreferrer">Sign in</a>
+   <a class="btn btn-primary btn-small nav-get-started" href="https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/" target="_blank" rel="noopener noreferrer"><span class="cta-full-label">Get started</span><span class="cta-short-label">Enter</span> <span aria-hidden="true">↗</span></a>
   </div>
  </div>
 </header>
@@ -1022,6 +1025,28 @@ $("enquiryForm").addEventListener("submit",async event=>{
         });
     });
   }
+})();
+</script>
+
+<script id="klt-mobile-header-actions">
+(() => {
+  const source = document.getElementById("installAppBtn");
+  const nav = document.getElementById("navLinks");
+  const menu = document.getElementById("menuToggle");
+  const proxies = document.querySelectorAll("[data-install-proxy]");
+  if (!source || !proxies.length) return;
+  const sync = () => proxies.forEach(button => { button.hidden = source.hidden; });
+  sync();
+  if ("MutationObserver" in window) new MutationObserver(sync).observe(source, { attributes: true, attributeFilter: ["hidden"] });
+  proxies.forEach(button => button.addEventListener("click", () => {
+    source.click();
+    if (nav) nav.classList.remove("open");
+    if (menu) {
+      menu.setAttribute("aria-expanded", "false");
+      menu.setAttribute("aria-label", "Open navigation");
+      menu.textContent = "Menu ☰";
+    }
+  }));
 })();
 </script>
 
