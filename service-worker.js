@@ -23,9 +23,21 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter(key =>
+    const previousCaches = keys.filter(key =>
       key.startsWith("koroma-leone-tech-site-") && key !== CACHE_NAME
-    ).map(key => caches.delete(key)));
+    );
+    const currentCache = await caches.open(CACHE_NAME);
+
+    // Carry forward previously visited pages/assets, while keeping fresh precache entries.
+    for (const key of previousCaches) {
+      const previousCache = await caches.open(key);
+      for (const request of await previousCache.keys()) {
+        if (await currentCache.match(request)) continue;
+        const response = await previousCache.match(request);
+        if (response) await currentCache.put(request, response);
+      }
+      await caches.delete(key);
+    }
     await self.clients.claim();
   })());
 });
