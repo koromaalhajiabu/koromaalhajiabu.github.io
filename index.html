@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" href="./main-site-refinement.css?v=1" as="style">
+<link rel="preload" href="./homepage-performance-optimized-v1.css?v=1" as="style">
+<link rel="dns-prefetch" href="//cdn.jsdelivr.net">
 <meta name="google-site-verification" content="g8qGfuk6vjEhtyRSoRw7_CvNdFmTMpnYaygWC8hrwLQ" />
 <meta name="theme-color" content="#1f9d55">
 <meta name="description" content="Koroma Leone Tech builds practical business software, digital platforms and workflow solutions for businesses and institutions in Sierra Leone.">
@@ -531,14 +534,7 @@ body{color:var(--klt-text);-webkit-font-smoothing:antialiased}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
 <style id="klt-official-crest-style">.brand-crest{display:block;width:48px;height:48px;flex:0 0 48px;object-fit:contain;border-radius:12px;filter:drop-shadow(0 5px 12px rgba(0,0,0,.22))}.footer-brand .brand-crest{width:52px;height:52px;flex-basis:52px}@media(max-width:520px){.brand-crest{width:42px;height:42px;flex-basis:42px}}</style>
-<link rel="stylesheet" href="./homepage-premium-2026.css?v=6">
-<link rel="stylesheet" href="./homepage-dynamic-motion.css?v=1">
-<link rel="stylesheet" href="./homepage-sierra-leone-identity.css?v=2">
-<link rel="stylesheet" href="./homepage-android-enterprise-design.css?v=1">
-<link rel="stylesheet" href="./homepage-premium-enterprise-v2.css">
-<link rel="stylesheet" href="./homepage-premium-visuals-v3.css?v=1">
-<link rel="stylesheet" href="./homepage-header-professional-v1.css?v=3">
-<link rel="stylesheet" href="./site-responsive-audit-v1.css?v=1">
+<link rel="stylesheet" href="./homepage-performance-optimized-v1.css?v=1">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -791,14 +787,46 @@ body{color:var(--klt-text);-webkit-font-smoothing:antialiased}
  </div>
 </footer>
 <a class="floating-contact" href="https://wa.me/23275075818?text=Hello%20Koroma%20Leone%20Tech" target="_blank" rel="noopener noreferrer" aria-label="Contact Koroma Leone Tech on WhatsApp">WhatsApp ↗</a>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 "use strict";
 const SUPABASE_URL="https://nclncqlgnxnijlumznnt.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iPIsAysPnlvPCAoqntoNRg_dKcSZxKX";
-const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+let supabaseClient=null;
+let supabaseScriptPromise=null;
+function loadSupabaseClient(){
+ if(supabaseClient)return Promise.resolve(supabaseClient);
+ if(!supabaseScriptPromise){
+  supabaseScriptPromise=new Promise((resolve,reject)=>{
+   const initialise=()=>{
+    try{
+     if(!window.supabase||typeof window.supabase.createClient!=="function")throw new Error("The enquiry service is unavailable.");
+     supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+     resolve(supabaseClient);
+    }catch(error){reject(error);}
+   };
+   if(window.supabase&&typeof window.supabase.createClient==="function"){initialise();return;}
+   const script=document.createElement("script");
+   script.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+   script.async=true;
+   script.onload=initialise;
+   script.onerror=()=>reject(new Error("The enquiry service could not be loaded."));
+   document.head.appendChild(script);
+  }).catch(error=>{supabaseScriptPromise=null;throw error;});
+ }
+ return supabaseScriptPromise;
+}
 const $=id=>document.getElementById(id);
 $("year").textContent=new Date().getFullYear();
+const enquiryFormElement=$("enquiryForm");
+if(enquiryFormElement&&"IntersectionObserver"in window){
+ const enquiryObserver=new IntersectionObserver(entries=>{
+  if(entries.some(entry=>entry.isIntersecting)){
+   loadSupabaseClient().catch(()=>{});
+   enquiryObserver.disconnect();
+  }
+ },{rootMargin:"320px 0px"});
+ enquiryObserver.observe(enquiryFormElement);
+}
 const menu=$("menuToggle"),nav=$("navLinks");
 (() => {
   if (!menu || !nav) return;
@@ -960,7 +988,8 @@ $("enquiryForm").addEventListener("submit",async event=>{
  button.disabled=true;button.textContent="Submitting…";status.textContent="Sending your enquiry securely…";status.className="status";
  const payload={full_name:$("fullName").value.trim(),organisation:$("organisation").value.trim()||null,email:$("email").value.trim(),phone:$("phone").value.trim()||null,interest:$("interest").value,message:$("message").value.trim()||null,source:"koroma_leone_tech_public_website"};
  try{
-  const {error}=await supabaseClient.from("website_enquiries").insert(payload);
+  const client=await loadSupabaseClient();
+  const {error}=await client.from("website_enquiries").insert(payload);
   if(error)throw error;
   status.textContent="Thank you. Your enquiry has been received. Koroma Leone Tech will follow up using the contact details you provided.";
   status.className="status ok";form.reset();button.textContent="Enquiry submitted";
