@@ -50,6 +50,7 @@
   border:1px solid #c7d8e5!important;box-shadow:none!important;
 }
 .site-header .nav-actions .nav-signin:hover{background:#f1f7fb!important;border-color:#8eb2ca!important}
+.site-header .cta-short-label{display:none!important}
 .site-header .nav-actions .nav-get-started{
   color:#fff!important;background:linear-gradient(135deg,#087b43,#0b9854)!important;
   border:1px solid #087b43!important;box-shadow:0 7px 16px rgba(8,123,67,.16)!important;
@@ -142,6 +143,8 @@
   .site-header .nav-links{padding:9px 14px 13px!important}
 }
 @media(max-width:370px){
+  .site-header .cta-full-label{display:none!important}
+  .site-header .cta-short-label{display:inline!important}
   .site-header .brand{font-size:.8rem!important}
   .site-header .brand-crest{width:34px!important;height:34px!important;flex-basis:34px!important}
   .site-header .nav-actions .nav-get-started{padding:7px 8px!important;font-size:.7rem!important}
