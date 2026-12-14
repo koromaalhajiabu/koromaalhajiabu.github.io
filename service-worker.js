@@ -1,14 +1,14 @@
 "use strict";
-const CACHE_NAME = "koroma-leone-tech-site-v21";
+const CACHE_NAME = "koroma-leone-tech-site-v22";
+// Keep first installation small; other same-origin pages and assets are cached on first visit.
 const CORE_ASSETS = [
-  "/", "/index.html", "/site.webmanifest", "/pwa-icon.svg",
-  "/pwa-icon-192.png", "/pwa-icon-512.png", "/icon.svg",
-  "/koroma-leone-tech-crest.svg", "/main-site-refinement.css",
-  "/homepage-premium-2026.css", "/homepage-dynamic-motion.css",
-  "/support.html", "/privacy.html", "/terms.html",
-  "/sme-business-os.html", "/education.html", "/digital-academy.html",
-  "/academy-admin.html", "/slfa-league-app.html", "/install-help.html",
-  "/pwa-health.html", "/mobile-experience.html", "/security-reliability.html", "/homepage-sierra-leone-identity.css", "/homepage-android-enterprise-design.css", "/homepage-premium-enterprise-v2.css", "/homepage-premium-visuals-v3.css?v=1", "/homepage-header-professional-v1.css?v=3", "/site-responsive-audit-v1.css?v=1", "/offline.html"
+  "/", "/index.html", "/site.webmanifest",
+  "/pwa-icon.svg", "/pwa-icon-192.png", "/pwa-icon-512.png", "/icon.svg",
+  "/koroma-leone-tech-crest.svg",
+  "/main-site-refinement.css?v=1",
+  "/homepage-performance-optimized-v1.css?v=1",
+  "/site-responsive-audit-v1.css?v=1",
+  "/offline.html"
 ];
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
