@@ -5,19 +5,30 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preload" href="./homepage-full-style-performance-v2.css?v=2" as="style">
 <link rel="stylesheet" href="./homepage-full-style-performance-v2.css?v=2">
+<link rel="stylesheet" href="./homepage-conversion-v1.css?v=1">
+<link rel="sitemap" type="application/xml" href="./sitemap.xml">
 <link rel="dns-prefetch" href="//cdn.jsdelivr.net">
 <meta name="google-site-verification" content="g8qGfuk6vjEhtyRSoRw7_CvNdFmTMpnYaygWC8hrwLQ" />
 <meta name="theme-color" content="#1f9d55">
-<meta name="description" content="Koroma Leone Tech builds practical business software, digital platforms and workflow solutions for businesses and institutions in Sierra Leone.">
+<meta name="description" content="Explore Koroma Leone Tech business software, education platforms and digital workflow solutions. Request a guided walkthrough or scope a project in Freetown, Sierra Leone.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://koromaalhajiabu.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://koromaalhajiabu.github.io/">
-<meta property="og:title" content="Koroma Leone Tech | Digital systems for real work">
-<meta property="og:description" content="Business software, digital platforms and practical technology services from Freetown, Sierra Leone.">
-<meta property="og:image" content="https://koromaalhajiabu.github.io/koroma-leone-tech-crest.svg">
+<meta property="og:site_name" content="Koroma Leone Tech">
+<meta property="og:locale" content="en_SL">
+<meta property="og:title" content="Koroma Leone Tech | Business Software & Digital Platforms in Sierra Leone">
+<meta property="og:description" content="Explore business, education and institutional software. Request a guided product walkthrough or discuss a custom digital system with our Freetown-based team.">
+<meta property="og:image" content="https://koromaalhajiabu.github.io/pwa-icon-512.png">
+<meta property="og:image:alt" content="Koroma Leone Tech brand icon">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
 <meta name="twitter:card" content="summary">
-<title>Koroma Leone Tech | Digital Systems for Real Work</title>
+<meta name="twitter:title" content="Koroma Leone Tech | Business Software & Digital Platforms">
+<meta name="twitter:description" content="Business, education and institutional software from Freetown, Sierra Leone. Request a guided walkthrough.">
+<meta name="twitter:image" content="https://koromaalhajiabu.github.io/pwa-icon-512.png">
+<meta name="twitter:card" content="summary">
+<title>Koroma Leone Tech | Business Software & Digital Platforms in Sierra Leone</title>
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="./pwa-icon-192.png">
 <link rel="manifest" href="./site.webmanifest">
@@ -62,7 +73,7 @@
       "@id": "https://koromaalhajiabu.github.io/#webpage",
       "url": "https://koromaalhajiabu.github.io/",
       "name": "Koroma Leone Tech | Digital Systems for Real Work",
-      "description": "Koroma Leone Tech builds practical business software, digital platforms and workflow solutions for businesses and institutions in Sierra Leone.",
+      "description": "Business software, education platforms and digital workflow solutions from Freetown, Sierra Leone.",
       "isPartOf": {
         "@id": "https://koromaalhajiabu.github.io/#website"
       },
@@ -93,19 +104,23 @@
 <a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-header">
  <div class="wrap nav">
-  <a class="brand" href="#top" aria-label="Koroma Leone Tech home"><img class="brand-crest" src="./koroma-leone-tech-crest.svg" alt="" width="48" height="48"><span class="brand-full">Koroma Leone Tech</span><span class="brand-compact">Koroma Leone</span></a>
+  <a class="brand" href="#top" aria-label="Koroma Leone Tech home"><img class="brand-crest" src="./koroma-leone-tech-crest.svg" alt="" width="48" height="48"><span class="brand-full">Koroma Leone Tech</span></a>
   <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open navigation"><span class="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span></button>
   <nav aria-label="Main navigation">
    <ul class="nav-links" id="navLinks">
-    <li><a href="#platforms">Products</a></li><li><a href="#solutions">Solutions</a></li><li><a href="./education.html">Education Hub</a></li><li><a href="./digital-academy.html">Digital Academy</a></li><li><a href="#about">About</a></li><li><a href="./support.html">Support</a></li><li><a href="#contact">Contact</a></li>
-    <li class="nav-mobile-action"><a href="https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/" target="_blank" rel="noopener noreferrer">Sign in to your workspace ↗</a></li>
-    <li class="nav-mobile-action"><button type="button" data-install-proxy>Install Koroma Leone Tech ↓</button></li>
+    <li><a href="#platforms">Platforms</a></li>
+    <li><a href="#solutions">Solutions</a></li>
+    <li><a href="./education.html">Education</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li class="nav-mobile-action"><a href="https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/" target="_blank" rel="noopener noreferrer">Workspace sign in ↗</a></li>
+    <li class="nav-mobile-action"><button type="button" data-install-proxy>Install Koroma Leone Tech</button></li>
    </ul>
   </nav>
   <div class="nav-actions">
-   <button class="btn btn-primary btn-small nav-install" id="installAppBtn" type="button">Install app</button>
-   <a class="btn btn-outline btn-small nav-signin" href="https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/" target="_blank" rel="noopener noreferrer">Sign in</a>
-   <a class="btn btn-primary btn-small nav-get-started" href="https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/" target="_blank" rel="noopener noreferrer"><span class="cta-full-label">Get started</span><span class="cta-short-label">Enter</span> <span aria-hidden="true">↗</span></a>
+   <button class="install-controller" id="installAppBtn" type="button" aria-hidden="true" tabindex="-1" hidden>Install app</button>
+   <a class="btn btn-outline btn-small nav-signin" href="https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/" target="_blank" rel="noopener noreferrer">Workspace sign in <span aria-hidden="true">↗</span></a>
+   <a class="btn btn-primary btn-small nav-get-started" href="#contact" data-enquiry-interest="General project enquiry">Request a walkthrough</a>
   </div>
  </div>
 </header>
@@ -117,33 +132,33 @@
    <h1>Global-standard software built for <span class="gradient-text">Sierra Leone’s reality.</span></h1>
    <p class="hero-copy">Koroma Leone Tech develops practical digital platforms for businesses, schools, public services and sports organisations. Our focus is dependable workflows, mobile-friendly access and software designed around local operating conditions.</p>
    <div class="hero-actions">
-    <a class="btn btn-primary" href="https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/" target="_blank" rel="noopener noreferrer">Explore SME Business OS <span aria-hidden="true">↗</span></a>
-    <a class="btn btn-outline" href="#contact">Discuss a project</a>
+    <a class="btn btn-primary" href="#contact" data-enquiry-interest="SME Business OS">Request an SME OS walkthrough</a>
+    <a class="btn btn-outline" href="#platforms">Explore platforms <span aria-hidden="true">↓</span></a>
    </div>
    <div class="hero-note"><span><i></i> Mobile-first experiences</span><span><i></i> Practical workflows</span><span><i></i> Built in Sierra Leone</span></div>
   </div>
   <div class="showcase" aria-label="Illustrative business dashboard preview">
-   <div class="showcase-top"><div class="showcase-brand">KOROMA LEONE TECH <span style="color:var(--green)">/ SME OS</span></div><div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="preview-label">UI PREVIEW</span></div>
+   <div class="showcase-top"><div class="showcase-brand">KOROMA LEONE TECH <span style="color:var(--green)">/ SME OS</span></div><div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="preview-label">ILLUSTRATIVE UI</span></div>
    <div class="mockup">
     <aside class="mock-sidebar"><div class="mock-logo">KL BUSINESS</div><div class="mock-nav"><span class="active">Overview</span><span>Sales & POS</span><span>Inventory</span><span>Customers</span><span>Reports</span><span>Settings</span></div></aside>
     <div class="mock-main">
-     <div class="mock-title"><span>Business overview</span><span style="color:#168e64">● Live layout preview</span></div>
+     <div class="mock-title"><span>Business overview</span><span style="color:#168e64">Sample layout</span></div>
      <div class="mock-sub">A sample representation of an operations dashboard</div>
      <div class="mock-stats"><div class="mock-stat"><small>Sales summary</small><b>••••••</b></div><div class="mock-stat"><small>Stock items</small><b>•••</b></div><div class="mock-stat"><small>Open tasks</small><b>••</b></div></div>
      <div class="mock-chart"><div class="mock-chart-head"><span>Activity overview</span><span style="color:#168e64">Sample</span></div><div class="bars" aria-hidden="true"><i style="height:35%"></i><i style="height:61%"></i><i style="height:46%"></i><i style="height:82%"></i><i style="height:55%"></i><i style="height:94%"></i><i style="height:70%"></i><i style="height:86%"></i></div></div>
      <div class="mock-table"><div class="mock-row"><span>Workspace activity</span><span>Category</span><span>Status</span></div><div class="mock-row"><span>Product records</span><span>Inventory</span><span>Ready</span></div><div class="mock-row"><span>Sales records</span><span>POS</span><span>Tracked</span></div></div>
     </div>
    </div>
-   <div class="hero-visual-badges" aria-hidden="true"><span class="hero-badge hero-badge-top"><i></i> Designed around real work</span><span class="hero-badge hero-badge-bottom"><b>✦</b><span><strong>One connected ecosystem</strong><small>Business · Learning · Sports · Services</small></span></span></div>
+   <div class="hero-visual-badges" aria-hidden="true"><span class="hero-badge hero-badge-top"><i></i> Designed around real work</span><span class="hero-badge hero-badge-bottom"><b><svg class="klt-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2 1.8 7.2L21 12l-7.2 2.8L12 22l-2.8-7.2L2 12l7.2-2.8z"/></svg></b><span><strong>One connected ecosystem</strong><small>Business · Learning · Sports · Services</small></span></span></div>
    <p class="preview-disclaimer">Illustrative design preview only. Figures and records are sample placeholders, not customer data or a live system screenshot.</p>
   </div>
  </div>
 </section>
 <div class="trust-strip"><div class="wrap trust-items">
- <div class="trust-item"><span class="trust-icon">⌘</span><span>Purpose-built<br>business workflows</span></div>
- <div class="trust-item"><span class="trust-icon">▣</span><span>Mobile-conscious<br>interfaces</span></div>
- <div class="trust-item"><span class="trust-icon">↗</span><span>Clear implementation<br>and support</span></div>
- <div class="trust-item"><span class="trust-icon">⌂</span><span>Based in Freetown,<br>Sierra Leone</span></div>
+ <div class="trust-item"><span class="trust-icon"><svg class="klt-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span><span>Founder-led<br>software engineering</span></div>
+ <div class="trust-item"><span class="trust-icon"><svg class="klt-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M10 18.5h4M10 5h4"/></svg></span><span>Mobile-first<br>user experiences</span></div>
+ <div class="trust-item"><span class="trust-icon"><svg class="klt-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 20 6v5c0 5-3.4 8.2-8 10-4.6-1.8-8-5-8-10V6z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></span><span>Clear scope and<br>role-aware access</span></div>
+ <div class="trust-item"><span class="trust-icon"><svg class="klt-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.4"/></svg></span><span>Based in Freetown,<br>Sierra Leone</span></div>
 </div></div>
 
 <section id="platforms">
@@ -154,19 +169,19 @@
     <div class="product-meta"><span class="product-number">01 / BUSINESS OPERATIONS</span><span class="pill">Platform access</span></div>
     <div class="product-scene scene-business" aria-hidden="true">
  <div class="scene-shell"><div class="scene-toolbar"><span class="scene-monogram">KL</span><span>Koroma Workspace <i>/ Overview</i></span><b>●</b></div>
-  <div class="scene-workspace"><aside class="scene-rail"><i class="selected">▦</i><i>▤</i><i>◷</i><i>⚙</i></aside>
+  <div class="scene-workspace"><aside class="scene-rail"><i class="selected"><svg class="klt-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="8" height="8" rx="1.6"/><rect x="13" y="3" width="8" height="5" rx="1.4"/><rect x="13" y="10" width="8" height="11" rx="1.6"/><rect x="3" y="13" width="8" height="8" rx="1.6"/></svg></i><i><svg class="klt-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10v10h16V10M3 10l2-6h14l2 6"/><path d="M3 10a2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 3 0M9 20v-5h6v5"/></svg></i><i><svg class="klt-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5M8.5 11h7M8.5 15h4"/><path d="m8.5 8 1 1 2-2"/></svg></i><i><svg class="klt-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2"/></svg></i></aside>
    <div class="scene-canvas"><div class="scene-title-row"><b>Business overview</b><small>WORKSPACE</small></div>
-    <div class="scene-tiles"><span><i>▥</i>Sales</span><span><i>▦</i>Inventory</span><span><i>♙</i>People</span></div>
+    <div class="scene-tiles"><span><i><svg class="klt-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10v10h16V10M3 10l2-6h14l2 6"/><path d="M3 10a2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 3 0M9 20v-5h6v5"/></svg></i>Sales</span><span><i><svg class="klt-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="8" height="8" rx="1.6"/><rect x="13" y="3" width="8" height="5" rx="1.4"/><rect x="13" y="10" width="8" height="11" rx="1.6"/><rect x="3" y="13" width="8" height="8" rx="1.6"/></svg></i>Inventory</span><span><i><svg class="klt-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2"/></svg></i>People</span></div>
     <div class="scene-graph"><div class="scene-graph-head"><b>Activity overview</b><small>ILLUSTRATIVE</small></div><div class="scene-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
    </div>
   </div>
  </div><span class="scene-caption">ONE WORKSPACE · MANY WORKFLOWS</span>
 </div>
-    <div class="product-icon" aria-hidden="true">▦</div>
+    <div class="product-icon" aria-hidden="true"><svg class="klt-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="8" height="8" rx="1.6"/><rect x="13" y="3" width="8" height="5" rx="1.4"/><rect x="13" y="10" width="8" height="11" rx="1.6"/><rect x="3" y="13" width="8" height="8" rx="1.6"/></svg></div>
     <h3>Koroma Leone Tech SME Business OS</h3>
     <p>A modular business operations platform bringing day-to-day records and workflows into one workspace, with features enabled according to the organisation’s needs.</p>
     <ul class="product-points"><li>Sales, POS, inventory and purchasing workflows</li><li>Finance, accounting and operational records</li><li>School, municipal and service-sector modules</li><li>Customer accounts with email verification and workspace approval</li></ul>
-    <div class="card-actions"><a class="btn btn-primary" href="https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/" target="_blank" rel="noopener noreferrer">Open platform <span aria-hidden="true">↗</span></a><a class="btn btn-outline" href="./sme-business-os.html">Product details</a></div>
+    <div class="card-actions"><a class="btn btn-primary" href="https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/" target="_blank" rel="noopener noreferrer">Apply for workspace access <span aria-hidden="true">↗</span></a><a class="btn btn-outline" href="./sme-business-os.html">Product details</a></div>
    </article>
    <article class="product-card featured" id="digital-academy-platform">
     <div class="product-meta"><span class="product-number">02 / HIGHER EDUCATION &amp; PROFESSIONAL LEARNING</span><span class="pill">Student platform</span></div>
@@ -175,11 +190,11 @@
  <div class="academy-feature"><div class="academy-cover"><span>LEARN</span><b>01</b><i></i></div><div class="academy-info"><small>LEARNING PATHWAY</small><strong>Build your next skill</strong><span class="academy-progress"><i></i></span><em>Lessons · Resources · Assessments</em></div></div>
  <div class="academy-lessons"><span><b>01</b> Course overview <i>✓</i></span><span><b>02</b> Learning materials <i>↗</i></span><span><b>03</b> Practical assessment <i>→</i></span></div>
 </div><span class="scene-caption">LEARNING · RESOURCES · PROGRESS</span></div>
-    <div class="product-icon" aria-hidden="true">▣</div>
+    <div class="product-icon" aria-hidden="true"><svg class="klt-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20"/><path d="M8 7h8M8 10h7"/></svg></div>
     <h3>Koroma Leone Tech Digital Academy</h3>
     <p>A separate online learning platform for professional courses and supplementary diploma, bachelor’s and master’s-level academic support. Students can register, request enrolment and access published learning materials and assessments.</p>
     <ul class="product-points"><li>Structured professional and academic-support courses</li><li>Student accounts and enrolment requests</li><li>Published lessons, downloadable resources and assessments</li><li>Learning progress and course administration</li></ul>
-    <div class="card-actions"><a class="btn btn-primary" href="./digital-academy.html">Open Digital Academy <span aria-hidden="true">↗</span></a><a class="btn btn-outline" href="./education.html">Explore Education Hub</a></div>
+    <div class="card-actions"><a class="btn btn-primary" href="./digital-academy.html">Explore student platform <span aria-hidden="true">↗</span></a><a class="btn btn-outline" href="./education.html">Explore Education Hub</a></div>
    </article>
    <article class="product-card featured" id="education-platform">
     <div class="product-meta"><span class="product-number">03 / WASSCE LEARNING</span><span class="pill">Exam preparation</span></div>
@@ -188,11 +203,11 @@
  <div class="exam-content"><div class="exam-label">SAMPLE PRACTICE QUESTION <span>08 / 25</span></div><strong>Test your understanding.</strong><p>Choose the best answer, review your attempt and keep practising.</p>
   <div class="exam-option active"><i>A</i><span>Practise with topic-based questions</span><b>✓</b></div><div class="exam-option"><i>B</i><span>Review downloadable study notes</span></div><div class="exam-option"><i>C</i><span>Try a timed examination</span></div>
  </div></div><span class="scene-caption">PREPARE · PRACTISE · IMPROVE</span></div>
-    <div class="product-icon" aria-hidden="true">▤</div>
+    <div class="product-icon" aria-hidden="true"><svg class="klt-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5M8.5 11h7M8.5 15h4"/><path d="m8.5 8 1 1 2-2"/></svg></div>
     <h3>WASSCE Digital Classroom</h3>
     <p>An online learning and examination-preparation environment for WASSCE candidates, with subject resources, topic study packs and a timed examination simulator.</p>
     <ul class="product-points"><li>Published subject and topic study resources</li><li>Downloadable revision notes and practice worksheets</li><li>Timed examinations with saved attempts</li><li>Objective auto-marking and written-response review</li></ul>
-    <div class="card-actions"><a class="btn btn-primary" href="./education.html">Explore Education Hub <span aria-hidden="true">↗</span></a><a class="btn btn-outline" href="https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/wassce.html" target="_blank" rel="noopener noreferrer">Open student classroom ↗</a><a class="btn btn-outline" href="https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/wassce-admin.html" target="_blank" rel="noopener noreferrer">Classroom administration ↗</a></div>
+    <div class="card-actions"><a class="btn btn-primary" href="./education.html">Explore Education Hub <span aria-hidden="true">↗</span></a><a class="btn btn-outline" href="https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/wassce.html" target="_blank" rel="noopener noreferrer">Open student classroom ↗</a></div>
    </article>
    <article class="product-card">
     <div class="product-meta"><span class="product-number">04 / SPORTS TECHNOLOGY</span><span class="pill">Project preview</span></div>
@@ -202,35 +217,36 @@
  <div class="sports-nav"><span class="active">Fixtures</span><span>Results</span><span>Standings</span><span>Clubs</span></div>
  <div class="sports-footer"><i></i> Competition information at a glance</div>
 </div><span class="scene-caption">FIXTURES · RESULTS · COMPETITIONS</span></div>
-    <div class="product-icon" aria-hidden="true">⚽</div>
+    <div class="product-icon" aria-hidden="true"><svg class="klt-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m12 7 3.5 2.5-1.3 4h-4.4l-1.3-4zM12 7V3M8.5 9.5 5 8M9.8 13.5 7 18M14.2 13.5 17 18M15.5 9.5 19 8M7 18l5 3 5-3"/></svg></div>
     <h3>SLFA League App</h3>
     <p>A football league information and operations platform concept designed around competitions, clubs, fixtures, results and role-based administration.</p>
     <ul class="product-points"><li>Competition and club information</li><li>Fixtures, results and standings workflows</li><li>Structured administration and match information</li><li>Supporter-facing access on mobile devices</li></ul>
-    <div class="card-actions"><a class="btn btn-primary" href="https://koromaalhajiabu.github.io/slfa_league_app/" target="_blank" rel="noopener noreferrer">View platform <span aria-hidden="true">↗</span></a><a class="btn btn-outline" href="./slfa-league-app.html">Project details</a></div>
+    <div class="card-actions"><a class="btn btn-primary" href="https://koromaalhajiabu.github.io/slfa_league_app/" target="_blank" rel="noopener noreferrer">Explore league app <span aria-hidden="true">↗</span></a><a class="btn btn-outline" href="./slfa-league-app.html">Project details</a></div>
    </article>
    <article class="product-card">
     <div class="product-meta"><span class="product-number">05 / CREATIVE TOOLS</span><span class="pill">SME OS module</span></div>
     <div class="product-scene scene-studio" aria-hidden="true"><div class="studio-panel">
  <div class="studio-top"><span>KL <b>CREATIVE STUDIO</b></span><i>EDIT WORKSPACE</i></div>
- <div class="studio-workspace"><div class="studio-tools"><i>↖</i><i>▧</i><i>✧</i><i>◌</i><i>▱</i></div>
+ <div class="studio-workspace"><div class="studio-tools"><i><svg class="klt-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="8" height="8" rx="1.6"/><rect x="13" y="3" width="8" height="5" rx="1.4"/><rect x="13" y="10" width="8" height="11" rx="1.6"/><rect x="3" y="13" width="8" height="8" rx="1.6"/></svg></i><i><svg class="klt-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="1.7"/><path d="m4 17 5-5 3 3 3-4 5 6"/></svg></i><i><svg class="klt-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2 1.8 7.2L21 12l-7.2 2.8L12 22l-2.8-7.2L2 12l7.2-2.8z"/></svg></i><i><svg class="klt-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5M8.5 11h7M8.5 15h4"/><path d="m8.5 8 1 1 2-2"/></svg></i><i><svg class="klt-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2"/></svg></i></div>
   <div class="studio-canvas"><div class="studio-art"><span></span><i></i><b></b><em></em></div></div>
   <div class="studio-adjust"><b>Image controls</b><span>Brightness <i><u></u></i></span><span>Contrast <i><u></u></i></span><span>Colour <i><u></u></i></span></div>
  </div></div><span class="scene-caption">CREATE · REFINE · PUBLISH</span></div>
-    <div class="product-icon" aria-hidden="true">✦</div>
+    <div class="product-icon" aria-hidden="true"><svg class="klt-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="1.7"/><path d="m4 17 5-5 3 3 3-4 5 6"/></svg></div>
     <h3>Professional Photo &amp; Video Studio</h3>
     <p>A creative workspace within the SME Business OS for organisations that need image and video editing tools as part of their operations.</p>
     <ul class="product-points"><li>Photo and image editing workflows</li><li>Video editing tools within the platform</li><li>Workspace access subject to enabled modules</li></ul>
-    <div class="card-actions"><a class="btn btn-primary" href="https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/" target="_blank" rel="noopener noreferrer">Explore through SME OS ↗</a><a class="btn btn-outline" href="./sme-business-os.html">Module details</a></div>
+    <div class="card-actions"><a class="btn btn-primary" href="https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/" target="_blank" rel="noopener noreferrer">Open SME OS workspace ↗</a><a class="btn btn-outline" href="./sme-business-os.html">Module details</a></div>
    </article>
   </div>
+  <p class="platform-proof-note"><span aria-hidden="true"><svg class="klt-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 20 6v5c0 5-3.4 8.2-8 10-4.6-1.8-8-5-8-10V6z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></span><span><strong>Assess the product directly.</strong> Public product links and labelled interface previews are provided where available. We do not publish invented client logos, usage figures or outcome claims; verified case studies will be added only with evidence and permission.</span></p>
  </div>
 </section>
 
 <section class="section-dark" id="sme-preview">
  <div class="wrap demo-grid">
-  <div class="demo-copy"><span class="kicker">Inside the SME Business OS</span><h2>One platform. Different business workflows.</h2><p>The SME Business OS is designed to support organisations with different operating needs. A workspace is configured around the business application and the modules available to that business.</p>
-   <div class="demo-list"><div><b>1</b><span>Customers register with an email address and confirm it.</span></div><div><b>2</b><span>They submit a business application for your review.</span></div><div><b>3</b><span>You approve the application before the business workspace is provisioned.</span></div></div>
-   <p style="margin-top:23px"><a class="btn btn-primary" href="https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/" target="_blank" rel="noopener noreferrer">Get started with SME OS ↗</a></p>
+  <div class="demo-copy"><span class="kicker">Guided product preview</span><h2>Inspect the workflow before you commit.</h2><p>Explore the sample SME Business OS panels to understand how common business activities can be presented in one workspace. Then request a walkthrough focused on your organisation’s real requirements.</p>
+   <div class="demo-list"><div><b>1</b><span>Choose a workflow such as overview, sales, inventory or school administration.</span></div><div><b>2</b><span>Review the sample interface and the way information is grouped.</span></div><div><b>3</b><span>Ask for a guided discussion about configuration, access and deployment.</span></div></div>
+   <p style="margin-top:23px"><a class="btn btn-primary" href="#contact" data-enquiry-interest="SME Business OS">Request an SME OS walkthrough <span aria-hidden="true">→</span></a></p>
   </div>
   <div class="demo-board">
    <div class="demo-tabs" role="tablist" aria-label="SME Business OS feature preview">
@@ -251,15 +267,15 @@
 
 <section id="solutions">
  <div class="wrap">
-  <div class="section-heading"><span class="kicker">Solutions by sector</span><h2>Built around the way your organisation works</h2><p>We start with the people, records and processes involved, then agree a suitable scope before development or deployment.</p></div>
+  <div class="section-heading"><span class="kicker">Solutions by sector</span><h2>Start with the workflow your team needs to improve.</h2><p>Tell us about your users, records and operating environment. We will discuss fit and scope before proposing a build or deployment.</p></div>
   <div class="solution-grid">
-   <article class="solution"><div class="solution-icon" aria-hidden="true">▤</div><h3>Small and growing businesses</h3><p>Sales, stock, purchasing, customer records, finance workflows and multi-branch operations.</p></article>
-   <article class="solution"><div class="solution-icon" aria-hidden="true">▣</div><h3>Schools and education</h3><p>Admissions, student information, academic administration and school-facing portals.</p></article>
-   <article class="solution"><div class="solution-icon" aria-hidden="true">⚽</div><h3>Sports organisations</h3><p>Competition information, club administration, fixtures, results and stakeholder communication.</p></article>
-   <article class="solution"><div class="solution-icon" aria-hidden="true">⌂</div><h3>Public and municipal services</h3><p>Revenue records, taxpayer workflows, field collection support and administrative oversight.</p></article>
-   <article class="solution"><div class="solution-icon" aria-hidden="true">✚</div><h3>Healthcare and institutions</h3><p>Workflow planning for service delivery, records, inventory and internal reporting, subject to privacy and regulatory requirements.</p></article>
-   <article class="solution"><div class="solution-icon" aria-hidden="true">⌘</div><h3>Professional services</h3><p>Bookings, client management, project tracking and custom operational applications.</p></article>
-   <article class="solution"><div class="solution-icon" aria-hidden="true">✧</div><h3>Creative and media studios</h3><p>Photo and video production workflows, with editing tools available through the relevant SME Business OS module.</p></article>
+   <article class="solution"><div class="solution-icon" aria-hidden="true"><svg class="klt-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10v10h16V10M3 10l2-6h14l2 6"/><path d="M3 10a2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 3 0M9 20v-5h6v5"/></svg></div><h3>Small and growing businesses</h3><p>Sales, stock, purchasing, customer records, finance workflows and multi-branch operations.</p><a class="solution-link" href="#contact" data-enquiry-interest="SME Business OS">Discuss business software <span aria-hidden="true">→</span></a></article>
+   <article class="solution"><div class="solution-icon" aria-hidden="true"><svg class="klt-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20"/><path d="M8 7h8M8 10h7"/></svg></div><h3>Schools and education</h3><p>Admissions, student information, academic administration and school-facing portals.</p><a class="solution-link" href="#contact" data-enquiry-interest="School management solution">Scope a school system <span aria-hidden="true">→</span></a></article>
+   <article class="solution"><div class="solution-icon" aria-hidden="true"><svg class="klt-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m12 7 3.5 2.5-1.3 4h-4.4l-1.3-4zM12 7V3M8.5 9.5 5 8M9.8 13.5 7 18M14.2 13.5 17 18M15.5 9.5 19 8M7 18l5 3 5-3"/></svg></div><h3>Sports organisations</h3><p>Competition information, club administration, fixtures, results and stakeholder communication.</p><a class="solution-link" href="#contact" data-enquiry-interest="Football league platform">Discuss sports technology <span aria-hidden="true">→</span></a></article>
+   <article class="solution"><div class="solution-icon" aria-hidden="true"><svg class="klt-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 21h18M5 21V6l7-3 7 3v15M9 9h1M14 9h1M9 13h1M14 13h1M10 21v-4h4v4"/></svg></div><h3>Public and municipal services</h3><p>Revenue records, taxpayer workflows, field collection support and administrative oversight.</p><a class="solution-link" href="#contact" data-enquiry-interest="Public or municipal workflow">Scope a public workflow <span aria-hidden="true">→</span></a></article>
+   <article class="solution"><div class="solution-icon" aria-hidden="true"><svg class="klt-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/></svg></div><h3>Healthcare and institutions</h3><p>Workflow planning for service delivery, records, inventory and internal reporting, subject to privacy and regulatory requirements.</p><a class="solution-link" href="#contact" data-enquiry-interest="Institutional or healthcare software">Discuss institutional needs <span aria-hidden="true">→</span></a></article>
+   <article class="solution"><div class="solution-icon" aria-hidden="true"><svg class="klt-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2"/></svg></div><h3>Professional services</h3><p>Bookings, client management, project tracking and custom operational applications.</p><a class="solution-link" href="#contact" data-enquiry-interest="Custom software consultation">Scope a custom system <span aria-hidden="true">→</span></a></article>
+   <article class="solution"><div class="solution-icon" aria-hidden="true"><svg class="klt-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="1.7"/><path d="m4 17 5-5 3 3 3-4 5 6"/></svg></div><h3>Creative and media studios</h3><p>Photo and video production workflows, with editing tools available through the relevant SME Business OS module.</p><a class="solution-link" href="#contact" data-enquiry-interest="Creative studio module">Discuss creative tools <span aria-hidden="true">→</span></a></article>
   </div>
  </div>
 </section>
@@ -279,33 +295,75 @@
 
 <section id="about" class="about-band">
  <div class="wrap about-grid">
-  <div class="about-copy"><span class="kicker">About Koroma Leone Tech</span><h2>Practical software, grounded in local needs.</h2><p>Koroma Leone Tech is a software development initiative based in Freetown, Sierra Leone. The focus is on building useful digital systems that make everyday work easier to organise, understand and manage.</p><p>We value clear communication, usable interfaces and solutions shaped around real operating conditions. Work is scoped honestly, with product availability and delivery arrangements discussed before commitment.</p><a class="btn btn-outline" href="./support.html">Get support and information</a></div>
-  <div class="about-points"><div class="about-point"><b>01</b><span>Problem-led software design rather than features for their own sake.</span></div><div class="about-point"><b>02</b><span>Mobile-conscious interfaces for teams using phones and desktops.</span></div><div class="about-point"><b>03</b><span>Clear onboarding and role-based access where supported by the product.</span></div><div class="about-point"><b>04</b><span>Project scope and readiness discussed transparently.</span></div></div>
+  <div class="about-copy"><span class="kicker">About Koroma Leone Tech</span><h2>Founder-led engineering, grounded in local operating conditions.</h2><p>Koroma Leone Tech is a founder-led software development initiative based in Freetown, Sierra Leone. It builds practical digital platforms for businesses, schools, sports organisations and institutions.</p><p>The approach is direct: understand the workflow, agree what is in scope, demonstrate the relevant product or design, and confirm delivery and support arrangements before commitment.</p><a class="btn btn-outline" href="./support.html">Read about support and delivery</a><p class="about-credential"><strong>Engineering background</strong><br>Founder-led development informed by a BSc (Hons) in Software Engineering with Multimedia, Limkokwing University (2024).</p></div>
+  <div class="about-points">
+   <div class="about-point"><b>01</b><span><strong>Local communication and support</strong>Direct project discussions from Freetown, with clear onboarding and follow-up arrangements.</span></div>
+   <div class="about-point"><b>02</b><span><strong>Mobile-first, practical interfaces</strong>Layouts are designed for phones and desktop use, with low-bandwidth and offline requirements reviewed for each project.</span></div>
+   <div class="about-point"><b>03</b><span><strong>Security and permissions considered</strong>Authentication, role-based access and workspace boundaries are planned according to the system and its users.</span></div>
+   <div class="about-point"><b>04</b><span><strong>Honest product readiness</strong>Illustrative previews are labelled. Features, deployment status and delivery scope are confirmed before organisations rely on them.</span></div>
+  </div>
  </div>
 </section>
 
 <section id="contact">
  <div class="wrap contact-grid">
-  <div class="contact-copy"><span class="kicker">Contact our team</span><h2>Tell us what you want to improve.</h2><p>Ask about SME Business OS, discuss a digital project, or explain a workflow your organisation wants to improve. You do not need a platform account to send an enquiry.</p><div class="contact-options">
-   <a class="contact-option" href="mailto:koromaalhajiabu0@gmail.com"><span class="ico" aria-hidden="true">@</span><span><small>Email</small><strong>koromaalhajiabu0@gmail.com</strong></span></a>
-   <a class="contact-option" href="tel:+23275075818"><span class="ico" aria-hidden="true">☎</span><span><small>Call</small><strong>+232 75 075 818</strong></span></a>
-   <a class="contact-option" href="https://wa.me/23275075818?text=Hello%20Koroma%20Leone%20Tech%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">W</span><span><small>WhatsApp</small><strong>Message Koroma Leone Tech ↗</strong></span></a>
-  </div><p class="fine-print">For urgent account access problems, include the platform name and the email address used to register. Never send passwords, one-time codes or sensitive identity documents by email or WhatsApp.</p></div>
+  <div class="contact-copy"><span class="kicker">Project enquiries and product walkthroughs</span><h2>Tell us what you need to make work better.</h2><p>Request a product walkthrough, ask about workspace access or describe a custom system. You do not need a platform account to contact Koroma Leone Tech.</p><div class="contact-options">
+   <a class="contact-option" href="mailto:koromaalhajiabu0@gmail.com"><span class="ico" aria-hidden="true"><svg class="klt-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><span><small>Email</small><strong>koromaalhajiabu0@gmail.com</strong></span></a>
+   <a class="contact-option" href="tel:+23275075818"><span class="ico" aria-hidden="true"><svg class="klt-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M10 18.5h4M10 5h4"/></svg></span><span><small>Call</small><strong>+232 75 075 818</strong></span></a>
+   <a class="contact-option" href="https://wa.me/23275075818?text=Hello%20Koroma%20Leone%20Tech%2C%20I%20would%20like%20to%20discuss%20a%20product%20or%20project." target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true"><svg class="klt-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8.6 8.6 0 0 1-3.3-.7L4 20l1.3-4A7 7 0 0 1 4 12c0-4.1 3.6-7.5 8-7.5s8 3.1 8 7z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg></span><span><small>WhatsApp</small><strong>Message Koroma Leone Tech ↗</strong></span></a>
+  </div><p class="fine-print">For account access support, identify the platform and the email address used to register. Never send passwords, one-time codes or sensitive identity documents by email or WhatsApp.</p></div>
   <div class="form-card">
-   <h3>Send a project enquiry</h3><p class="form-intro">Complete the form and your enquiry will be sent to our secure enquiry inbox.</p>
+   <h3>Request a walkthrough or project discussion</h3><p class="form-intro">Share a few details so we can direct your enquiry to the right product or project discussion. Planning questions are optional.</p>
    <form id="enquiryForm">
     <div class="form-grid">
      <div class="field"><label for="fullName">Your full name *</label><input id="fullName" maxlength="120" required autocomplete="name"></div>
      <div class="field"><label for="organisation">Organisation</label><input id="organisation" maxlength="160" autocomplete="organization"></div>
      <div class="field"><label for="email">Email address *</label><input id="email" type="email" maxlength="254" required autocomplete="email"></div>
      <div class="field"><label for="phone">Phone / WhatsApp</label><input id="phone" type="tel" maxlength="40" autocomplete="tel"></div>
-     <div class="field full"><label for="interest">What are you interested in? *</label><select id="interest" required><option value="General project enquiry">General project enquiry</option><option value="SME Business OS">SME Business OS</option><option value="Football league platform">Football league platform</option><option value="School management solution">School management solution</option><option value="Institutional or healthcare software">Institutional or healthcare software</option><option value="Custom software consultation">Custom software consultation</option><option value="Technical support and training">Technical support and training</option></select></div>
-     <div class="field full"><label for="message">Tell us a little about your requirements</label><textarea id="message" rows="4" maxlength="2000" placeholder="What are you trying to achieve?"></textarea></div>
+     <div class="field full"><label for="interest">What would you like to discuss? *</label><select id="interest" required>
+      <option value="General project enquiry">General project enquiry</option>
+      <option value="SME Business OS">SME Business OS demo / workspace</option>
+      <option value="Digital Academy">Digital Academy</option>
+      <option value="WASSCE Digital Classroom">WASSCE Digital Classroom</option>
+      <option value="Football league platform">SLFA League App / sports platform</option>
+      <option value="School management solution">School management solution</option>
+      <option value="Public or municipal workflow">Public or municipal workflow</option>
+      <option value="Institutional or healthcare software">Institutional or healthcare software</option>
+      <option value="Creative studio module">Photo &amp; video studio module</option>
+      <option value="Custom software consultation">Custom software / integrations</option>
+      <option value="Technical support and training">Technical support and training</option>
+     </select></div>
+     <div class="form-divider">Project planning (optional)</div>
+     <div class="field"><label for="deploymentScale">Deployment scale</label><select id="deploymentScale">
+      <option value="">Not yet decided</option>
+      <option value="One person or small team">One person or small team</option>
+      <option value="One shop or one location">One shop or one location</option>
+      <option value="Multiple branches or sites">Multiple branches or sites</option>
+      <option value="School or institution">School or institution</option>
+      <option value="District or national programme">District or national programme</option>
+     </select></div>
+     <div class="field"><label for="budgetApproach">Budget readiness</label><select id="budgetApproach">
+      <option value="">Prefer not to say</option>
+      <option value="Budget not yet determined">Budget not yet determined</option>
+      <option value="Planning a budget">Planning a budget</option>
+      <option value="Budget approved or allocated">Budget approved or allocated</option>
+      <option value="Seeking funding or a delivery partner">Seeking funding or a delivery partner</option>
+      <option value="Would prefer to discuss budget privately">Would prefer to discuss privately</option>
+     </select><p class="field-hint">No amount is required at this stage.</p></div>
+     <div class="field full"><label for="projectTimeline">Expected timeline</label><select id="projectTimeline">
+      <option value="">No fixed timeline</option>
+      <option value="Within one month">Within one month</option>
+      <option value="One to three months">One to three months</option>
+      <option value="Three to six months">Three to six months</option>
+      <option value="More than six months">More than six months</option>
+      <option value="Exploring options only">Exploring options only</option>
+     </select></div>
+     <div class="field full"><label for="message">What are you trying to achieve?</label><textarea id="message" rows="4" maxlength="2000" placeholder="Briefly describe the workflow, users or problem you want to address."></textarea></div>
     </div>
     <div class="honeypot" aria-hidden="true"><label for="website">Leave this field blank</label><input id="website" tabindex="-1" autocomplete="off"></div>
-    <button class="btn btn-primary" id="submitBtn" type="submit" style="width:100%">Submit enquiry <span aria-hidden="true">→</span></button>
+    <button class="btn btn-primary" id="submitBtn" type="submit" style="width:100%">Send project enquiry <span aria-hidden="true">→</span></button>
     <p class="status" id="formStatus" role="status" aria-live="polite"></p>
-    <p class="fine-print">Do not include passwords, bank details, identity documents or confidential medical information in this form. Read our <a href="./privacy.html">privacy notice</a>.</p>
+    <p class="fine-print">Do not include passwords, bank details, identity documents or confidential medical information. Read our <a href="./privacy.html">privacy notice</a>.</p>
    </form>
   </div>
  </div>
@@ -316,6 +374,7 @@
   <div class="section-heading"><span class="kicker">Frequently asked questions</span><h2>What to expect</h2><p>Information for visitors and organisations considering a platform or software project.</p></div>
   <div class="faq-list">
    <details><summary>Do I need an account to make an enquiry?</summary><p>No. Anyone can use the public enquiry form or contact Koroma Leone Tech by email, phone or WhatsApp. An account is only needed for the SME Business OS platform.</p></details>
+   <details><summary>Can I inspect a product before discussing a project?</summary><p>Yes. The website links to public product environments where available and includes clearly labelled interactive sample previews. Some workspaces require registration and approval; a guided walkthrough can be requested through the enquiry form. Sample figures and interface mockups are not customer records or performance evidence.</p></details>
    <details><summary>How do I start using the SME Business OS?</summary><p>Open the SME Business OS link, create an account and confirm your email address. You can then submit a business application. Workspace access is provided after the application is reviewed and approved.</p></details>
    <details><summary>Does email verification automatically give me a business workspace?</summary><p>No. Email verification confirms the account email address. The business application must still be approved before a workspace is provisioned.</p></details>
    <details><summary>Can Koroma Leone Tech build software for my organisation?</summary><p>Send an enquiry describing the workflow, users and intended outcome. The requirements, feasibility, scope and delivery arrangements can then be discussed.</p></details>
@@ -325,7 +384,7 @@
 </section>
 
 <section>
- <div class="wrap"><div class="final-cta"><span class="kicker">Start with a clear next step</span><h2>Make your next workflow easier to manage.</h2><p>Open the SME Business OS to register, or contact us to discuss the right digital solution for your organisation.</p><div class="hero-actions" style="justify-content:center;margin-bottom:0"><a class="btn btn-primary" href="https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/" target="_blank" rel="noopener noreferrer">Create an account / sign in ↗</a><a class="btn btn-outline" href="#contact">Send an enquiry</a></div></div></div>
+ <div class="wrap"><div class="final-cta"><span class="kicker">A practical next step</span><h2>Move from an idea to a clear project scope.</h2><p>Tell us about your users, workflow and intended outcome. We can discuss product fit, a guided walkthrough or the scope of a custom system.</p><div class="hero-actions" style="justify-content:center;margin-bottom:0"><a class="btn btn-primary" href="#contact" data-enquiry-interest="Custom software consultation">Scope a custom system</a><a class="btn btn-outline" href="#platforms">Compare available platforms</a></div></div></div>
 </section>
 </main>
 <footer class="site-footer">
@@ -534,12 +593,24 @@ function showDemo(key){
 }
 document.querySelectorAll(".demo-tab").forEach(button=>button.addEventListener("click",()=>showDemo(button.dataset.demo)));
 document.querySelector(".demo-tabs").addEventListener("keydown",event=>{if(!["ArrowRight","ArrowLeft","Home","End"].includes(event.key))return;const tabs=[...document.querySelectorAll(".demo-tab")],index=tabs.indexOf(document.activeElement);let next=index;if(event.key==="ArrowRight")next=(index+1)%tabs.length;if(event.key==="ArrowLeft")next=(index-1+tabs.length)%tabs.length;if(event.key==="Home")next=0;if(event.key==="End")next=tabs.length-1;event.preventDefault();tabs[next].focus();showDemo(tabs[next].dataset.demo);});
+document.querySelectorAll("[data-enquiry-interest]").forEach(link=>{
+ link.addEventListener("click",()=>{
+  const select=$("interest"),value=link.dataset.enquiryInterest;
+  if(select&&Array.from(select.options).some(option=>option.value===value))select.value=value;
+ });
+});
 $("enquiryForm").addEventListener("submit",async event=>{
  event.preventDefault();const form=event.currentTarget,status=$("formStatus"),button=$("submitBtn");
  if($("website").value.trim())return;
  if(!form.reportValidity())return;
  button.disabled=true;button.textContent="Submitting…";status.textContent="Sending your enquiry securely…";status.className="status";
- const payload={full_name:$("fullName").value.trim(),organisation:$("organisation").value.trim()||null,email:$("email").value.trim(),phone:$("phone").value.trim()||null,interest:$("interest").value,message:$("message").value.trim()||null,source:"koroma_leone_tech_public_website"};
+ const extraDetails=[
+  ["Deployment scale",$("deploymentScale").value],
+  ["Budget readiness",$("budgetApproach").value],
+  ["Expected timeline",$("projectTimeline").value]
+ ].filter(([,value])=>Boolean(value)).map(([label,value])=>label+": "+value);
+ const enquiryMessage=[$("message").value.trim(),extraDetails.length?"Project planning details:\\n"+extraDetails.join("\\n"): ""].filter(Boolean).join("\\n\\n");
+ const payload={full_name:$("fullName").value.trim(),organisation:$("organisation").value.trim()||null,email:$("email").value.trim(),phone:$("phone").value.trim()||null,interest:$("interest").value,message:enquiryMessage||null,source:"koroma_leone_tech_public_website"};
  try{
   const client=await loadSupabaseClient();
   const {error}=await client.from("website_enquiries").insert(payload);
