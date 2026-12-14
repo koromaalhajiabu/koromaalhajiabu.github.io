@@ -1,0 +1,175 @@
+/* Koroma Leone Tech — cross-page responsive quality layer
+   Applied after each page's existing styles; preserves page-specific layouts. */
+
+:root{
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+  scroll-padding-top:clamp(68px,10vh,100px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{
+  width:100%;
+  max-width:100%;
+  overflow-x:hidden;
+  overflow-x:clip;
+}
+body{
+  min-width:320px;
+  max-width:100%;
+  overflow-x:hidden;
+  overflow-x:clip;
+  -webkit-tap-highlight-color:transparent;
+}
+:where(main,header,footer,section,article,aside,nav,form,fieldset,figure,
+.wrap,.container,.shell,.layout,.grid,.grid2,.hero-grid,.auth-layout,
+.dashboard-grid,.lesson-layout,.contact-grid,.form-grid){
+  min-width:0;
+}
+:where(.grid,.grid2,.stats,.layout,.hero-grid,.auth-layout,.dashboard-grid,
+.lesson-layout,.contact-grid,.form-grid,.toolbar,.foot,.footer-grid) > *{
+  min-width:0;
+}
+img,picture,video,canvas,svg{
+  max-width:100%;
+}
+img,video,canvas{
+  height:auto;
+}
+iframe,embed,object{
+  display:block;
+  max-width:100%;
+}
+iframe{width:100%;border:0}
+:where(input,select,textarea,button){
+  max-width:100%;
+  font:inherit;
+}
+:where(input,select,textarea){
+  min-width:0;
+}
+:where(input[type="text"],input[type="email"],input[type="password"],
+input[type="tel"],input[type="search"],input[type="url"],input[type="number"],
+select,textarea){
+  width:100%;
+}
+:where(button,[role="button"],input[type="submit"],input[type="button"],select,summary){
+  touch-action:manipulation;
+}
+:where(button,[role="button"],input[type="submit"],input[type="button"],select){
+  min-height:44px;
+}
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{
+  outline-offset:3px;
+}
+:where(h1,h2,h3,h4,p,li,td,th,label,summary){
+  overflow-wrap:break-word;
+}
+:where(a[href^="mailto:"],a[href^="tel:"]){
+  overflow-wrap:anywhere;
+}
+pre{
+  max-width:100%;
+  overflow-x:auto;
+  overscroll-behavior-inline:contain;
+  -webkit-overflow-scrolling:touch;
+}
+code,kbd,samp{
+  max-width:100%;
+  overflow-wrap:anywhere;
+}
+table{
+  max-width:100%;
+  border-collapse:collapse;
+}
+td,th{overflow-wrap:anywhere}
+fieldset{max-width:100%}
+:where(.field,.form-field,.form-group){min-width:0}
+:where(.field input,.field select,.field textarea,
+.form-field input,.form-field select,.form-field textarea,
+.form-group input,.form-group select,.form-group textarea){
+  width:100%;
+  min-width:0;
+}
+:where(.btn,.button,button[type="submit"]){
+  max-width:100%;
+  white-space:normal;
+  text-align:center;
+}
+:where(.wrap,.container,.shell){
+  margin-inline:auto;
+}
+section,[id]{scroll-margin-top:clamp(68px,10vh,100px)}
+
+/* Tablet: tighten page gutters and prevent multi-column children from forcing width. */
+@media(max-width:900px){
+  :where(.grid,.grid2,.stats,.layout,.hero-grid,.auth-layout,.dashboard-grid,
+  .lesson-layout,.contact-grid,.form-grid,.toolbar,.footer-grid) > *{
+    min-width:0;
+  }
+  :where(.toolbar,.foot,.footer-bottom,.footer-grid){
+    flex-wrap:wrap;
+  }
+}
+
+/* Phones: consistent side gutters and controls that remain easy to tap. */
+@media(max-width:620px){
+  :where(.wrap,.container,.shell){
+    width:calc(100% - 32px);
+    max-width:100%;
+  }
+  :where(input,select,textarea){
+    font-size:16px;
+  }
+  :where(.field,.form-field,.form-group){
+    width:100%;
+  }
+  :where(.toolbar,.foot,.footer-bottom,.foot-links,.footer-grid){
+    gap:12px;
+  }
+  :where(.card,.panel,.form-card,.auth-box){
+    min-width:0;
+    max-width:100%;
+  }
+  :where(.lead,.intro,.section-heading p){
+    max-width:100%;
+  }
+  :where(.foot-links,.footer-bottom){
+    overflow-wrap:anywhere;
+  }
+}
+
+/* Narrow phones: reduce large headings and protect compact preview interfaces. */
+@media(max-width:420px){
+  h1{
+    font-size:clamp(1.95rem,8.2vw,2.65rem);
+    line-height:1.08;
+  }
+  h2{
+    font-size:clamp(1.55rem,6.8vw,2.15rem);
+    line-height:1.14;
+  }
+  :where(.wrap,.container,.shell){
+    width:calc(100% - 28px);
+  }
+  :where(.card,.panel,.form-card){
+    padding-inline:clamp(14px,4vw,20px);
+  }
+}
+
+/* Extra-small Android screens: avoid cramped multi-metric dashboards. */
+@media(max-width:360px){
+  :where(.stats,.metric-grid,.summary){
+    grid-template-columns:1fr;
+  }
+  :where(.toolbar input,.toolbar select){
+    min-width:0;
+    width:100%;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+  }
+}
