@@ -219,3 +219,72 @@
     transform:none!important;
   }
 }
+
+
+/* Premium mobile navigation controls, backdrop and active section state */
+.site-header .nav-links a.klt-current,
+.site-header .nav-links a[aria-current="location"]{
+  color:#087b43!important;
+  font-weight:850!important;
+  background:linear-gradient(90deg,rgba(22,139,69,.10),rgba(22,139,69,.035))!important;
+  border-radius:9px!important;
+  padding-left:12px!important;
+  box-shadow:inset 3px 0 0 #168b45!important;
+}
+.klt-nav-backdrop{
+  position:fixed;
+  inset:0;
+  z-index:25;
+  background:rgba(3,17,31,.48);
+  -webkit-backdrop-filter:blur(3px);
+  backdrop-filter:blur(3px);
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transition:opacity .24s ease,visibility 0s linear .24s;
+}
+body.klt-menu-open .klt-nav-backdrop{
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+  transition-delay:0s;
+}
+.site-header .menu-toggle{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+}
+.site-header .menu-label{display:inline-block}
+.site-header .menu-icon{
+  display:inline-grid;
+  width:18px;
+  height:16px;
+  align-content:center;
+  gap:4px;
+}
+.site-header .menu-icon i{
+  display:block;
+  width:18px;
+  height:2px;
+  border-radius:3px;
+  background:currentColor;
+  transform-origin:center;
+  transition:transform .24s ease,opacity .18s ease,width .2s ease;
+}
+.site-header .menu-toggle.is-open .menu-icon i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.site-header .menu-toggle.is-open .menu-icon i:nth-child(2){opacity:0;transform:scaleX(.25)}
+.site-header .menu-toggle.is-open .menu-icon i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+@media(max-width:1080px){
+  body.klt-menu-open{overscroll-behavior:none}
+  .site-header{z-index:30}
+  .site-header nav{z-index:31!important}
+  .site-header .menu-toggle.is-open{
+    background:#e8f5ed!important;
+    border-color:#9bcaaa!important;
+    color:#087b43!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .klt-nav-backdrop,.site-header .menu-icon i{transition:none!important}
+}
