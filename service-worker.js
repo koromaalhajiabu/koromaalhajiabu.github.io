@@ -1,5 +1,5 @@
 "use strict";
-const CACHE_NAME = "koroma-leone-tech-site-v19";
+const CACHE_NAME = "koroma-leone-tech-site-v20";
 const CORE_ASSETS = [
   "/", "/index.html", "/site.webmanifest", "/pwa-icon.svg",
   "/pwa-icon-192.png", "/pwa-icon-512.png", "/icon.svg",
@@ -8,7 +8,7 @@ const CORE_ASSETS = [
   "/support.html", "/privacy.html", "/terms.html",
   "/sme-business-os.html", "/education.html", "/digital-academy.html",
   "/academy-admin.html", "/slfa-league-app.html", "/install-help.html",
-  "/pwa-health.html", "/mobile-experience.html", "/security-reliability.html", "/homepage-sierra-leone-identity.css", "/homepage-android-enterprise-design.css", "/homepage-premium-enterprise-v2.css", "/homepage-premium-visuals-v3.css?v=1", "/homepage-header-professional-v1.css?v=2", "/offline.html"
+  "/pwa-health.html", "/mobile-experience.html", "/security-reliability.html", "/homepage-sierra-leone-identity.css", "/homepage-android-enterprise-design.css", "/homepage-premium-enterprise-v2.css", "/homepage-premium-visuals-v3.css?v=1", "/homepage-header-professional-v1.css?v=3", "/offline.html"
 ];
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
