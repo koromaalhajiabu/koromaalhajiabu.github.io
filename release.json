@@ -1,0 +1,31 @@
+{
+  "platform": "koroma-leone-tech-website",
+  "display_name": "Koroma Leone Tech",
+  "release_version": "2026.12.15.1",
+  "release_date": "2026-12-15",
+  "release_channel": "main",
+  "release_status": "tracked",
+  "service_worker": "koroma-leone-tech-site-v30",
+  "update_policy": "user-approved",
+  "release_notes": "Adds a user-approved service-worker update notice, a central app Installation Centre and a device-safe update flow. Existing sessions are not silently reloaded.",
+  "known_good_branch": "known-good/pre-release-2026-12-15",
+  "known_good_commit": "391a33c8c4aec8bfbd31a48cb54dd16d0f6ca769",
+  "entry_points": [
+    {
+      "name": "Koroma Leone Tech website",
+      "path": "/"
+    },
+    {
+      "name": "App Installation Centre",
+      "path": "/install-centre.html"
+    }
+  ],
+  "verification": {
+    "manifest": "site.webmanifest",
+    "icons": [
+      192,
+      512
+    ],
+    "service_worker": "service-worker.js"
+  }
+}
