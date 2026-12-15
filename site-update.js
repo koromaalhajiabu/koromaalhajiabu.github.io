@@ -75,7 +75,8 @@
           if (navigator.serviceWorker.controller) showUpdate(registration.waiting || installing);
           else activateFirstInstall(registration.waiting || installing);
         });
-      });
+        });
+      }
       if (registration.waiting) {
         if (navigator.serviceWorker.controller) showUpdate(registration.waiting);
         else activateFirstInstall(registration.waiting);
