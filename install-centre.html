@@ -119,7 +119,8 @@ h1{font-size:clamp(2.2rem,5.8vw,4.5rem);line-height:1.04;letter-spacing:-.055em;
    description:"The main business workspace for sales, inventory, finance, school and service-sector operations.",
    url:"https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/",
    manifest:"https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/manifest.webmanifest?v=53",
-   worker:"https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/sw.js?v=195",
+   worker:"https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/sw.js?v=569",
+   release:"https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/release.json",
    expectedScope:"https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/"
   },
   {
@@ -159,7 +160,8 @@ h1{font-size:clamp(2.2rem,5.8vw,4.5rem);line-height:1.04;letter-spacing:-.055em;
    description:"The public-facing Sierra Leone football league centre for clubs, fixtures, results and standings.",
    url:"https://koromaalhajiabu.github.io/slfa_league_app/",
    manifest:"https://koromaalhajiabu.github.io/slfa_league_app/manifest.json",
-   worker:"https://koromaalhajiabu.github.io/slfa_league_app/sw.js?v=257",
+   worker:"https://koromaalhajiabu.github.io/slfa_league_app/sw.js?v=258",
+   release:"https://koromaalhajiabu.github.io/slfa_league_app/release.json",
    expectedScope:"https://koromaalhajiabu.github.io/slfa_league_app/"
   }
  ];
@@ -181,6 +183,7 @@ h1{font-size:clamp(2.2rem,5.8vw,4.5rem);line-height:1.04;letter-spacing:-.055em;
    ["Manifest","Waiting"],
    ["App icons","Waiting"],
    ["Service worker file","Waiting"],
+   ["Release / update version","Waiting"],
    ["Worker on this device","Not checked"]
   ];
   return `
@@ -220,6 +223,7 @@ h1{font-size:clamp(2.2rem,5.8vw,4.5rem);line-height:1.04;letter-spacing:-.055em;
   const checks=[];
   let failed=false,warning=false;
   let manifest=null;
+  let workerVersion=null;
   try{
    manifest=await fetchJson(app.manifest);
    const manifestUrl=new URL(app.manifest);
@@ -259,20 +263,38 @@ h1{font-size:clamp(2.2rem,5.8vw,4.5rem);line-height:1.04;letter-spacing:-.055em;
    const response=await fetch(app.worker,{cache:"no-store",credentials:"omit"});
    if(!response.ok)throw new Error("HTTP "+response.status);
    const script=await response.text();
+   const versionMatch=script.match(/(?:const CACHE_NAME|const CACHE)\\s*=\\s*['"]([^'"]+)['"]/);
+   workerVersion=versionMatch?versionMatch[1]:null;
    const handlers=["install","activate","fetch"];
    const missing=handlers.filter(event=>!script.includes(event));
    if(missing.length){
     warning=true;checks.push(["Service worker file","Loaded; review event handlers","warn"]);
-   }else checks.push(["Service worker file","Reachable · core handlers found","pass"]);
+   }else checks.push(["Service worker file",workerVersion?"Reachable · "+workerVersion:"Reachable · core handlers found","pass"]);
   }catch(error){
    failed=true;checks.push(["Service worker file",error.message||"Unavailable","fail"]);
+  }
+  try{
+   const release=await fetchJson(app.release);
+   const versionMatches=!!workerVersion&&release.service_worker===workerVersion;
+   if(versionMatches){
+    checks.push(["Release / update version",(release.release_version||"Release tracked")+" · worker matches","pass"]);
+   }else{
+    warning=true;
+    checks.push(["Release / update version",(release.release_version||"Release missing")+" · expected "+(release.service_worker||"unknown")+", found "+(workerVersion||"unknown"),"warn"]);
+   }
+  }catch(error){
+   failed=true;checks.push(["Release / update version",error.message||"Release record unavailable","fail"]);
   }
   try{
    if("serviceWorker"in navigator){
     const registrations=await navigator.serviceWorker.getRegistrations();
     const registration=registrations.find(reg=>reg.scope===app.expectedScope||reg.scope.startsWith(app.expectedScope));
-    if(registration&&registration.active){
-     checks.push(["Worker on this device","Active for this app scope","pass"]);
+    if(registration&&registration.waiting){
+     checks.push(["Worker on this device","New update waiting · open the app to apply","warn"]);
+    }else if(registration&&registration.installing){
+     checks.push(["Worker on this device","New version is downloading","warn"]);
+    }else if(registration&&registration.active){
+     checks.push(["Worker on this device","Active · no update waiting","pass"]);
     }else{
      checks.push(["Worker on this device","Not registered yet · open the app once","warn"]);
     }
