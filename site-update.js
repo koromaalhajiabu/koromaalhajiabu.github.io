@@ -65,7 +65,9 @@
     try {
       if (!registration) registration = await navigator.serviceWorker.getRegistration(location.href);
       if (!registration) return;
-      registration.addEventListener("updatefound",() => {
+      if (!registrationWatcherBound) {
+        registrationWatcherBound = true;
+        registration.addEventListener("updatefound",() => {
         const installing = registration.installing;
         if (!installing) return;
         installing.addEventListener("statechange",() => {
