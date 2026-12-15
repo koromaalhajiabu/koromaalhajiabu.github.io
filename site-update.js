@@ -3,7 +3,7 @@
   "use strict";
   if (!("serviceWorker" in navigator) || !window.isSecureContext) return;
 
-  let registration = null, waiting = null, applyRequested = false, dismissed = false;
+  let registration = null, registrationWatcherBound = false, waiting = null, applyRequested = false, dismissed = false;
   let panel, applyButton, laterButton;
 
   function showUpdate(worker) {
