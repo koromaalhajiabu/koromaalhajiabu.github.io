@@ -1,13 +1,13 @@
 {
   "platform": "koroma-leone-tech-website",
   "display_name": "Koroma Leone Tech",
-  "release_version": "2026.12.15.2",
+  "release_version": "2026.12.15.3",
   "release_date": "2026-12-15",
   "release_channel": "main",
   "release_status": "tracked",
-  "service_worker": "koroma-leone-tech-site-v31",
+  "service_worker": "koroma-leone-tech-site-v32",
   "update_policy": "user-approved",
-  "release_notes": "Refreshes the website update coordinator while preserving user-approved updates, the central Installation Centre and the known-good recovery branch.",
+  "release_notes": "Aligns the website and update coordinator to one worker URL, keeps updates user-approved and preserves Installation Centre monitoring.",
   "known_good_branch": "known-good/pre-release-2026-12-15",
   "known_good_commit": "391a33c8c4aec8bfbd31a48cb54dd16d0f6ca769",
   "entry_points": [
