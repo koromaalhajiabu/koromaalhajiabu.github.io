@@ -263,7 +263,7 @@ h1{font-size:clamp(2.2rem,5.8vw,4.5rem);line-height:1.04;letter-spacing:-.055em;
    const response=await fetch(app.worker,{cache:"no-store",credentials:"omit"});
    if(!response.ok)throw new Error("HTTP "+response.status);
    const script=await response.text();
-   const versionMatch=script.match(/(?:const CACHE_NAME|const CACHE)\\s*=\\s*['"]([^'"]+)['"]/);
+   const versionMatch=script.match(/(?:const CACHE_NAME|const CACHE)\s*=\s*['"]([^'"]+)['"]/);
    workerVersion=versionMatch?versionMatch[1]:null;
    const handlers=["install","activate","fetch"];
    const missing=handlers.filter(event=>!script.includes(event));
