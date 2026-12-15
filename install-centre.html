@@ -176,7 +176,7 @@ h1{font-size:clamp(2.2rem,5.8vw,4.5rem);line-height:1.04;letter-spacing:-.055em;
  function renderCard(app){
   const existing=results.get(app.id)||{};
   const state=existing.state||"checking";
-  const label=state==="pass"?"RESOURCES READY":state==="warn"?"REVIEW":"CHECKING";
+  const label=state==="pass"?"FILES READY":state==="warn"?"REVIEW FILES":state==="fail"?"FILES MISSING":"CHECKING";
   const checks=existing.checks||[
    ["Manifest","Waiting"],
    ["App icons","Waiting"],
@@ -236,7 +236,7 @@ h1{font-size:clamp(2.2rem,5.8vw,4.5rem);line-height:1.04;letter-spacing:-.055em;
   if(manifest&&Array.isArray(manifest.icons)&&manifest.icons.length){
    const required=[192,512];
    const declared=manifest.icons.map(icon=>icon.sizes||"");
-   const missing=required.filter(size=>!declared.some(value=>value.split(/s+/).includes(size+"x"+size)));
+   const missing=required.filter(size=>!declared.some(value=>value.split(" ").includes(size+"x"+size)));
    try{
     const iconResults=await Promise.all(manifest.icons.map(icon=>{
      const url=new URL(icon.src,app.manifest);
@@ -274,7 +274,7 @@ h1{font-size:clamp(2.2rem,5.8vw,4.5rem);line-height:1.04;letter-spacing:-.055em;
     if(registration&&registration.active){
      checks.push(["Worker on this device","Active for this app scope","pass"]);
     }else{
-     warning=true;checks.push(["Worker on this device","Not registered yet · open the app once","warn"]);
+     checks.push(["Worker on this device","Not registered yet · open the app once","warn"]);
     }
    }else{
     warning=true;checks.push(["Worker on this device","Browser does not support service workers","warn"]);
