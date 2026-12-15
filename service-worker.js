@@ -18,7 +18,7 @@ self.addEventListener("install", event => {
       const response = await fetch(path, { cache: "reload" });
       if (response.ok) await cache.put(path, response);
     }));
-    await self.skipWaiting();
+    // New versions remain waiting until the user chooses to apply them.
   })());
 });
 self.addEventListener("message", event => {
