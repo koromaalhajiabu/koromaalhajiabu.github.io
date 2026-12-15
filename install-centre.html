@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#087d55">
+<meta name="description" content="Open and check the installation resources for Koroma Leone Tech platforms, including SME Business OS, learning portals and the SLFA League App.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://koromaalhajiabu.github.io/install-centre.html">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<title>App Installation Centre | Koroma Leone Tech</title>
+<link rel="stylesheet" href="./site-responsive-audit-v1.css?v=1">
+<link rel="stylesheet" href="./supporting-pages-visual-system-v1.css?v=1">
+<style>
+:root{color-scheme:dark;--ic-bg:#071522;--ic-panel:#0d2232;--ic-panel2:#102a3c;--ic-text:#eef5f7;--ic-muted:#a8bbc6;--ic-green:#31c58b;--ic-blue:#80c9f4;--ic-line:rgba(212,232,241,.15);--ic-gold:#e7c37b}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 85% 0%,rgba(29,118,91,.18),transparent 36%),var(--ic-bg);color:var(--ic-text);font:15px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+a{color:inherit}
+.ic-wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+.ic-header{border-bottom:1px solid var(--ic-line);background:rgba(7,21,34,.88);backdrop-filter:blur(16px)}
+.ic-header-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.ic-brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:850;letter-spacing:.01em}
+.ic-brand img{width:43px;height:43px;object-fit:contain}
+.ic-back{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 14px;border:1px solid var(--ic-line);border-radius:11px;text-decoration:none;font-weight:750;font-size:13px}
+.ic-main{padding:56px 0 72px}
+.ic-eyebrow{display:inline-flex;align-items:center;gap:9px;color:#9be5c5;font-size:11px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+.ic-eyebrow:before{content:"";width:25px;height:2px;background:var(--ic-green)}
+h1{font-size:clamp(2.2rem,5.8vw,4.5rem);line-height:1.04;letter-spacing:-.055em;max-width:850px;margin:16px 0}
+.ic-lead{max-width:790px;color:var(--ic-muted);font-size:clamp(1rem,2vw,1.12rem);margin:0}
+.ic-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:30px 0 38px}
+.ic-summary-item{padding:16px 18px;border:1px solid var(--ic-line);border-radius:14px;background:rgba(16,42,60,.62)}
+.ic-summary-item strong{display:block;font-size:1.3rem;line-height:1.2}
+.ic-summary-item span{display:block;color:var(--ic-muted);font-size:12px;margin-top:5px}
+.ic-section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:16px}
+.ic-section-head h2{font-size:1.35rem;letter-spacing:-.025em;margin:0}
+.ic-section-head p{font-size:12px;color:var(--ic-muted);margin:4px 0 0}
+.ic-run{border:0;border-radius:10px;background:var(--ic-green);color:#06251a;padding:11px 15px;font-weight:900;font-size:12px;cursor:pointer}
+.ic-run:disabled{opacity:.6;cursor:wait}
+.ic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.ic-card{border:1px solid var(--ic-line);border-radius:17px;background:linear-gradient(150deg,rgba(16,42,60,.96),rgba(10,29,44,.96));padding:20px;min-width:0;box-shadow:0 16px 40px rgba(0,0,0,.12)}
+.ic-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.ic-card h3{font-size:1.04rem;line-height:1.3;margin:0;letter-spacing:-.02em}
+.ic-card p{color:var(--ic-muted);font-size:12px;margin:8px 0 15px;min-height:39px}
+.ic-type{display:inline-flex;padding:4px 8px;border:1px solid rgba(128,201,244,.25);border-radius:999px;color:#a9ddfa;font-size:10px;font-weight:850;white-space:nowrap}
+.ic-status{display:inline-flex;align-items:center;gap:7px;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.07);color:#d5e2e8;font-size:10px;font-weight:900;white-space:nowrap}
+.ic-status:before{content:"";width:7px;height:7px;border-radius:50%;background:#a3b3bc}
+.ic-status[data-state="pass"]{color:#a8efd0;background:rgba(49,197,139,.1)}
+.ic-status[data-state="pass"]:before{background:var(--ic-green)}
+.ic-status[data-state="warn"]{color:#f1d49a;background:rgba(231,195,123,.1)}
+.ic-status[data-state="warn"]:before{background:var(--ic-gold)}
+.ic-status[data-state="fail"]{color:#ffb4b4;background:rgba(255,100,100,.1)}
+.ic-status[data-state="fail"]:before{background:#f17a7a}
+.ic-checks{display:grid;gap:7px;border-top:1px solid var(--ic-line);padding-top:13px}
+.ic-check{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;color:#d3e0e6;font-size:11px}
+.ic-check span:first-child{color:var(--ic-muted)}
+.ic-check strong{font-size:11px;text-align:right}
+.ic-check strong.pass{color:#9de8c8}
+.ic-check strong.warn{color:#e8ce98}
+.ic-check strong.fail{color:#ffaaaa}
+.ic-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:16px}
+.ic-open{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 13px;border-radius:10px;background:var(--ic-green);color:#06251a;text-decoration:none;font-weight:900;font-size:12px}
+.ic-recheck{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 13px;border:1px solid var(--ic-line);border-radius:10px;background:transparent;color:var(--ic-text);font-weight:800;font-size:12px;cursor:pointer}
+.ic-footnote{border:1px solid rgba(231,195,123,.24);background:rgba(231,195,123,.06);border-radius:13px;padding:15px 17px;color:#d7d6c9;font-size:12px;margin-top:20px}
+.ic-footnote strong{color:#f3d99f}
+.ic-guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:35px}
+.ic-guide article{border:1px solid var(--ic-line);background:rgba(13,34,50,.74);border-radius:14px;padding:17px}
+.ic-guide h3{font-size:13px;margin:0 0 7px}
+.ic-guide p{font-size:11px;color:var(--ic-muted);margin:0}
+.ic-footer{border-top:1px solid var(--ic-line);padding:22px 0;color:#91a6b3;font-size:11px}
+.ic-footer-inner{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.ic-footer a{color:#b6dacb}
+.ic-live-note{color:var(--ic-muted);font-size:11px;margin:13px 0 0}
+@media(max-width:760px){.ic-grid{grid-template-columns:1fr}.ic-summary{grid-template-columns:1fr 1fr}.ic-guide{grid-template-columns:1fr}.ic-main{padding-top:38px}.ic-section-head{align-items:flex-start;flex-direction:column}.ic-card p{min-height:0}}
+@media(max-width:430px){.ic-wrap{width:min(100% - 24px,1120px)}.ic-summary{grid-template-columns:1fr}.ic-header-inner{min-height:65px}.ic-brand img{width:36px;height:36px}.ic-back{min-height:38px;padding:7px 10px}}
+</style>
+</head>
+<body class="klt-visual-refresh">
+<header class="ic-header">
+ <div class="ic-wrap ic-header-inner">
+  <a class="ic-brand" href="./index.html"><img src="./koroma-leone-tech-crest.svg" alt=""><span>Koroma Leone Tech</span></a>
+  <a class="ic-back" href="./index.html">Back to website</a>
+ </div>
+</header>
+<main class="ic-main ic-wrap">
+ <span class="ic-eyebrow">Platform access · Device installation</span>
+ <h1>One place to install your Koroma Leone Tech apps.</h1>
+ <p class="ic-lead">Choose the platform you use. This centre checks the published installation manifest, app icons and service-worker file, then takes you directly to that platform to complete installation on your device.</p>
+
+ <section class="ic-summary" aria-label="Installation centre overview">
+  <div class="ic-summary-item"><strong id="ic-total">6 platforms</strong><span>Independent app entry points</span></div>
+  <div class="ic-summary-item"><strong id="ic-passed">Checking…</strong><span>Installation resource checks passed</span></div>
+  <div class="ic-summary-item"><strong id="ic-checked">Not yet checked</strong><span>Last live resource check</span></div>
+ </section>
+
+ <section aria-labelledby="ic-platform-heading">
+  <div class="ic-section-head">
+   <div><h2 id="ic-platform-heading">Available platforms</h2><p>Run the checks again at any time to recheck current published files.</p></div>
+   <button class="ic-run" id="ic-run-all" type="button">Run all checks</button>
+  </div>
+  <div class="ic-grid" id="ic-grid" aria-live="polite"></div>
+  <p class="ic-live-note" id="ic-live-note">Checks run in this browser. They do not send diagnostic information to Koroma Leone Tech.</p>
+ </section>
+
+ <div class="ic-footnote"><strong>Important:</strong> a passing resource check means the platform’s install files are reachable and structurally valid. It does not mean the app is already installed or that every browser will offer installation. To test the actual install prompt, open the platform itself and use its Install app action or the browser menu.</div>
+
+ <section class="ic-guide" aria-label="Installation instructions">
+  <article><h3>Android · Chrome</h3><p>Open the platform in Chrome, tap Install app when offered, and confirm. Use the app drawer to verify that it installed as an app rather than only creating a shortcut.</p></article>
+  <article><h3>iPhone · Safari</h3><p>Open the platform in Safari, tap Share, choose Add to Home Screen and confirm Add. iOS uses its own home-screen web-app flow.</p></article>
+  <article><h3>Desktop · Chrome or Edge</h3><p>Open the platform in the browser, use the install icon in the address bar or browser menu, and confirm the installation.</p></article>
+ </section>
+</main>
+<footer class="ic-footer"><div class="ic-wrap ic-footer-inner"><span>© <span id="ic-year"></span> Koroma Leone Tech · Freetown, Sierra Leone</span><span><a href="./support.html">Support centre</a> · <a href="mailto:koromaalhajiabu0@gmail.com">Contact</a></span></div></footer>
+<script>
+"use strict";
+(() => {
+ const apps = [
+  {
+   id:"sme",name:"Koroma Leone Tech SME Business OS",type:"Business operations",
+   description:"The main business workspace for sales, inventory, finance, school and service-sector operations.",
+   url:"https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/",
+   manifest:"https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/manifest.webmanifest?v=53",
+   worker:"https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/sw.js?v=195",
+   expectedScope:"https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/"
+  },
+  {
+   id:"academy",name:"Koroma Leone Tech Digital Academy",type:"Learning",
+   description:"Professional learning, course enrolment, lessons and student progress.",
+   url:"https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/academy.html",
+   manifest:"https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/academy.webmanifest?v=2",
+   worker:"https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/sw.js?v=195",
+   expectedScope:"https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/"
+  },
+  {
+   id:"wassce",name:"WASSCE Digital Classroom",type:"Exam preparation",
+   description:"Subject resources, revision activities and examination practice.",
+   url:"https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/wassce.html",
+   manifest:"https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/wassce.webmanifest?v=2",
+   worker:"https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/sw.js?v=195",
+   expectedScope:"https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/"
+  },
+  {
+   id:"parent",name:"Parent & Guardian Portal",type:"School access",
+   description:"A separate entry point for parents and guardians to access linked student information.",
+   url:"https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/parent-portal.html",
+   manifest:"https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/parent-portal.webmanifest?v=3",
+   worker:"https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/sw.js?v=195",
+   expectedScope:"https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/"
+  },
+  {
+   id:"leagues",name:"Public Leagues Directory",type:"Football information",
+   description:"Public football leagues, competitions, fixtures, results and standings.",
+   url:"https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/public-leagues.html",
+   manifest:"https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/public-leagues.webmanifest?v=4",
+   worker:"https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/sw.js?v=195",
+   expectedScope:"https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/"
+  },
+  {
+   id:"slfa",name:"The SLFA League App",type:"Football platform",
+   description:"The public-facing Sierra Leone football league centre for clubs, fixtures, results and standings.",
+   url:"https://koromaalhajiabu.github.io/slfa_league_app/",
+   manifest:"https://koromaalhajiabu.github.io/slfa_league_app/manifest.json",
+   worker:"https://koromaalhajiabu.github.io/slfa_league_app/sw.js?v=257",
+   expectedScope:"https://koromaalhajiabu.github.io/slfa_league_app/"
+  }
+ ];
+
+ const grid=document.getElementById("ic-grid");
+ const runAll=document.getElementById("ic-run-all");
+ const total=document.getElementById("ic-total");
+ const passed=document.getElementById("ic-passed");
+ const checked=document.getElementById("ic-checked");
+ const liveNote=document.getElementById("ic-live-note");
+ const results=new Map();
+
+ function esc(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+ function renderCard(app){
+  const existing=results.get(app.id)||{};
+  const state=existing.state||"checking";
+  const label=state==="pass"?"RESOURCES READY":state==="warn"?"REVIEW":"CHECKING";
+  const checks=existing.checks||[
+   ["Manifest","Waiting"],
+   ["App icons","Waiting"],
+   ["Service worker file","Waiting"],
+   ["Worker on this device","Not checked"]
+  ];
+  return `
+   <article class="ic-card" data-app-card="${app.id}">
+    <div class="ic-card-top"><span class="ic-type">${esc(app.type)}</span><span class="ic-status" data-state="${state}">${label}</span></div>
+    <h3>${esc(app.name)}</h3>
+    <p>${esc(app.description)}</p>
+    <div class="ic-checks">${checks.map(([name,value,status])=>`<div class="ic-check"><span>${esc(name)}</span><strong class="${status||""}">${esc(value)}</strong></div>`).join("")}</div>
+    <div class="ic-actions"><a class="ic-open" href="${esc(app.url)}" target="_blank" rel="noopener noreferrer">Open platform ↗</a><button class="ic-recheck" type="button" data-recheck="${app.id}">Check again</button></div>
+   </article>`;
+ }
+ function render(){
+  grid.innerHTML=apps.map(renderCard).join("");
+  grid.querySelectorAll("[data-recheck]").forEach(button=>button.addEventListener("click",()=>checkApp(apps.find(app=>app.id===button.dataset.recheck))));
+  const done=[...results.values()].filter(r=>r.state==="pass").length;
+  passed.textContent=results.size?done+" / "+apps.length:"Checking…";
+  const times=[...results.values()].map(r=>r.checkedAt).filter(Boolean);
+  checked.textContent=times.length?new Date(Math.max(...times)).toLocaleTimeString():"Not yet checked";
+  total.textContent=apps.length+" platforms";
+ }
+ async function fetchJson(url){
+  const response=await fetch(url,{cache:"no-store",credentials:"omit"});
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  return response.json();
+ }
+ function loadImage(url,expected){
+  return new Promise((resolve,reject)=>{
+   const image=new Image();
+   image.onload=()=>resolve({width:image.naturalWidth,height:image.naturalHeight,expected});
+   image.onerror=()=>reject(new Error("Icon could not be loaded"));
+   image.src=url+(url.includes("?")?"&":"?")+"ic_check="+Date.now();
+  });
+ }
+ async function checkApp(app){
+  results.set(app.id,{state:"checking",checks:[]});
+  render();
+  const checks=[];
+  let failed=false,warning=false;
+  let manifest=null;
+  try{
+   manifest=await fetchJson(app.manifest);
+   const manifestUrl=new URL(app.manifest);
+   const start=new URL(manifest.start_url||"./",manifestUrl);
+   const scope=new URL(manifest.scope||"./",manifestUrl);
+   if(start.origin!==scope.origin||!start.href.startsWith(scope.href)){
+    throw new Error("Start URL is outside the declared app scope");
+   }
+   checks.push(["Manifest","Valid JSON · "+(manifest.name||"App"),"pass"]);
+  }catch(error){
+   failed=true;
+   checks.push(["Manifest",error.message||"Unavailable","fail"]);
+  }
+  if(manifest&&Array.isArray(manifest.icons)&&manifest.icons.length){
+   const required=[192,512];
+   const declared=manifest.icons.map(icon=>icon.sizes||"");
+   const missing=required.filter(size=>!declared.some(value=>value.split(/s+/).includes(size+"x"+size)));
+   try{
+    const iconResults=await Promise.all(manifest.icons.map(icon=>{
+     const url=new URL(icon.src,app.manifest);
+     return loadImage(url.href,icon.sizes);
+    }));
+    const broken=iconResults.some(result=>!result.width||!result.height);
+    const sizesText=iconResults.map(item=>item.width+"×"+item.height).join(", ");
+    if(broken||missing.length){
+     warning=true;
+     checks.push(["App icons",missing.length?"Missing declared "+missing.map(x=>x+"px").join(" / "):"Check icon dimensions · "+sizesText,"warn"]);
+    }else checks.push(["App icons",sizesText,"pass"]);
+   }catch(error){
+    failed=true;
+    checks.push(["App icons",error.message||"One or more icons unavailable","fail"]);
+   }
+  }else{
+   failed=true;checks.push(["App icons","No icons declared","fail"]);
+  }
+  try{
+   const response=await fetch(app.worker,{cache:"no-store",credentials:"omit"});
+   if(!response.ok)throw new Error("HTTP "+response.status);
+   const script=await response.text();
+   const handlers=["install","activate","fetch"];
+   const missing=handlers.filter(event=>!script.includes(event));
+   if(missing.length){
+    warning=true;checks.push(["Service worker file","Loaded; review event handlers","warn"]);
+   }else checks.push(["Service worker file","Reachable · core handlers found","pass"]);
+  }catch(error){
+   failed=true;checks.push(["Service worker file",error.message||"Unavailable","fail"]);
+  }
+  try{
+   if("serviceWorker"in navigator){
+    const registrations=await navigator.serviceWorker.getRegistrations();
+    const registration=registrations.find(reg=>reg.scope===app.expectedScope||reg.scope.startsWith(app.expectedScope));
+    if(registration&&registration.active){
+     checks.push(["Worker on this device","Active for this app scope","pass"]);
+    }else{
+     warning=true;checks.push(["Worker on this device","Not registered yet · open the app once","warn"]);
+    }
+   }else{
+    warning=true;checks.push(["Worker on this device","Browser does not support service workers","warn"]);
+   }
+  }catch(error){
+   warning=true;checks.push(["Worker on this device","Browser check unavailable","warn"]);
+  }
+  const state=failed?"fail":warning?"warn":"pass";
+  results.set(app.id,{state,checks,checkedAt:Date.now()});
+  render();
+  const bad=checks.filter(item=>item[2]==="fail").length;
+  const warn=checks.filter(item=>item[2]==="warn").length;
+  liveNote.textContent=app.name+": "+(bad?bad+" check(s) failed.":warn?warn+" item(s) need a device-level check.":"all resource checks passed.")+" This check does not claim that the app is installed.";
+  return state;
+ }
+ async function checkAll(){
+  runAll.disabled=true;
+  runAll.textContent="Checking platforms…";
+  await Promise.all(apps.map(checkApp));
+  runAll.disabled=false;
+  runAll.textContent="Run all checks";
+  const states=[...results.values()];
+  const allPass=states.every(item=>item.state==="pass");
+  liveNote.textContent=allPass
+   ?"All platform resource checks passed. Open each app to complete the device installation test."
+   :"Checks completed. Review any warning or failed item, then open the affected platform to test its install flow.";
+ }
+ document.getElementById("ic-year").textContent=new Date().getFullYear();
+ render();
+ runAll.addEventListener("click",checkAll);
+ checkAll();
+})();
+</script>
+</body>
+</html>
