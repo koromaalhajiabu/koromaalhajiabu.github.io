@@ -1,8 +1,8 @@
 "use strict";
-const CACHE_NAME = "koroma-leone-tech-site-v29";
+const CACHE_NAME = "koroma-leone-tech-site-v30";
 // Keep first installation small; other same-origin pages and assets are cached on first visit.
 const CORE_ASSETS = [
-  "/", "/index.html", "/site.webmanifest", "/install-centre.html", "/install-help.html",
+  "/", "/index.html", "/site.webmanifest", "/install-centre.html", "/install-help.html", "/site-update.js?v=1", "/release.json",
   "/pwa-icon.svg", "/pwa-icon-192.png", "/pwa-icon-512.png", "/icon.svg",
   "/koroma-leone-tech-crest.svg",
   "/homepage-full-style-performance-v2.css?v=2",
@@ -20,6 +20,9 @@ self.addEventListener("install", event => {
     }));
     await self.skipWaiting();
   })());
+});
+self.addEventListener("message", event => {
+  if (event.data && event.data.type === "KLT_SKIP_WAITING") self.skipWaiting();
 });
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
