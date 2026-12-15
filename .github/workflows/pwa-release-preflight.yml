@@ -1,0 +1,56 @@
+name: Website PWA Release Preflight
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-website-pwa:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate website PWA and release metadata
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const errors = [];
+          const release = JSON.parse(fs.readFileSync('release.json','utf8'));
+          const manifest = JSON.parse(fs.readFileSync('site.webmanifest','utf8'));
+          const sw = fs.readFileSync('service-worker.js','utf8');
+          const update = fs.readFileSync('site-update.js','utf8');
+          const index = fs.readFileSync('index.html','utf8');
+          const cache = (sw.match(/const CACHE_NAME\s*=\s*['"]([^'"]+)['"]/) || [])[1];
+          if (!cache || cache !== release.service_worker) errors.push('release.json does not match the service-worker cache version.');
+          if (!sw.includes('KLT_SKIP_WAITING')) errors.push('Missing explicit user-approval message handler.');
+          if (/await\s+self\.skipWaiting\s*\(/.test(sw)) errors.push('Automatic worker activation is not allowed.');
+          const base = new URL('https://example.test/');
+          const scope = new URL(manifest.scope || './',base);
+          const start = new URL(manifest.start_url || './',base);
+          if (start.origin !== scope.origin || !start.href.startsWith(scope.href)) errors.push('Manifest start_url is outside scope.');
+          for (const icon of manifest.icons || []) {
+            const iconPath = new URL(icon.src,base).pathname.replace(/^\//,'');
+            if (!fs.existsSync(iconPath)) { errors.push('Missing app icon: '+iconPath); continue; }
+            const bytes = fs.readFileSync(iconPath);
+            if (bytes.toString('hex',0,8) !== '89504e470d0a1a0a') errors.push('Invalid PNG signature: '+iconPath);
+            else if (icon.sizes !== 'any') {
+              const declared = icon.sizes.split('x').map(Number);
+              if (bytes.readUInt32BE(16) !== declared[0] || bytes.readUInt32BE(20) !== declared[1]) errors.push('Incorrect icon dimensions: '+iconPath);
+            }
+          }
+          if (!update.includes('KLT_SKIP_WAITING') || !update.includes('Update now') || !update.includes('Later')) errors.push('Site update coordinator is incomplete.');
+          if (!index.includes('site-update.js?v=1')) errors.push('Main website does not load its update coordinator.');
+          if (!fs.readFileSync('install-centre.html','utf8').includes('Release / update version')) errors.push('Installation Centre is missing release-version checks.');
+          if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
+          console.log('Website PWA release preflight passed. Cache:',cache);
+          NODE
