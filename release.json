@@ -1,13 +1,13 @@
 {
   "platform": "koroma-leone-tech-website",
   "display_name": "Koroma Leone Tech",
-  "release_version": "2026.12.16.5",
+  "release_version": "2026.12.16.6",
   "release_date": "2026-12-16",
   "release_channel": "main",
   "release_status": "tracked",
-  "service_worker": "koroma-leone-tech-site-v37",
+  "service_worker": "koroma-leone-tech-site-v38",
   "update_policy": "user-approved",
-  "release_notes": "Adds private reporter status tracking with one-time hashed access codes, status-change email notices, two-stage evidence quarantine (scanner clean verdict plus developer approval), manual evidence and case retention controls, and a documented Supabase Free backup and restore runbook. Malware scanning is not active until a private scanner is configured.",
+  "release_notes": "Adds offline local code/log pattern triage and consent-gated online Groq AI review through a protected Supabase Edge Function. Online model defaults to openai/gpt-oss-20b; API credentials remain server-side, requests are rate-limited, asset URL query strings are removed, and snippets are not written to the KLT case database. Online mode requires the developer to configure GROQ_API_KEY. Existing private reporter tracking, evidence quarantine and retention controls remain.",
   "known_good_branch": "known-good/pre-release-2026-12-15",
   "known_good_commit": "391a33c8c4aec8bfbd31a48cb54dd16d0f6ca769",
   "entry_points": [
@@ -30,6 +30,10 @@
     {
       "name": "Security Desk reporter status tracking",
       "path": "/security-track.html"
+    },
+    {
+      "name": "Security Desk offline and online AI code/log triage",
+      "path": "/security-desk.html#workbench"
     }
   ],
   "verification": {
