@@ -14,7 +14,7 @@ a{color:#87c6fa}.wrap{width:min(1160px,calc(100% - 32px));margin:auto}.top{borde
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap topin"><a class="brand" href="./index.html">KOROMA <span>LEONE</span> TECH · SECURITY DESK</a><a href="./security-desk.html">Public Security Desk ↗</a></div></header>
+<header class="top"><div class="wrap topin"><a class="brand" href="./index.html">KOROMA <span>LEONE</span> TECH · SECURITY DESK</a><a href="./security-desk.html">Public Security Desk ↗</a> · <a href="./security-track.html">Reporter tracking ↗</a></div></header>
 <main class="wrap">
 <section class="hero"><div class="eyebrow">Private developer workspace</div><h1>Security Desk case console</h1><p class="muted">Review incoming reports, record triage decisions and keep a staff-only case history. Access requires an active Supabase sign-in and an address on the Koroma Leone Tech developer allowlist.</p></section>
 <section id="loginPanel" class="panel login">
@@ -24,6 +24,24 @@ a{color:#87c6fa}.wrap{width:min(1160px,calc(100% - 32px));margin:auto}.top{borde
 </section>
 <section id="consolePanel" class="hide">
  <div class="panel"><div class="row"><div><strong id="signedInAs"></strong><p class="muted">Developer-authorised session</p></div><div class="btnrow" style="justify-content:flex-end;align-content:start"><button class="btn" id="refreshCases" type="button">Refresh queue</button><button class="btn" id="signOut" type="button">Sign out</button></div></div><div id="consoleMessage" class="notice" role="status">Loading case queue…</div></div>
+ <section class="panel" id="securityOperations">
+  <h2>Evidence, retention and backup operations</h2>
+  <p class="muted">Evidence downloads require two independent gates: an explicit clean verdict from the configured malware scanner, then approval by an authorised developer. Until both are complete, files remain in private quarantine.</p>
+  <div class="btnrow"><button class="btn" id="runRetention" type="button">Run retention cleanup</button></div>
+  <div id="retentionMessage" class="notice" role="status">Manual cleanup only. Eligible evidence is removed 90 days after the last update to a resolved, closed or rejected case. Terminal case records, internal notes and audit history are eligible after 24 months. No deletion runs automatically.</div>
+  <details style="margin-top:15px"><summary>Malware scanner configuration</summary>
+   <p class="muted">No scanner is configured in this project at present. Until a private scanner is set up, files remain quarantined and cannot be downloaded. To connect one, configure the Edge Function secrets <code>KLT_MALWARE_SCANNER_URL</code> and <code>KLT_MALWARE_SCANNER_TOKEN</code> in the Supabase Dashboard. The URL must use HTTPS. The endpoint must accept a POST body containing the raw file bytes, with <code>Content-Type: application/octet-stream</code>, <code>X-File-SHA256</code>, <code>X-File-Name</code>, and an Authorization Bearer token. It must return JSON with <code>verdict</code> set to <code>clean</code> or <code>malicious</code>, and an <code>engine</code> name. The function verifies the stored SHA-256 before sending bytes. Never put scanner credentials in this website, this repository, or a public client. Check the scanner provider's retention and privacy terms before connecting it.</p>
+  </details>
+  <details style="margin-top:12px"><summary>Supabase Free backup and restore runbook</summary>
+   <p class="muted">This project uses Supabase Free, which does not include automatic daily database backups. Run a manual logical export at least weekly and immediately before database changes. The SQL dump does not include Supabase Storage file objects; export the private evidence bucket separately using a trusted, secure machine and server-side credentials. Keep backups encrypted and outside GitHub and this website repository.</p>
+   <pre class="notice">supabase login
+supabase db dump --remote=nclncqlgnxnijlumznnt -f backups/schema.sql
+supabase db dump --remote=nclncqlgnxnijlumznnt --data-only --use-copy -f backups/data.sql
+supabase db dump --remote=nclncqlgnxnijlumznnt --role-only -f backups/roles.sql</pre>
+   <p class="muted">Restore only into a separate recovery project first: apply roles, then schema, then data using a trusted PostgreSQL client and the recovery project's database connection. Recreate or securely migrate Edge Function secrets separately. Restore Storage objects separately; database dumps contain Storage metadata, not the binary objects. Verify RLS, policies, function permissions, private bucket settings and a sample restore before considering the backup usable.</p>
+   <p class="muted">Supabase documentation: <a href="https://supabase.com/docs/guides/platform/backups" target="_blank" rel="noopener noreferrer">backup availability and restore</a> · <a href="https://supabase.com/docs/reference/cli/supabase-db-dump" target="_blank" rel="noopener noreferrer">CLI database dump</a>.</p>
+  </details>
+ </section>
  <div class="grid">
   <section class="panel"><div class="row"><div><h2>Incoming cases</h2><p class="muted">Most recent 150 records</p></div><div><label for="statusFilter">Filter</label><select id="statusFilter"><option value="all">All statuses</option><option value="received">Received</option><option value="triage">Triage</option><option value="awaiting_authorisation">Awaiting authorisation</option><option value="accepted">Accepted</option><option value="in_progress">In progress</option><option value="resolved">Resolved</option><option value="closed">Closed</option><option value="rejected">Rejected</option></select></div></div><div id="caseList" class="cases"><div class="empty">Loading…</div></div></section>
   <section class="panel detail"><div id="caseEmpty" class="empty">Select a report to view its details.</div><div id="caseDetail" class="hide">
@@ -35,7 +53,7 @@ a{color:#87c6fa}.wrap{width:min(1160px,calc(100% - 32px));margin:auto}.top{borde
    <div class="detail-block"><h3>Sanitised evidence</h3><p id="caseEvidence"></p></div>
    <div class="detail-block"><h3>Impact and proposed remediation</h3><p id="caseImpact"></p></div>
    <div class="detail-block"><h3>CVSS v4.0 vector</h3><p id="caseVector"></p></div>
-   <div class="detail-block"><h3>Private evidence attachments</h3><p class="muted">Download links are generated only after developer authorisation and expire after five minutes. Files are served as downloads.</p><div id="caseAttachments" class="history"></div></div>
+   <div class="detail-block"><h3>Private evidence attachments</h3><p class="muted">Each attachment is quarantined. Download is available only after a configured scanner returns <strong>clean</strong> and an authorised developer approves the file. Secure links expire after five minutes. No scanner is currently configured.</p><div id="caseAttachments" class="history"></div></div>
    <div class="detail-block"><h3>Email notification delivery</h3><div id="caseNotifications" class="history"></div><div class="btnrow"><button class="btn" id="resendNotifications" type="button">Retry failed email notices</button></div></div>
    <div class="detail-block"><h3>Developer case update</h3>
     <div class="row"><div><label for="editStatus">Case status</label><select id="editStatus"><option value="received">Received</option><option value="triage">Triage</option><option value="awaiting_authorisation">Awaiting authorisation</option><option value="accepted">Accepted</option><option value="in_progress">In progress</option><option value="resolved">Resolved</option><option value="closed">Closed</option><option value="rejected">Rejected</option></select></div><div><label for="editPriority">Triage priority</label><select id="editPriority"><option value="not_assessed">Not assessed</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="critical">Critical</option></select></div></div>
@@ -107,22 +125,52 @@ a{color:#87c6fa}.wrap{width:min(1160px,calc(100% - 32px));margin:auto}.top{borde
    const attachments=result.attachments||[];
    if(!attachments.length){const empty=document.createElement("p");empty.className="muted";empty.textContent="No evidence attachments were submitted.";attachmentHolder.appendChild(empty);}
    attachments.forEach(item=>{
-    const article=document.createElement("article"),heading=document.createElement("strong"),detail=document.createElement("small"),button=document.createElement("button");
+    const article=document.createElement("article"),heading=document.createElement("strong"),detail=document.createElement("small");
+    const scanButton=document.createElement("button"),reviewButton=document.createElement("button"),downloadButton=document.createElement("button");
     heading.textContent=item.original_filename;
-    detail.textContent=item.mime_type+" · "+(Number(item.size_bytes)/1024).toFixed(1)+" KB · "+date(item.uploaded_at);
-    button.type="button";button.className="btn";button.textContent="Prepare secure download";
-    button.addEventListener("click",async()=>{
-     button.disabled=true;button.textContent="Preparing link…";
+    const scanState=String(item.scan_status||"quarantined");
+    const reviewState=String(item.review_status||"pending_review");
+    detail.textContent=item.mime_type+" · "+(Number(item.size_bytes)/1024).toFixed(1)+" KB · "+date(item.uploaded_at)+
+      " · Scan: "+scanState+" · Review: "+reviewState+
+      (item.scan_engine?" · Engine: "+item.scan_engine:"")+
+      (item.scanned_at?" · Scanned: "+date(item.scanned_at):"")+
+      (item.scan_detail?" · "+item.scan_detail:"");
+    scanButton.type="button";scanButton.className="btn";scanButton.textContent="Run malware scan";
+    scanButton.addEventListener("click",async()=>{
+     scanButton.disabled=true;scanButton.textContent="Scanning securely…";
+     try{
+      const result=await adminCall({action:"scan_attachment",case_id:c.id,attachment_id:item.id});
+      message("consoleMessage","Scanner verdict: "+result.scan_status+". "+(result.scan_engine||"Scanner engine not identified."));
+      await loadDetail(c.id);
+     }catch(error){message("consoleMessage",error.message,true);scanButton.disabled=false;scanButton.textContent="Retry malware scan";}
+    });
+    reviewButton.type="button";reviewButton.className="btn";
+    reviewButton.textContent=reviewState==="approved"?"Approved for download":reviewState==="rejected"?"Rejected":"Approve clean file";
+    reviewButton.disabled=scanState!=="clean"||reviewState!=="pending_review";
+    reviewButton.addEventListener("click",async()=>{
+     if(!confirm("Approve this scanner-cleared evidence file for developer download? Only approve a file you have independently reviewed and are authorised to access."))return;
+     reviewButton.disabled=true;
+     try{
+      await adminCall({action:"review_attachment",case_id:c.id,attachment_id:item.id,decision:"approve",note:"Developer reviewed after scanner clean verdict."});
+      message("consoleMessage","File approved. A five-minute secure download link can now be prepared.");
+      await loadDetail(c.id);
+     }catch(error){message("consoleMessage",error.message,true);reviewButton.disabled=false;}
+    });
+    downloadButton.type="button";downloadButton.className="btn";downloadButton.textContent="Prepare secure download";
+    downloadButton.disabled=scanState!=="clean"||reviewState!=="approved";
+    downloadButton.title=downloadButton.disabled?"Requires a clean scanner verdict and developer approval.":"Prepare a five-minute signed download link.";
+    downloadButton.addEventListener("click",async()=>{
+     downloadButton.disabled=true;downloadButton.textContent="Preparing link…";
      try{
       const signed=await adminCall({action:"attachment_url",case_id:c.id,attachment_id:item.id});
       const link=document.createElement("a");link.href=signed.signed_url;link.target="_blank";link.rel="noopener noreferrer";
       link.textContent="Open file download · expires in 5 minutes";link.className="success";
       const prior=article.querySelector("a");if(prior)prior.remove();article.appendChild(link);
-      button.textContent="Refresh secure link";
-     }catch(error){message("consoleMessage",error.message,true);button.textContent="Retry secure download";}
-     finally{button.disabled=false;}
+      downloadButton.textContent="Refresh secure link";
+     }catch(error){message("consoleMessage",error.message,true);downloadButton.textContent="Retry secure download";}
+     finally{downloadButton.disabled=false;}
     });
-    article.append(heading,detail,button);attachmentHolder.appendChild(article);
+    article.append(heading,detail,scanButton,reviewButton,downloadButton);attachmentHolder.appendChild(article);
    });
    const notificationHolder=$("caseNotifications");notificationHolder.replaceChildren();
    const notifications=result.notifications||[];
@@ -149,6 +197,20 @@ a{color:#87c6fa}.wrap{width:min(1160px,calc(100% - 32px));margin:auto}.top{borde
  });
  $("signOut").addEventListener("click",async()=>{await authClient.auth.signOut();selectedCaseId="";$("consolePanel").classList.add("hide");$("loginPanel").classList.remove("hide");message("loginMessage","You have signed out.");});
  $("refreshCases").addEventListener("click",loadCases);$("statusFilter").addEventListener("change",loadCases);
+ $("runRetention").addEventListener("click",async()=>{
+  if(!confirm("Run the retention cleanup now? This permanently deletes eligible evidence older than 90 days and eligible terminal case records older than 24 months. This action cannot be undone. Make sure an independent backup exists before proceeding."))return;
+  const button=$("runRetention");button.disabled=true;
+  $("retentionMessage").textContent="Checking retention eligibility and deleting only records that meet the documented policy…";
+  $("retentionMessage").classList.remove("error");
+  try{
+   const result=await adminCall({action:"run_retention"});
+   $("retentionMessage").textContent="Cleanup complete. Evidence files deleted: "+result.evidence_files_deleted+". Case records deleted: "+result.cases_deleted+". Errors: "+result.error_count+". "+result.policy;
+   await loadCases();
+  }catch(error){
+   $("retentionMessage").textContent=error.message||"Retention cleanup could not be completed.";
+   $("retentionMessage").classList.add("error");
+  }finally{button.disabled=false;}
+ });
  $("resendNotifications").addEventListener("click",async()=>{
   if(!selectedCaseId)return;
   const button=$("resendNotifications");button.disabled=true;message("consoleMessage","Retrying outstanding email notifications…");
