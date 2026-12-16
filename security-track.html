@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071726">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Private status tracking for reports submitted to the Koroma Leone Tech Security Desk.">
+<title>Track a Security Desk Report | Koroma Leone Tech</title>
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<style>
+:root{color-scheme:dark;--bg:#071726;--panel:#102a3e;--ink:#f2f7fa;--muted:#a9bac6;--line:rgba(203,224,236,.16);--green:#30c58b;--green2:#a1edcb;--blue:#4ba8e8;--gold:#f0c16e}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% 5%,rgba(30,181,58,.12),transparent 34%),radial-gradient(ellipse at 8% 35%,rgba(0,114,198,.13),transparent 32%),var(--bg);color:var(--ink);font:15px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:#9bd1f5}.bar{height:5px;background:linear-gradient(90deg,#1eb53a 0 33.333%,#fff 33.333% 66.666%,#0072c6 66.666%)}header{border-bottom:1px solid var(--line);background:rgba(5,19,31,.92)}.wrap{width:min(860px,calc(100% - 30px));margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:17px 0}.brand{font-weight:900;letter-spacing:.02em;text-decoration:none;color:var(--ink)}.brand span{color:var(--green2)}main{padding:54px 0 75px}.eyebrow{color:var(--green2);font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}h1{font-size:clamp(2rem,6vw,3.3rem);line-height:1.05;letter-spacing:-.055em;margin:12px 0}.lead{color:var(--muted);max-width:700px;font-size:14px}.panel{margin-top:26px;padding:24px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(150deg,rgba(18,47,67,.97),rgba(9,29,44,.97));box-shadow:0 22px 65px rgba(0,0,0,.2)}label{display:block;font-size:11px;font-weight:850;margin:13px 0 6px}input{width:100%;min-height:48px;padding:12px;border-radius:10px;border:1px solid rgba(195,216,228,.23);background:#081c2a;color:var(--ink);font:inherit;font-size:13px}input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:45px;padding:10px 16px;margin-top:17px;border:0;border-radius:10px;background:var(--green);color:#06251a;font-size:12px;font-weight:900;cursor:pointer}.btn:disabled{opacity:.55;cursor:not-allowed}.note{margin-top:15px;color:var(--muted);font-size:11px}.msg{margin-top:15px;padding:12px;border:1px solid var(--line);border-radius:10px;color:var(--muted);white-space:pre-wrap;font-size:12px}.msg.error{border-color:rgba(255,133,133,.5);color:#ffb2b2}.result{margin-top:18px}.summary{padding:17px;border-radius:13px;background:rgba(48,197,139,.08);border:1px solid rgba(48,197,139,.23)}.summary h2{margin:0 0 8px;font-size:20px}.summary p{margin:5px 0;color:#d8e7ee;font-size:12px}.status{display:inline-block;margin:8px 0;padding:5px 10px;border-radius:999px;border:1px solid rgba(48,197,139,.3);color:var(--green2);font-size:11px;font-weight:900;text-transform:capitalize}.timeline{display:grid;gap:9px;margin-top:15px}.event{border-left:2px solid var(--green);padding:10px 13px;background:rgba(0,0,0,.16);border-radius:0 10px 10px 0}.event strong{font-size:12px}.event small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.hidden{display:none!important}footer{border-top:1px solid var(--line);padding:20px 0 30px;color:var(--muted);font-size:10px}
+@media(max-width:520px){.top{align-items:flex-start;flex-direction:column}.panel{padding:17px}main{padding-top:38px}}
+</style>
+</head>
+<body>
+<div class="bar"></div>
+<header><div class="wrap top"><a class="brand" href="./index.html">KOROMA <span>LEONE</span> TECH</a><a href="./security-desk.html">Security Desk</a></div></header>
+<main class="wrap">
+<span class="eyebrow">Private reporter access</span>
+<h1>Track your security report.</h1>
+<p class="lead">Enter the case reference and the one-time tracking access code supplied when your report was submitted. This page shows only the current case status and public status-change history. It does not expose report details, evidence files, internal notes or staff information.</p>
+<section class="panel">
+<form id="trackForm">
+<label for="reference">Case reference</label>
+<input id="reference" name="reference_code" autocomplete="off" autocapitalize="characters" maxlength="40" placeholder="KLT-SEC-2026-XXXXXXXX" required>
+<label for="accessCode">Private tracking access code</label>
+<input id="accessCode" name="tracking_token" type="password" autocomplete="off" spellcheck="false" maxlength="64" placeholder="Paste the 43-character code from your confirmation" required>
+<button class="btn" id="trackButton" type="submit">Check report status</button>
+</form>
+<p class="note">Your tracking code is a private access credential. Do not share it. It is sent in the request body over HTTPS and is not saved in browser storage.</p>
+<div id="trackMessage" class="msg" role="status">Enter both values to view your report status.</div>
+<div id="trackResult" class="result hidden" aria-live="polite">
+ <div class="summary"><h2 id="caseTitle"></h2><p id="caseRef"></p><span class="status" id="caseStatus"></span><p id="caseDates"></p></div>
+ <h3>Public status history</h3>
+ <div id="timeline" class="timeline"></div>
+</div>
+</section>
+</main>
+<footer><div class="wrap">Koroma Leone Tech · Status access is protected by a separate random tracking code. For assistance, use the contact details on the Security Desk page.</div></footer>
+<script>
+"use strict";
+(function(){
+ const endpoint="https://nclncqlgnxnijlumznnt.supabase.co/functions/v1/security-desk-track";
+ const publishableKey="sb_publishable_iPIsAysPnlvPCAoqntoNRg_dKcSZxKX";
+ const $=id=>document.getElementById(id);
+ const labels={received:"Received",triage:"Triage",awaiting_authorisation:"Awaiting authorisation",accepted:"Accepted",in_progress:"In progress",resolved:"Resolved",closed:"Closed",rejected:"Rejected"};
+ function formatDate(value){try{return new Date(value).toLocaleString();}catch{return "Not available";}}
+ function statusLabel(value){return labels[value]||"Updated";}
+ $("trackForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+  const button=$("trackButton");
+  const reference=$("reference").value.trim().toUpperCase();
+  const token=$("accessCode").value.trim();
+  $("trackResult").classList.add("hidden");
+  $("trackMessage").classList.remove("error");
+  $("trackMessage").textContent="Verifying the case reference and private access code…";
+  button.disabled=true;
+  try{
+   const response=await fetch(endpoint,{
+    method:"POST",
+    headers:{"Content-Type":"application/json","apikey":publishableKey},
+    body:JSON.stringify({reference_code:reference,tracking_token:token}),
+    cache:"no-store",
+    referrerPolicy:"no-referrer"
+   });
+   const data=await response.json().catch(()=>({}));
+   if(!response.ok||!data.success)throw new Error(data.error||"The case could not be verified.");
+   $("caseTitle").textContent=data.case.title;
+   $("caseRef").textContent="Case reference: "+data.case.reference_code;
+   $("caseStatus").textContent=statusLabel(data.case.status);
+   $("caseDates").textContent="Submitted: "+formatDate(data.case.submitted_at)+" · Last updated: "+formatDate(data.case.updated_at);
+   const holder=$("timeline");holder.replaceChildren();
+   (data.timeline||[]).forEach(item=>{
+    const article=document.createElement("article"),heading=document.createElement("strong"),stamp=document.createElement("small");
+    heading.textContent=statusLabel(item.from_status)+" → "+statusLabel(item.to_status);
+    stamp.textContent=formatDate(item.created_at);
+    article.className="event";article.append(heading,stamp);holder.appendChild(article);
+   });
+   if(!(data.timeline||[]).length){
+    const article=document.createElement("article");article.className="event";article.textContent="No status changes have been recorded yet.";holder.appendChild(article);
+   }
+   $("trackResult").classList.remove("hidden");
+   $("trackMessage").textContent="Access verified. Only reporter-visible status information is shown.";
+   $("accessCode").value="";
+  }catch(error){
+   $("trackMessage").classList.add("error");
+   $("trackMessage").textContent=error&&error.message?error.message:"Status lookup failed. Check the two values and try again.";
+  }finally{button.disabled=false;}
+ });
+})();
+</script>
+<script src="./site-update.js?v=5" defer></script>
+</body>
+</html>
