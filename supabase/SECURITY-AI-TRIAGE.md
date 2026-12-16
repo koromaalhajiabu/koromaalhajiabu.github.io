@@ -1,6 +1,6 @@
 # Security Desk AI Triage
 
-Updated: 16 December 2026.
+Updated: 16 December 2026. The finding lifecycle upgrade adds human verification, remediation evidence, retesting gates and downloadable provisional/final assessment records.
 
 ## How it works
 
