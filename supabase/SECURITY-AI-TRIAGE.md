@@ -46,6 +46,20 @@ Official references:
 - Model output is treated as untrusted text and rendered with `textContent`; it is advisory and must be validated by a developer.
 - The function does not execute code, test remote systems, calculate CVSS, prove exploitability or guarantee a secure patch.
 
+## Human verification and assessment lifecycle
+
+An AI or offline pattern result is always provisional. It is not automatically written into the case database. If a developer creates a case from a triage result, the developer must record the correct finding origin in the private console.
+
+The private case console records these independent stages:
+
+1. **AI-detected / provisional:** the model or local analyser reports a possible signal. Human verification remains pending.
+2. **Human-verified:** an authorised developer records the evidence reviewed and the decision. A false-positive or unsupported report may instead be marked **not a finding**, with a written rationale.
+3. **Remediation:** the developer records work as in progress or implemented, with a change reference or other evidence. An AI-suggested patch does not change this state.
+4. **Retest:** an authorised developer records passed, failed or inconclusive, together with the method and observed result. Retesting is only available after remediation is recorded as implemented.
+5. **Resolved / closed:** the server rejects a transition to Resolved until the finding is human-verified, remediation is implemented and the retest passed, or the finding is documented as not a finding. Closed requires the verified Resolved state.
+
+Each action is restricted to a developer-authorised account and creates an event in the private case audit history. The private console provides a Markdown assessment export showing recorded states, reviewer notes and audit events. The public workbench provides a separate provisional triage export; it does not contain the submitted source code or mark the finding verified.
+
 ## Endpoint and source
 
 - Edge Function: `security-ai-triage`
