@@ -1,13 +1,13 @@
 {
   "platform": "koroma-leone-tech-website",
   "display_name": "Koroma Leone Tech",
-  "release_version": "2026.12.16.1",
+  "release_version": "2026.12.16.2",
   "release_date": "2026-12-16",
   "release_channel": "main",
   "release_status": "tracked",
-  "service_worker": "koroma-leone-tech-site-v33",
+  "service_worker": "koroma-leone-tech-site-v34",
   "update_policy": "user-approved",
-  "release_notes": "Adds the Security Diagnostics & Remediation Desk with local-only URL/code review tools, CVSS v4.0 vector composition, responsible engagement guidance and website integration.",
+  "release_notes": "Launches the Security Diagnostics & Remediation Desk with local-only URL/code reviews, CVSS v4.0 vector composition, secure local report generation, current OWASP/FIRST references and offline-ready website integration.",
   "known_good_branch": "known-good/pre-release-2026-12-15",
   "known_good_commit": "391a33c8c4aec8bfbd31a48cb54dd16d0f6ca769",
   "entry_points": [
