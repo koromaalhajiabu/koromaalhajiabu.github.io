@@ -111,9 +111,11 @@
     <li><a href="#solutions">Solutions</a></li>
     <li><a href="./education.html">Education</a></li>
     <li><a href="./install-centre.html">Install apps</a></li>
+    <li><a href="./security-desk.html">Security desk</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#contact">Contact</a></li>
     <li class="nav-mobile-action"><a href="./install-centre.html">App Installation Centre</a></li>
+    <li class="nav-mobile-action"><a href="./security-desk.html">Security &amp; Remediation Desk</a></li>
     <li class="nav-mobile-action"><a href="https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/" target="_blank" rel="noopener noreferrer">Workspace sign in ↗</a></li>
     <li class="nav-mobile-action"><button type="button" data-install-proxy>Install Koroma Leone Tech</button></li>
    </ul>
@@ -277,6 +279,7 @@
    <article class="solution"><div class="solution-icon" aria-hidden="true"><svg class="klt-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/></svg></div><h3>Healthcare and institutions</h3><p>Workflow planning for service delivery, records, inventory and internal reporting, subject to privacy and regulatory requirements.</p><a class="solution-link" href="#contact" data-enquiry-interest="Institutional or healthcare software">Discuss institutional needs <span aria-hidden="true">→</span></a></article>
    <article class="solution"><div class="solution-icon" aria-hidden="true"><svg class="klt-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2"/></svg></div><h3>Professional services</h3><p>Bookings, client management, project tracking and custom operational applications.</p><a class="solution-link" href="#contact" data-enquiry-interest="Custom software consultation">Scope a custom system <span aria-hidden="true">→</span></a></article>
    <article class="solution"><div class="solution-icon" aria-hidden="true"><svg class="klt-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="1.7"/><path d="m4 17 5-5 3 3 3-4 5 6"/></svg></div><h3>Creative and media studios</h3><p>Photo and video production workflows, with editing tools available through the relevant SME Business OS module.</p><a class="solution-link" href="#contact" data-enquiry-interest="Creative studio module">Discuss creative tools <span aria-hidden="true">→</span></a></article>
+   <article class="solution"><div class="solution-icon" aria-hidden="true"><svg class="klt-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 20 6v5c0 5-3.5 8.4-8 10-4.5-1.6-8-5-8-10V6z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></div><h3>Security and software reliability</h3><p>Authorised diagnostics, vulnerability triage, root-cause remediation and reliability reviews.</p><a class="solution-link" href="./security-desk.html">Explore the Security Desk <span aria-hidden="true">→</span></a></article>
   </div>
  </div>
 </section>
@@ -393,7 +396,7 @@
   <div class="footer-grid">
    <div class="footer-brand"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">KL</span><span>Koroma Leone Tech</span></a><p>Practical software and digital workflow solutions for businesses and institutions. Based in Freetown, Sierra Leone.</p></div>
    <div class="footer-col"><h3>Explore</h3><a href="#platforms">Products</a><a href="#solutions">Solutions</a><a href="./sme-business-os.html">SME Business OS</a><a href="./education.html">Education Hub</a><a href="./digital-academy.html">Digital Academy</a><a href="https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/wassce.html" target="_blank" rel="noopener noreferrer">WASSCE Digital Classroom</a><a href="./slfa-league-app.html">SLFA League App</a></div>
-   <div class="footer-col"><h3>Help</h3><a href="./install-centre.html">App Installation Centre</a><a href="./support.html">Support centre</a><a href="#contact">Make an enquiry</a><a href="mailto:koromaalhajiabu0@gmail.com">Email us</a><a href="https://wa.me/23275075818" target="_blank" rel="noopener noreferrer">WhatsApp</a></div>
+   <div class="footer-col"><h3>Help</h3><a href="./install-centre.html">App Installation Centre</a><a href="./security-desk.html">Security &amp; Remediation Desk</a><a href="./support.html">Support centre</a><a href="#contact">Make an enquiry</a><a href="mailto:koromaalhajiabu0@gmail.com">Email us</a><a href="https://wa.me/23275075818" target="_blank" rel="noopener noreferrer">WhatsApp</a></div>
    <div class="footer-col"><h3>Information</h3><a href="./privacy.html">Privacy notice</a><a href="./terms.html">Website terms</a><a href="tel:+23275075818">+232 75 075 818</a></div>
   </div>
   <div class="footer-bottom"><span>© <span id="year"></span> Koroma Leone Tech. All rights reserved.</span><span>Freetown, Sierra Leone · <a href="mailto:koromaalhajiabu0@gmail.com">koromaalhajiabu0@gmail.com</a></span></div>
@@ -812,7 +815,7 @@ $("enquiryForm").addEventListener("submit",async event=>{
 
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./service-worker.js?v=32",{updateViaCache:"none"})
+      navigator.serviceWorker.register("./service-worker.js?v=33",{updateViaCache:"none"})
         .then(registration => registration.update())
         .catch(error => {
           console.warn("Koroma Leone Tech service worker registration failed:", error);
@@ -840,6 +843,6 @@ $("enquiryForm").addEventListener("submit",async event=>{
 })();
 </script>
 
-<script src="./site-update.js?v=3" defer></script>
+<script src="./site-update.js?v=4" defer></script>
 </body>
 </html>
