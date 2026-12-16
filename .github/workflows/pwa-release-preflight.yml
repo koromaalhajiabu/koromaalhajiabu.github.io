@@ -77,7 +77,7 @@ jobs:
           if (!security.includes('I confirm I am authorised to submit this report')) errors.push('Security Desk submission consent is missing.');
           if (!security.includes('./security-cases.html') || !security.includes('./security-track.html')) errors.push('Security Desk does not link to the private console and reporter tracking page.');
           if (!security.includes('trackingAccessCode') || !security.includes('tracking_token')) errors.push('Security Desk does not display the one-time reporter tracking code.');
-          const trackerScripts = [...tracker.matchAll(/<script>([\\s\\S]*?)<\\/script>/gi)].map(match => match[1]).filter(code => code.trim());
+          const trackerScripts = [...tracker.matchAll(/<script>([\s\S]*?)<\/script>/gi)].map(match => match[1]).filter(code => code.trim());
           try { trackerScripts.forEach((code,index) => new vm.Script(code,{filename:'security-track:inline-'+(index+1)})); }
           catch (error) { errors.push('Reporter tracking page inline JavaScript syntax: '+error.message); }
           if (!tracker.includes('noindex,nofollow') || !tracker.includes('functions/v1/security-desk-track') || !tracker.includes('tracking_token')) errors.push('Reporter tracking page is missing noindex, hashed-token lookup or endpoint wiring.');
