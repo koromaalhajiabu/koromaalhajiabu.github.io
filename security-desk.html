@@ -129,6 +129,7 @@ footer{margin-top:65px;border-top:1px solid var(--line);background:#05131f;paddi
      <label style="display:flex;gap:9px;align-items:flex-start;margin-top:12px"><input id="aiConsent" type="checkbox" style="width:auto;min-height:auto;margin-top:4px"><span>I authorise this redacted code/log sample and the asset reference (without URL query strings or fragments) to be sent to Groq for this online analysis. I have removed passwords, API keys, access tokens, private keys and personal/customer information. I understand that this is third-party AI processing and not a verified security test.</span></label>
      <div class="tool-note" id="aiOnlineStatus" role="status">Offline checks run entirely on this device. Online AI requires an internet connection and a developer-configured Groq API secret. The snippet is not added to the KLT case database.</div>
      <pre class="tool-out" id="codeOutput" aria-live="polite">Ready. Paste a sanitised snippet and choose offline or online analysis.</pre>
+      <div class="btnrow"><button class="btn secondary" id="downloadTriageAssessment" type="button" disabled>Download triage assessment (.md)</button></div>
      <div class="tool-note">Do not paste passwords, private keys, production tokens, customer records or unredacted logs. Never paste an AI provider API key into this page. The asset reference is contextual only; this tool does not visit, crawl or probe it. <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">Groq API keys</a>.</div>
     </section>
     <section class="tool-card" style="grid-column:1/-1">
@@ -319,8 +320,19 @@ footer{margin-top:65px;border-top:1px solid var(--line);background:#05131f;paddi
    asset:asset||"Not specified"
   };
  }
+ let lastTriageAssessment=null;
  function showTriageResult(result){
+  const hasFinding=Array.isArray(result.findings)?result.findings.length>0:result.title!=="No listed risk pattern matched";
+  const statusLine=hasFinding
+   ? "FINDING STATE: AI-DETECTED / PROVISIONAL — NOT HUMAN-VERIFIED"
+   : "FINDING STATE: NO CONFIGURED PATTERN MATCHED — NOT A SECURITY CLEARANCE";
   const lines=[
+   statusLine,
+   "HUMAN VERIFICATION: Pending — no authorised reviewer has confirmed this result.",
+   "REMEDIATION STATUS: Not recorded — suggested changes are not implemented remediation.",
+   "RETEST STATUS: Not tested.",
+   "CASE CLOSURE: Not eligible on the basis of AI or local pattern analysis alone.",
+   "",
    "ANALYSIS MODE: "+(result.analysisMode==="online-ai"?"ONLINE AI":"OFFLINE LOCAL PATTERN CHECKS"),
    "TITLE: "+result.title,
    "CWE: "+result.cwe,
@@ -342,7 +354,44 @@ footer{margin-top:65px;border-top:1px solid var(--line);background:#05131f;paddi
   if(result.model)lines.push("","MODEL: "+result.model);
   if(result.notice)lines.push("","NOTICE: "+result.notice);
   $("codeOutput").textContent=lines.join("\n");
+  lastTriageAssessment={...result,provisionalStatus:statusLine,generatedAt:new Date().toISOString()};
+  $("downloadTriageAssessment").disabled=false;
  }
+ $("downloadTriageAssessment").addEventListener("click",function(){
+  if(!lastTriageAssessment)return;
+  const r=lastTriageAssessment;
+  const lines=[
+   "# Koroma Leone Tech — Security Triage Assessment","",
+   "Generated: "+r.generatedAt,
+   "**Analysis mode:** "+(r.analysisMode==="online-ai"?"Online AI":"Offline local pattern analyser"),
+   "**Finding state:** "+r.provisionalStatus,
+   "**Title:** "+(r.title||"Not supplied"),
+   "**CWE:** "+(r.cwe||"Not established"),
+   "**Severity:** "+(r.severity||"Not determined"),
+   "**Human verification:** Pending — this result has not been independently confirmed.",
+   "**Remediation:** Suggested only; no implementation has been recorded.",
+   "**Retest:** Not tested.",
+   "**Closure:** Not eligible on AI analysis alone.",
+   "",
+   "## Root cause / evidence","",r.rootCause||"Not supplied",
+   "",
+   "## Proposed remediation","",r.proposedPatch||"Not supplied",
+   "",
+   "## Customer summary","",r.customerSummary||"Not supplied",
+   "",
+   "## Important limitation","",
+   "AI and local pattern analysis are triage aids. They may be wrong or incomplete. A qualified human reviewer must validate the affected code path, impact and exploitability. Implemented remediation must be recorded separately and independently retested before a verified case can be resolved or closed.",
+   r.model?"Model: "+r.model:"",
+   r.notice||"",
+   "",
+   "Prepared using the Koroma Leone Tech Security Diagnostics & Remediation Desk."
+  ].filter(Boolean);
+  const blob=new Blob([lines.join("\n")],{type:"text/markdown;charset=utf-8"});
+  const url=URL.createObjectURL(blob),link=document.createElement("a");
+  const safe=(r.title||"security-triage").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,55)||"security-triage";
+  link.href=url;link.download="klt-provisional-security-triage-"+safe+".md";
+  document.body.appendChild(link);link.click();link.remove();window.setTimeout(()=>URL.revokeObjectURL(url),1500);
+ });
  function detectLikelySecret(sample){
   const tests=[
    {re:/-----BEGIN (?:RSA |EC |OPENSSH |PGP )?PRIVATE KEY-----/i,name:"private key block"},
@@ -395,6 +444,7 @@ footer{margin-top:65px;border-top:1px solid var(--line);background:#05131f;paddi
  $("clearCode").addEventListener("click",function(){
   $("codeInput").value="";$("assetUrl").value="";$("aiConsent").checked=false;
   $("codeOutput").textContent="Ready. Paste a sanitised snippet and choose offline or online analysis.";
+  lastTriageAssessment=null;$("downloadTriageAssessment").disabled=true;
  });
  function updateAiAvailability(){
   $("aiOnlineStatus").textContent=navigator.onLine
