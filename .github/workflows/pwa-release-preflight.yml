@@ -79,7 +79,7 @@ jobs:
           if (/GROQ_API_KEY|AI_API_KEY|service_role|sb_secret_/i.test(security)) errors.push('AI provider or server-side secret appears in public Security Desk source.');
           if (!aiFunction.includes('GROQ_API_KEY') || !aiFunction.includes('security_desk_consume_rate_limit') || !aiFunction.includes('max_completion_tokens') || !aiFunction.includes('openai/gpt-oss-20b')) errors.push('Protected AI triage function is missing server-side key handling, rate limiting or supported model configuration.');
           if (!aiFunction.includes('https://api.groq.com/openai/v1/chat/completions') || !aiFunction.includes('response_format: { type: "json_object" }')) errors.push('AI function must use the supported Groq Chat Completions API and JSON response mode.');
-          if (!aiFunction.includes('body.codeOrLog.length > 6000') || !aiFunction.includes('url.search') || !aiFunction.includes('url.hash')) errors.push('AI triage input size limits or asset URL query/fragment stripping are missing.');
+          if (!aiFunction.includes('body.codeOrLog.length > 6000') || !aiFunction.includes('url.origin + url.pathname')) errors.push('AI triage input size limits or asset URL query/fragment stripping are missing.');
           if (/service_role|sb_secret_|SUPABASE_SECRET_KEYS/i.test(security)) errors.push('A server-side Supabase secret appears in the public Security Desk page.');
           if (!security.includes('I confirm I am authorised to submit this report')) errors.push('Security Desk submission consent is missing.');
           if (!security.includes('./security-cases.html') || !security.includes('./security-track.html')) errors.push('Security Desk does not link to the private console and reporter tracking page.');
