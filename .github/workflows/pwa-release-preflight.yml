@@ -104,7 +104,7 @@ jobs:
           if (!cases.includes('resend_notifications') || !cases.includes('Retry failed email notices') || !cases.includes('caseNotifications')) errors.push('Developer case console email delivery and retry controls are incomplete.');
           if (!cases.includes('runRetention') || !cases.includes('90 days') || !cases.includes('24 months') || !cases.includes('KLT_MALWARE_SCANNER_URL')) errors.push('Developer operations panel is missing the scanner configuration and retention runbook.');
           if (!privacy.includes('one-time reporter tracking code') || !privacy.includes('90 days') || !privacy.includes('24 months') || !privacy.includes('quarantined')) errors.push('Privacy notice is missing tracking, quarantine or retention details.');
-          if (!privacy.includes('Optional AI code and log triage') || !privacy.includes('Groq') || !privacy.includes('third-party AI processing')) errors.push('Privacy notice is missing the optional AI triage data-processing disclosure.');
+          if (!privacy.includes('Optional AI code and log triage') || !privacy.includes('Groq') || !privacy.includes('separate consent statement')) errors.push('Privacy notice is missing the optional AI triage data-processing disclosure.');
           if (!fs.readFileSync('supabase/SECURITY-AI-TRIAGE.md','utf8').includes('GROQ_API_KEY')) errors.push('AI triage operator runbook is missing provider-secret setup instructions.');
           if (/service_role|sb_secret_|SUPABASE_SECRET_KEYS/i.test(cases)) errors.push('A server-side Supabase secret appears in the case console.');
           if (!security.includes('LOCAL REVIEW ONLY') || !security.includes('Written authorisation is required')) errors.push('Security Desk is missing local-only or authorisation safeguards.');
