@@ -88,7 +88,7 @@ Deno.serve(async(req:Request)=>{
         submitted_at:caseRecord.submitted_at,
         updated_at:caseRecord.updated_at
       },
-      timeline:(events||[]).map((event:any)=>({
+      timeline:(events||[]).filter((event:any)=>Boolean(event.from_status&&event.to_status&&event.from_status!==event.to_status)).map((event:any)=>({
         from_status:event.from_status,
         to_status:event.to_status,
         created_at:event.created_at
