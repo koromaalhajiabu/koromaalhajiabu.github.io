@@ -485,10 +485,10 @@ footer{margin-top:65px;border-top:1px solid var(--line);background:#05131f;paddi
  }
  function reportMarkdown(){
   const lines=["# Koroma Leone Tech — Security Finding Report","",
-   "Generated: "+new Date().toISOString(),"","**Status:** Submitted for authorised triage or retained as a local draft — not a confirmed vulnerability
-   **Finding verification:** Pending human review; AI and pattern results are provisional.
-   **Remediation:** Not recorded until a fix is implemented and documented.
-   **Retest:** Not tested unless an authorised reviewer records a separate retest.",
+   "Generated: "+new Date().toISOString(),"","**Status:** Submitted for authorised triage or retained as a local draft — not a confirmed vulnerability",
+   "**Finding verification:** Pending human review; AI and pattern results are provisional.",
+   "**Remediation:** Not recorded until a fix is implemented and documented.",
+   "**Retest:** Not tested unless an authorised reviewer records a separate retest.",
    "**CVSS v4.0 Base vector (not scored here):** "+getVector(),"","---"];
   getReportFields().forEach(function(field){
    lines.push("","## "+field[0],$(field[1]).value.trim()||"Not provided");
