@@ -35,6 +35,8 @@ a{color:#87c6fa}.wrap{width:min(1160px,calc(100% - 32px));margin:auto}.top{borde
    <div class="detail-block"><h3>Sanitised evidence</h3><p id="caseEvidence"></p></div>
    <div class="detail-block"><h3>Impact and proposed remediation</h3><p id="caseImpact"></p></div>
    <div class="detail-block"><h3>CVSS v4.0 vector</h3><p id="caseVector"></p></div>
+   <div class="detail-block"><h3>Private evidence attachments</h3><p class="muted">Download links are generated only after developer authorisation and expire after five minutes. Files are served as downloads.</p><div id="caseAttachments" class="history"></div></div>
+   <div class="detail-block"><h3>Email notification delivery</h3><div id="caseNotifications" class="history"></div><div class="btnrow"><button class="btn" id="resendNotifications" type="button">Retry failed email notices</button></div></div>
    <div class="detail-block"><h3>Developer case update</h3>
     <div class="row"><div><label for="editStatus">Case status</label><select id="editStatus"><option value="received">Received</option><option value="triage">Triage</option><option value="awaiting_authorisation">Awaiting authorisation</option><option value="accepted">Accepted</option><option value="in_progress">In progress</option><option value="resolved">Resolved</option><option value="closed">Closed</option><option value="rejected">Rejected</option></select></div><div><label for="editPriority">Triage priority</label><select id="editPriority"><option value="not_assessed">Not assessed</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="critical">Critical</option></select></div></div>
     <label for="internalNote">Internal note (not shown to the reporter)</label><textarea id="internalNote" maxlength="4000" placeholder="Record validation results, ownership confirmation, next action or remediation notes."></textarea>
@@ -101,6 +103,37 @@ a{color:#87c6fa}.wrap{width:min(1160px,calc(100% - 32px));margin:auto}.top{borde
     stamp.textContent=(event.actor_label||"System")+" · "+date(event.created_at);
     article.append(heading,detail,stamp);history.appendChild(article);
    });
+   const attachmentHolder=$("caseAttachments");attachmentHolder.replaceChildren();
+   const attachments=result.attachments||[];
+   if(!attachments.length){const empty=document.createElement("p");empty.className="muted";empty.textContent="No evidence attachments were submitted.";attachmentHolder.appendChild(empty);}
+   attachments.forEach(item=>{
+    const article=document.createElement("article"),heading=document.createElement("strong"),detail=document.createElement("small"),button=document.createElement("button");
+    heading.textContent=item.original_filename;
+    detail.textContent=item.mime_type+" · "+(Number(item.size_bytes)/1024).toFixed(1)+" KB · "+date(item.uploaded_at);
+    button.type="button";button.className="btn";button.textContent="Prepare secure download";
+    button.addEventListener("click",async()=>{
+     button.disabled=true;button.textContent="Preparing link…";
+     try{
+      const signed=await adminCall({action:"attachment_url",case_id:c.id,attachment_id:item.id});
+      const link=document.createElement("a");link.href=signed.signed_url;link.target="_blank";link.rel="noopener noreferrer";
+      link.textContent="Open file download · expires in 5 minutes";link.className="success";
+      const prior=article.querySelector("a");if(prior)prior.remove();article.appendChild(link);
+      button.textContent="Refresh secure link";
+     }catch(error){message("consoleMessage",error.message,true);button.textContent="Retry secure download";}
+     finally{button.disabled=false;}
+    });
+    article.append(heading,detail,button);attachmentHolder.appendChild(article);
+   });
+   const notificationHolder=$("caseNotifications");notificationHolder.replaceChildren();
+   const notifications=result.notifications||[];
+   if(!notifications.length){const empty=document.createElement("p");empty.className="muted";empty.textContent="No email delivery records yet.";notificationHolder.appendChild(empty);}
+   notifications.forEach(item=>{
+    const article=document.createElement("article"),heading=document.createElement("strong"),detail=document.createElement("small");
+    heading.textContent=item.notification_type.replaceAll("_"," ")+" · "+item.delivery_status;
+    detail.textContent=item.recipient+" · attempts: "+item.attempts+(item.sent_at?" · sent "+date(item.sent_at):item.last_error?" · "+item.last_error:"");
+    article.append(heading,detail);notificationHolder.appendChild(article);
+   });
+   $("resendNotifications").disabled=notifications.length===0||notifications.every(item=>item.delivery_status==="sent");
    await loadCases();
   }catch(error){message("consoleMessage",error.message,true);}
  }
@@ -116,6 +149,15 @@ a{color:#87c6fa}.wrap{width:min(1160px,calc(100% - 32px));margin:auto}.top{borde
  });
  $("signOut").addEventListener("click",async()=>{await authClient.auth.signOut();selectedCaseId="";$("consolePanel").classList.add("hide");$("loginPanel").classList.remove("hide");message("loginMessage","You have signed out.");});
  $("refreshCases").addEventListener("click",loadCases);$("statusFilter").addEventListener("change",loadCases);
+ $("resendNotifications").addEventListener("click",async()=>{
+  if(!selectedCaseId)return;
+  const button=$("resendNotifications");button.disabled=true;message("consoleMessage","Retrying outstanding email notifications…");
+  try{
+   const result=await adminCall({action:"resend_notifications",case_id:selectedCaseId});
+   message("consoleMessage",result.all_sent?"Both email notifications have been sent.":"A notification still needs attention. Check the delivery details below.");
+   await loadDetail(selectedCaseId);
+  }catch(error){message("consoleMessage",error.message,true);button.disabled=false;}
+ });
  $("saveCase").addEventListener("click",async()=>{
   if(!selectedCaseId)return;const button=$("saveCase");button.disabled=true;message("consoleMessage","Saving case update…");
   try{
