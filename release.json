@@ -1,13 +1,13 @@
 {
   "platform": "koroma-leone-tech-website",
   "display_name": "Koroma Leone Tech",
-  "release_version": "2026.12.16.3",
+  "release_version": "2026.12.16.4",
   "release_date": "2026-12-16",
   "release_channel": "main",
   "release_status": "tracked",
-  "service_worker": "koroma-leone-tech-site-v35",
+  "service_worker": "koroma-leone-tech-site-v36",
   "update_policy": "user-approved",
-  "release_notes": "Adds secure Security Desk case intake to the private Koroma Leone Tech Supabase database, developer-allowlisted case management, case audit history, submission rate limits, idempotent submissions and a retained local Markdown export option.",
+  "release_notes": "Adds optional private evidence attachments (JPG, PNG, WebP, PDF and UTF-8 TXT with server-side file-signature validation), five-minute developer-only download links, automatic owner and reporter email notifications, delivery status tracking and notification retries for Security Desk cases.",
   "known_good_branch": "known-good/pre-release-2026-12-15",
   "known_good_commit": "391a33c8c4aec8bfbd31a48cb54dd16d0f6ca769",
   "entry_points": [
