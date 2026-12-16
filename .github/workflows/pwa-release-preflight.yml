@@ -33,6 +33,11 @@ jobs:
           const security = fs.readFileSync('security-desk.html','utf8');
           const cases = fs.readFileSync('security-cases.html','utf8');
           const privacy = fs.readFileSync('privacy.html','utf8');
+          const tracker = fs.readFileSync('security-track.html','utf8');
+          const submitFunction = fs.readFileSync('supabase/functions/security-desk-submit/index.ts','utf8');
+          const adminFunction = fs.readFileSync('supabase/functions/security-desk-admin/index.ts','utf8');
+          const notifyFunction = fs.readFileSync('supabase/functions/security-desk-notify/index.ts','utf8');
+          const trackerFunction = fs.readFileSync('supabase/functions/security-desk-track/index.ts','utf8');
           const vm = require('node:vm');
           const cache = (sw.match(/const CACHE_NAME\s*=\s*['"]([^'"]+)['"]/) || [])[1];
           if (!cache || cache !== release.service_worker) errors.push('release.json does not match the service-worker cache version.');
@@ -57,6 +62,9 @@ jobs:
           if (!index.includes('./security-desk.html')) errors.push('Main website does not link to the Security Desk.');
           if (!sw.includes('"/security-desk.html"')) errors.push('Service worker does not cache the Security Desk page.');
           if (!sw.includes('"/security-cases.html"')) errors.push('Service worker does not cache the private case console shell.');
+          if (!sw.includes('"/security-track.html"')) errors.push('Service worker does not cache the reporter tracking page.');
+          if (release.release_version !== '2026.12.16.5' || release.service_worker !== 'koroma-leone-tech-site-v37') errors.push('Release metadata does not describe the reporter tracking and evidence quarantine release.');
+          if (!index.includes('service-worker.js?v=37') || !update.includes('service-worker.js?v=37')) errors.push('Website worker registrations do not match cache version v37.');
           if (!security.includes('site-update.js?v=5')) errors.push('Security Desk does not load the site update coordinator.');
           if (!security.includes('https://www.first.org/cvss/calculator/v4-0')) errors.push('Security Desk is missing the official FIRST CVSS v4.0 calculator link.');
           const inlineScripts = [...security.matchAll(/<script>([\s\S]*?)<\/script>/gi)].map(match => match[1]).filter(code => code.trim());
@@ -67,7 +75,18 @@ jobs:
           if (inlineScripts.some(code => /\bfetch\s*\(/.test(code) && !code.includes('security-desk-submit'))) errors.push('Security Desk may only transmit form data to its approved case-submission endpoint.');
           if (/service_role|sb_secret_|SUPABASE_SECRET_KEYS/i.test(security)) errors.push('A server-side Supabase secret appears in the public Security Desk page.');
           if (!security.includes('I confirm I am authorised to submit this report')) errors.push('Security Desk submission consent is missing.');
-          if (!security.includes('./security-cases.html')) errors.push('Security Desk does not link to the private case console.');
+          if (!security.includes('./security-cases.html') || !security.includes('./security-track.html')) errors.push('Security Desk does not link to the private console and reporter tracking page.');
+          if (!security.includes('trackingAccessCode') || !security.includes('tracking_token')) errors.push('Security Desk does not display the one-time reporter tracking code.');
+          const trackerScripts = [...tracker.matchAll(/<script>([\\s\\S]*?)<\\/script>/gi)].map(match => match[1]).filter(code => code.trim());
+          try { trackerScripts.forEach((code,index) => new vm.Script(code,{filename:'security-track:inline-'+(index+1)})); }
+          catch (error) { errors.push('Reporter tracking page inline JavaScript syntax: '+error.message); }
+          if (!tracker.includes('noindex,nofollow') || !tracker.includes('functions/v1/security-desk-track') || !tracker.includes('tracking_token')) errors.push('Reporter tracking page is missing noindex, hashed-token lookup or endpoint wiring.');
+          if (trackerScripts.some(code => /localStorage|sessionStorage|URLSearchParams/.test(code))) errors.push('Reporter tracking codes must not be persisted in browser storage or URLs.');
+          if (!submitFunction.includes('tracking_token_hash') || !submitFunction.includes('trackingToken')) errors.push('Submission function must issue and hash a one-time tracking token.');
+          if (!trackerFunction.includes('security_desk_consume_rate_limit') || !trackerFunction.includes('tracking_token_hash')) errors.push('Reporter tracking endpoint must rate-limit lookups and verify a hashed token.');
+          if (!notifyFunction.includes('reporter_status_update') || !notifyFunction.includes('status_update')) errors.push('Notification function is missing case status-change email support.');
+          if (!adminFunction.includes('scan_attachment') || !adminFunction.includes('review_attachment') || !adminFunction.includes('run_retention')) errors.push('Admin function is missing scanner, independent file approval or retention operations.');
+          if (!adminFunction.includes('scan_status!=="clean"') || !adminFunction.includes('review_status!=="approved"')) errors.push('Evidence download must require both a clean scan and developer approval.');
           const caseScripts = [...cases.matchAll(/<script>([\s\S]*?)<\/script>/gi)].map(match => match[1]).filter(code => code.trim());
           try { caseScripts.forEach((code,index) => new vm.Script(code,{filename:'security-cases:inline-'+(index+1)})); }
           catch (error) { errors.push('Security case console inline JavaScript syntax: '+error.message); }
@@ -76,6 +95,8 @@ jobs:
           if (!security.includes('id="reportFiles"') || !security.includes('evidence_files') || !security.includes('10 MB') || !security.includes('malware-scanned')) errors.push('Security Desk private evidence intake controls or notice are incomplete.');
           if (!cases.includes('attachment_url') || !cases.includes('Prepare secure download') || !cases.includes('expires in 5 minutes')) errors.push('Developer case console protected evidence download flow is incomplete.');
           if (!cases.includes('resend_notifications') || !cases.includes('Retry failed email notices') || !cases.includes('caseNotifications')) errors.push('Developer case console email delivery and retry controls are incomplete.');
+          if (!cases.includes('runRetention') || !cases.includes('90 days') || !cases.includes('24 months') || !cases.includes('KLT_MALWARE_SCANNER_URL')) errors.push('Developer operations panel is missing the scanner configuration and retention runbook.');
+          if (!privacy.includes('one-time reporter tracking code') || !privacy.includes('90 days') || !privacy.includes('24 months') || !privacy.includes('quarantined')) errors.push('Privacy notice is missing tracking, quarantine or retention details.');
           if (/service_role|sb_secret_|SUPABASE_SECRET_KEYS/i.test(cases)) errors.push('A server-side Supabase secret appears in the case console.');
           if (!security.includes('LOCAL REVIEW ONLY') || !security.includes('Written authorisation is required')) errors.push('Security Desk is missing local-only or authorisation safeguards.');
           if (!fs.readFileSync('install-centre.html','utf8').includes('Release / update version')) errors.push('Installation Centre is missing release-version checks.');
