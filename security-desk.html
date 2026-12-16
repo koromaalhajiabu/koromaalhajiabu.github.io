@@ -121,12 +121,15 @@ footer{margin-top:65px;border-top:1px solid var(--line);background:#05131f;paddi
      <div class="tool-note">This identifies review signals, not exploitable vulnerabilities. No connection is made to the entered host.</div>
     </section>
     <section class="tool-card">
-     <h3>02 · Static code and log signals</h3>
-     <p>Checks pasted text for common risk patterns. A match requires manual review; it is not a full static-analysis engine.</p>
-     <label for="codeInput">Code fragment, header or error log</label><textarea id="codeInput" class="mono" placeholder="Paste a small, non-sensitive code sample or redacted error message."></textarea>
-     <div class="btnrow"><button class="btn primary" id="scanCode" type="button">Review text</button><button class="btn secondary" id="clearCode" type="button">Clear</button></div>
-     <pre class="tool-out" id="codeOutput" aria-live="polite">Ready. Paste a sanitised snippet for local pattern review.</pre>
-     <div class="tool-note">Do not paste passwords, private keys, production tokens, customer records or unredacted logs.</div>
+     <h3>02 · Code, log and error triage</h3>
+     <p>Choose an instant offline pattern review or an optional online AI assessment. Neither mode proves that a system is secure or confirms that a vulnerability is exploitable.</p>
+     <label for="assetUrl">Asset reference (optional)</label><input id="assetUrl" type="text" maxlength="320" autocomplete="off" placeholder="https://example.com/api or e.g. SME dashboard authentication">
+     <label for="codeInput">Code fragment, HTTP header or error log</label><textarea id="codeInput" class="mono" maxlength="6000" spellcheck="false" placeholder="Paste a small code fragment or redacted error log. Maximum 6,000 characters."></textarea>
+     <div class="btnrow"><button class="btn primary" id="scanCode" type="button">Run offline checks</button><button class="btn primary" id="scanCodeOnline" type="button">Run online AI review</button><button class="btn secondary" id="clearCode" type="button">Clear</button></div>
+     <label style="display:flex;gap:9px;align-items:flex-start;margin-top:12px"><input id="aiConsent" type="checkbox" style="width:auto;min-height:auto;margin-top:4px"><span>I authorise this redacted code/log sample and the asset reference (without URL query strings or fragments) to be sent to Groq for this online analysis. I have removed passwords, API keys, access tokens, private keys and personal/customer information. I understand that this is third-party AI processing and not a verified security test.</span></label>
+     <div class="tool-note" id="aiOnlineStatus" role="status">Offline checks run entirely on this device. Online AI requires an internet connection and a developer-configured Groq API secret. The snippet is not added to the KLT case database.</div>
+     <pre class="tool-out" id="codeOutput" aria-live="polite">Ready. Paste a sanitised snippet and choose offline or online analysis.</pre>
+     <div class="tool-note">Do not paste passwords, private keys, production tokens, customer records or unredacted logs. Never paste an AI provider API key into this page. The asset reference is contextual only; this tool does not visit, crawl or probe it. <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">Groq API keys</a>.</div>
     </section>
     <section class="tool-card" style="grid-column:1/-1">
      <h3>03 · CVSS v4.0 vector composer</h3>
@@ -275,22 +278,132 @@ footer{margin-top:65px;border-top:1px solid var(--line);background:#05131f;paddi
  });
  $("clearUrl").addEventListener("click",function(){$("urlInput").value="";$("urlOutput").textContent="Ready. Enter a URL for a local text-only review.";});
 
+ function localSecurityTriage(sample,asset){
+  const rules=[
+   {re:/\\b(?:innerHTML|outerHTML)\\s*=|document\\.write\\s*\\(|dangerouslySetInnerHTML/i,title:"Potential DOM-based cross-site scripting sink",cwe:"CWE-79",severity:"Medium",cause:"Untrusted data may be written into an HTML parsing context.",patch:"Prefer textContent or framework-safe text rendering. Where HTML is required, use context-aware output encoding and a maintained allowlist sanitizer."},
+   {re:/\\beval\\s*\\(|new\\s+Function\\s*\\(/i,title:"Dynamic code execution",cwe:"CWE-95",severity:"High",cause:"Runtime evaluation can turn attacker-controlled text into executable code.",patch:"Remove eval/new Function. Use explicit parsers, fixed dispatch maps, or a constrained expression parser."},
+   {re:/\\b(?:exec|execSync|spawn|shell_exec|system|popen)\\s*\\(/i,title:"Process or shell execution API",cwe:"CWE-78",severity:"High",cause:"A process execution call was found; risk depends on whether untrusted input reaches its arguments.",patch:"Avoid shell invocation where possible. Use fixed executable paths, argument arrays, strict allowlists and least-privilege process accounts. Never concatenate user input into a shell command."},
+   {re:/(?:SELECT|UPDATE|INSERT|DELETE)[\\s\\S]{0,180}(?:\\$\\{|\\+\\s*[A-Za-z_$]|%s)/i,title:"Possible dynamic SQL construction",cwe:"CWE-89",severity:"High",cause:"The snippet may be assembling a SQL statement with variable input.",patch:"Use parameterised queries or prepared statements. Bind every external value as data; do not build SQL by string concatenation."},
+   {re:/Access-Control-Allow-Origin\\s*:\\s*\\*/i,title:"Wildcard CORS policy",cwe:"CWE-942",severity:"Medium",cause:"A wildcard cross-origin policy appears in the sample. Whether this is dangerous depends on the endpoint and credential model.",patch:"Use a precise origin allowlist for private APIs. Do not combine wildcard origins with credentialed requests; validate authorization independently of CORS."},
+   {re:/(?:api[_-]?key|secret|password|private[_-]?key|access[_-]?token)\\s*[:=]\\s*["'][^"']{8,}/i,title:"Possible hard-coded credential",cwe:"CWE-798",severity:"High",cause:"A value appears to be assigned directly to a credential-related variable.",patch:"Remove the value from source code, rotate it if real, inspect repository history and move secrets into a server-side secret manager."},
+   {re:/\\bBearer\\s+[A-Za-z0-9._~+\\/-]{16,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|\\bAKIA[0-9A-Z]{16}\\b|\\b(?:ghp_|github_pat_|glpat-|xox[baprs]-)[A-Za-z0-9_-]{12,}/i,title:"Possible exposed token or private key",cwe:"CWE-522",severity:"High",cause:"The pasted text resembles an authentication token, cloud access key or private key.",patch:"Stop sharing the value. Revoke/rotate it immediately if genuine, audit its use and replace it with a protected server-side secret."},
+   {re:/(?:console\\.(?:log|error)|logger\\.(?:info|debug|error)|print)\\s*\\([^\\n]*(?:password|token|secret|authorization|api[_-]?key)/i,title:"Possible sensitive information in application logs",cwe:"CWE-532",severity:"Medium",cause:"A logging call appears to include credential-related data.",patch:"Remove sensitive fields from logs. Apply structured redaction at the logging boundary and restrict access and retention."},
+   {re:/(?:readFile|sendFile|open|include)\\s*\\([^\\n]*\\.\\.\\//i,title:"Possible path traversal input",cwe:"CWE-22",severity:"Medium",cause:"A file-related API appears near a parent-directory path segment.",patch:"Resolve paths against a fixed base directory, normalise them, verify the resolved path remains inside that base and use a strict filename allowlist."},
+   {re:/(?:debug\\s*[:=]\\s*true|display_errors\\s*=\\s*on|stack trace|traceback \\(most recent call last\\))/i,title:"Verbose debug or error disclosure",cwe:"CWE-209",severity:"Medium",cause:"The sample contains debug configuration or a verbose error/stack trace marker.",patch:"Disable production debug output. Return generic client errors and keep detailed diagnostics in access-controlled logs with secrets removed."}
+  ];
+  const findings=rules.filter(rule=>rule.re.test(sample));
+  const rank={Critical:4,High:3,Medium:2,Low:1};
+  const severity=findings.reduce((top,item)=>(rank[item.severity]||0)>(rank[top]||0)?item.severity:top,"Low");
+  if(!findings.length){
+   return {
+    title:"No listed risk pattern matched",
+    cwe:"Not established",
+    severity:"Not determined",
+    rootCause:"The offline analyser did not find any of its configured text patterns. This is not proof that the code or application is safe.",
+    proposedPatch:"No patch can be recommended from a negative pattern scan. Continue with code review, dependency checks, access-control tests and tests appropriate to the affected workflow.",
+    customerSummary:"The local pattern checks did not identify one of the known signals they recognise. A deeper review may still be necessary.",
+    findings:[],
+    analysisMode:"offline-heuristics",
+    asset:asset||"Not specified"
+   };
+  }
+  return {
+   title:findings.length===1?findings[0].title:"Multiple potential code or log review signals",
+   cwe:[...new Set(findings.map(item=>item.cwe))].join(", "),
+   severity,
+   rootCause:findings.map((item,index)=>(index+1)+". "+item.title+" — "+item.cause).join("\\n"),
+   proposedPatch:findings.map((item,index)=>(index+1)+". "+item.patch).join("\\n"),
+   customerSummary:findings.length+" potential review signal(s) were found locally. These are pattern matches, not confirmed vulnerabilities. A developer must validate the relevant data flow and impact.",
+   findings:findings.map(item=>({title:item.title,cwe:item.cwe,severity:item.severity})),
+   analysisMode:"offline-heuristics",
+   asset:asset||"Not specified"
+  };
+ }
+ function showTriageResult(result){
+  const lines=[
+   "ANALYSIS MODE: "+(result.analysisMode==="online-ai"?"ONLINE AI":"OFFLINE LOCAL PATTERN CHECKS"),
+   "TITLE: "+result.title,
+   "CWE: "+result.cwe,
+   "SEVERITY: "+result.severity,
+   "",
+   "ROOT CAUSE / EVIDENCE:",
+   result.rootCause,
+   "",
+   "PROPOSED REMEDIATION:",
+   result.proposedPatch,
+   "",
+   "CUSTOMER SUMMARY:",
+   result.customerSummary
+  ];
+  if(result.findings&&result.findings.length){
+   lines.push("","MATCHED SIGNALS:");
+   result.findings.forEach((item,index)=>lines.push((index+1)+". "+item.title+" · "+item.cwe+" · "+item.severity));
+  }
+  if(result.model)lines.push("","MODEL: "+result.model);
+  if(result.notice)lines.push("","NOTICE: "+result.notice);
+  $("codeOutput").textContent=lines.join("\\n");
+ }
+ function detectLikelySecret(sample){
+  const tests=[
+   {re:/-----BEGIN (?:RSA |EC |OPENSSH |PGP )?PRIVATE KEY-----/i,name:"private key block"},
+   {re:/\\b(?:ghp_|github_pat_|glpat-|xox[baprs]-)[A-Za-z0-9_-]{12,}/i,name:"provider access token"},
+   {re:/\\bAKIA[0-9A-Z]{16}\\b/i,name:"cloud access key"},
+   {re:/\\bBearer\\s+[A-Za-z0-9._~+\\/-]{20,}/i,name:"bearer token"},
+   {re:/(?:api[_-]?key|secret|password|access[_-]?token)\\s*[:=]\\s*["'][^"']{10,}/i,name:"credential assignment"},
+   {re:/[?&](?:token|api[_-]?key|secret|password|access_token)=[^&\\s]{10,}/i,name:"credential in URL parameter"}
+  ];
+  return tests.filter(test=>test.re.test(sample)).map(test=>test.name);
+ }
  $("scanCode").addEventListener("click",function(){
   const sample=$("codeInput").value,out=$("codeOutput");
   if(!sample.trim()){out.textContent="Paste a small, sanitised code fragment or log first.";return;}
-  const checks=[
-   {re:/\b(?:innerHTML|outerHTML)\s*=|document\.write\s*\(|dangerouslySetInnerHTML/i,title:"HTML/DOM injection sink pattern",detail:"Review whether untrusted input can reach this sink. Prefer safe text APIs and context-aware output encoding."},
-   {re:/\beval\s*\(|new\s+Function\s*\(|\bexec\s*\(|shell_exec\s*\(/i,title:"Dynamic code or command execution pattern",detail:"Trace the input source and avoid constructing executable code or shell commands from untrusted values."},
-   {re:/Access-Control-Allow-Origin\s*:\s*\*/i,title:"Wildcard CORS header",detail:"Confirm whether public cross-origin access is intended. Use an explicit origin allowlist when credentials or private APIs are involved."},
-   {re:/(?:SELECT|UPDATE|INSERT|DELETE)[\s\S]{0,160}(?:\$\{|\+\s*[A-Za-z_$]|%s)/i,title:"Possible dynamic SQL construction",detail:"Inspect the query construction path and use parameterised statements or safe query-builder bindings."},
-   {re:/(?:api[_-]?key|secret|password|private[_-]?key)\s*[:=]\s*["'][^"']{10,}/i,title:"Possible hard-coded secret",detail:"Do not share the value. Remove it from source, rotate it if real, and store secrets in an appropriate secret manager."},
-   {re:/(?:debug\s*[:=]\s*true|display_errors\s*=\s*on|stack trace|traceback \(most recent call last\))/i,title:"Debug or verbose error output",detail:"Check production configuration and ensure internal paths, tokens and personal data are not disclosed."}
-  ];
-  const matches=checks.filter(function(item){return item.re.test(sample);});
-  if(!matches.length){out.textContent="No listed text pattern matched. This does not establish that the code is safe; manual review and appropriate tests are still required.";return;}
-  out.textContent="POTENTIAL REVIEW SIGNALS · "+matches.length+"\nNo vulnerability is confirmed by a pattern match.\n\n"+matches.map(function(item,index){return (index+1)+". "+item.title+"\n   "+item.detail;}).join("\n\n");
+  const result=localSecurityTriage(sample,$("assetUrl").value.trim());
+  showTriageResult(result);
  });
- $("clearCode").addEventListener("click",function(){$("codeInput").value="";$("codeOutput").textContent="Ready. Paste a sanitised snippet for local pattern review.";});
+ $("scanCodeOnline").addEventListener("click",async function(){
+  const sample=$("codeInput").value.trim(),asset=$("assetUrl").value.trim();
+  const button=$("scanCodeOnline"),out=$("codeOutput");
+  if(!sample){out.textContent="Paste a code fragment or redacted error log first.";return;}
+  if(sample.length>6000){out.textContent="The snippet exceeds 6,000 characters. Shorten it before sending.";return;}
+  if(!navigator.onLine){out.textContent="You appear to be offline. Use Run offline checks; no data was sent.";return;}
+  if(!$("aiConsent").checked){out.textContent="Confirm the online AI processing statement before sending this snippet to Groq.";return;}
+  const secrets=detectLikelySecret(sample);
+  if(secrets.length){
+   out.textContent="ONLINE REVIEW BLOCKED. The local privacy check detected a possible "+secrets.join(", ")+". Remove live credentials or personal data and retry. Nothing was sent.";
+   return;
+  }
+  button.disabled=true;button.textContent="Sending redacted sample…";
+  out.textContent="Sending this snippet to Groq through the protected Koroma Leone Tech server function. The asset reference is context only; no host is contacted.";
+  try{
+   const response=await fetch("https://nclncqlgnxnijlumznnt.supabase.co/functions/v1/security-ai-triage",{
+    method:"POST",
+    headers:{"Content-Type":"application/json","apikey":"sb_publishable_iPIsAysPnlvPCAoqntoNRg_dKcSZxKX"},
+    body:JSON.stringify({codeOrLog:sample,assetUrl:asset}),
+    cache:"no-store",
+    referrerPolicy:"no-referrer",
+    signal:AbortSignal.timeout(40000)
+   });
+   const data=await response.json().catch(()=>({}));
+   if(!response.ok||!data.success)throw new Error(data.error||"Online AI review could not be completed.");
+   showTriageResult({...data.result,analysisMode:"online-ai",model:data.model,notice:data.notice});
+  }catch(error){
+   out.textContent=(error&&error.message?error.message:"Online AI review failed.")+" No case was created. You can still run the offline checks.";
+  }finally{
+   button.disabled=false;button.textContent="Run online AI review";
+  }
+ });
+ $("clearCode").addEventListener("click",function(){
+  $("codeInput").value="";$("assetUrl").value="";$("aiConsent").checked=false;
+  $("codeOutput").textContent="Ready. Paste a sanitised snippet and choose offline or online analysis.";
+ });
+ function updateAiAvailability(){
+  $("aiOnlineStatus").textContent=navigator.onLine
+   ?"Offline checks run entirely on this device. Online AI requires a developer-configured Groq API secret. The snippet is sent to Groq only after you select online analysis and confirm consent; it is not added to the KLT case database."
+   :"You are offline. Local pattern checks continue to work; online AI is unavailable until connectivity returns.";
+ }
+ window.addEventListener("online",updateAiAvailability);
+ window.addEventListener("offline",updateAiAvailability);
+ updateAiAvailability();
 
  const metricIds=["mAV","mAC","mAT","mPR","mUI","mVC","mVI","mVA","mSC","mSI","mSA"];
  function getVector(){
