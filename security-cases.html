@@ -38,7 +38,7 @@ a{color:#87c6fa}.wrap{width:min(1160px,calc(100% - 32px));margin:auto}.top{borde
 supabase db dump --remote=nclncqlgnxnijlumznnt -f backups/schema.sql
 supabase db dump --remote=nclncqlgnxnijlumznnt --data-only --use-copy -f backups/data.sql
 supabase db dump --remote=nclncqlgnxnijlumznnt --role-only -f backups/roles.sql</pre>
-   <p class="muted">Restore only into a separate recovery project first: apply roles, then schema, then data using a trusted PostgreSQL client and the recovery project's database connection. Recreate or securely migrate Edge Function secrets separately. Restore Storage objects separately; database dumps contain Storage metadata, not the binary objects. Verify RLS, policies, function permissions, private bucket settings and a sample restore before considering the backup usable.</p>
+   <p class="muted">Restore only into a separate recovery project first: apply roles, then schema, then data using a trusted PostgreSQL client and the recovery project's database connection. Recreate or securely migrate Edge Function secrets separately. Restore Storage objects separately; the Supabase CLI SQL dump excludes the managed Storage schema and does not contain the binary objects. Verify RLS, policies, function permissions, private bucket settings and a sample restore before considering the backup usable.</p>
    <p class="muted">Supabase documentation: <a href="https://supabase.com/docs/guides/platform/backups" target="_blank" rel="noopener noreferrer">backup availability and restore</a> · <a href="https://supabase.com/docs/reference/cli/supabase-db-dump" target="_blank" rel="noopener noreferrer">CLI database dump</a>.</p>
   </details>
  </section>
