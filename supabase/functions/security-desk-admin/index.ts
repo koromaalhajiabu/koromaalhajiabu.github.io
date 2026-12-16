@@ -175,7 +175,7 @@ Deno.serve(async (req: Request) => {
       const verdict=String(scanResult?.verdict||"").toLowerCase();
       const engine=clean(scanResult?.engine,100);
       const signature=clean(scanResult?.signature,240);
-      if(!scannerResponse.ok||(verdict!=="clean"&&verdict!=="malicious")) {
+      if(!scannerResponse.ok||(verdict!=="clean"&&verdict!=="malicious")||!engine) {
         await db.from("security_desk_case_attachments").update({scan_status:"error",scan_engine:engine,scan_detail:"Scanner did not return a recognised completed verdict.",scanned_at:new Date().toISOString()}).eq("id",attachmentId);
         return json({error:"The scanner did not return a valid completed verdict. The file remains quarantined."},502);
       }
