@@ -164,8 +164,9 @@ footer{margin-top:65px;border-top:1px solid var(--line);background:#05131f;paddi
       <label for="reportRepro">Preconditions and reproduction summary</label><textarea id="reportRepro" required maxlength="5000" placeholder="Use numbered, non-destructive steps. Do not include real customer records."></textarea>
       <label for="reportEvidence">Sanitised evidence / observation</label><textarea id="reportEvidence" maxlength="5000" placeholder="Redacted response details, error summary or a reference to an approved evidence attachment. Never paste credentials or private data."></textarea>
       <label for="reportImpact">Impact and proposed remediation</label><textarea id="reportImpact" required maxlength="5000" placeholder="Explain the affected security property or workflow, possible business impact and recommended fix."></textarea>
+      <label for="reportFiles">Evidence attachments (optional)</label><input id="reportFiles" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.pdf,.txt,image/jpeg,image/png,image/webp,application/pdf,text/plain"><p class="status-note">Up to 3 files; 5 MB per file; 10 MB total. Accepted formats: JPG, PNG, WebP, PDF and UTF-8 TXT. Files are stored privately and only authorised developers can request a temporary download link. No passwords, tokens, personal records or unrelated customer data.</p><div class="status-note" id="attachmentSelectionStatus" role="status">No evidence files selected.</div>
       <label style="display:flex;gap:9px;align-items:flex-start;margin-top:14px"><input id="reportConsent" type="checkbox" required style="width:auto;min-height:auto;margin-top:4px"><span>I confirm I am authorised to submit this report, that the evidence is redacted, and that no passwords, access tokens or unrelated personal/customer records are included. I understand this report will be stored in Koroma Leone Tech's private case queue for triage. Submitting a report does not itself authorise active testing.</span></label>
-      <div class="btnrow"><button class="btn primary" id="submitSecurityReport" type="submit">Submit securely to case queue</button><button class="btn secondary" id="downloadSecurityDraft" type="button">Download local draft (.md)</button><button class="btn secondary" type="reset">Clear report fields</button></div><p class="status-note">Initial intake accepts redacted text only. Do not attach evidence files or include secrets. Any later file exchange must use a separately agreed private channel.</p>
+      <div class="btnrow"><button class="btn primary" id="submitSecurityReport" type="submit">Submit securely to case queue</button><button class="btn secondary" id="downloadSecurityDraft" type="button">Download local draft (.md)</button><button class="btn secondary" type="reset">Clear report fields</button></div><p class="status-note">Evidence is private at rest. Downloads are available only through the developer console using short-lived links. Attachments are not included in email notifications. Files are not automatically malware-scanned; submit only material you are authorised to share and that has been checked and redacted.</p>
       <div class="status-note" id="reportStatus" role="status"></div>
      </form>
     </section>
@@ -340,16 +341,37 @@ footer{margin-top:65px;border-top:1px solid var(--line);background:#05131f;paddi
   $("reportSubmissionKey").value=crypto.randomUUID();
   $("reportStartedAt").value=String(Date.now());
  }
+ function selectedEvidenceFiles(){return Array.from($("reportFiles").files||[]);}
+ function validateEvidenceSelection(){
+  const files=selectedEvidenceFiles(),status=$("attachmentSelectionStatus");
+  const allowed=["image/jpeg","image/png","image/webp","application/pdf","text/plain"];
+  if(files.length>3){status.textContent="Select no more than three files.";return false;}
+  let total=0;
+  for(const file of files){
+   total+=file.size;
+   if(!allowed.includes(file.type)||file.size<1||file.size>5*1024*1024){
+    status.textContent="Unsupported file or file above 5 MB: "+file.name+". Use JPG, PNG, WebP, PDF or UTF-8 TXT.";
+    return false;
+   }
+  }
+  if(total>10*1024*1024){status.textContent="The selected files total more than 10 MB.";return false;}
+  status.textContent=files.length?files.length+" evidence file(s) selected · "+(total/1024/1024).toFixed(2)+" MB total.":"No evidence files selected.";
+  return true;
+ }
  resetSubmissionKey();
- $("reportDraft").addEventListener("reset",function(){window.setTimeout(resetSubmissionKey,0);});
+ $("reportDraft").addEventListener("reset",function(){window.setTimeout(function(){
+  resetSubmissionKey();$("reportFiles").value="";$("attachmentSelectionStatus").textContent="No evidence files selected.";
+ },0);});
+ $("reportFiles").addEventListener("change",validateEvidenceSelection);
  $("downloadSecurityDraft").addEventListener("click",saveLocalDraft);
  $("reportDraft").addEventListener("submit",async function(event){
   event.preventDefault();
   if(!$("reportConsent").checked){$("reportStatus").textContent="Confirm the authorisation and evidence-handling statement before submitting.";return;}
+  if(!validateEvidenceSelection())return;
   const button=$("submitSecurityReport"),status=$("reportStatus");
   button.disabled=true;button.textContent="Submitting securely…";
-  status.textContent="Sending the redacted report to the private case queue. Do not close this page.";
-  const payload={
+  status.textContent="Uploading the redacted report and selected evidence into private storage. Do not close this page.";
+  const fields={
    organisation:$("reportClient").value.trim(),contact_name:$("reportContact").value.trim(),
    contact_email:$("reportEmail").value.trim(),asset:$("reportAsset").value.trim(),
    category:$("reportClass").value,reported_priority:$("reportSeverity").value,
@@ -359,20 +381,24 @@ footer{margin-top:65px;border-top:1px solid var(--line);background:#05131f;paddi
    submission_key:$("reportSubmissionKey").value,started_at:$("reportStartedAt").value,
    website:$("reportWebsite").value
   };
+  const formData=new FormData();
+  Object.entries(fields).forEach(function(entry){formData.append(entry[0],String(entry[1]));});
+  selectedEvidenceFiles().forEach(function(file){formData.append("evidence_files",file,file.name);});
   try{
    const response=await fetch("https://nclncqlgnxnijlumznnt.supabase.co/functions/v1/security-desk-submit",{
-    method:"POST",headers:{"Content-Type":"application/json","apikey":"sb_publishable_iPIsAysPnlvPCAoqntoNRg_dKcSZxKX"},
-    body:JSON.stringify(payload)
+    method:"POST",headers:{"apikey":"sb_publishable_iPIsAysPnlvPCAoqntoNRg_dKcSZxKX"},body:formData
    });
    const result=await response.json().catch(function(){return {};});
    if(!response.ok||!result.success)throw new Error(result.error||"The report could not be submitted.");
-   status.textContent="Report received. Case reference: "+result.reference_code+". The record is stored in the private Koroma Leone Tech case queue for developer triage. Keep this reference for follow-up. No attachments were uploaded.";
-   button.textContent="Report submitted";
-   button.disabled=true;
+   const notificationInfo=result.notifications||{};
+   const mailMessage=notificationInfo.all_sent===true
+    ?"Email confirmation and developer alert sent."
+    :"The report is stored. One or more email notices could not be confirmed; the developer console can retry them.";
+   status.textContent="Report received. Case reference: "+result.reference_code+". Private evidence files stored: "+(result.attachment_count||0)+". "+mailMessage+" Keep the case reference for follow-up.";
+   button.textContent="Report submitted";button.disabled=true;
   }catch(error){
    status.textContent=(error&&error.message?error.message:"Submission failed.")+" Your report details remain in this form. You can retry or download a local Markdown copy.";
-   button.textContent="Retry secure submission";
-   button.disabled=false;
+   button.textContent="Retry secure submission";button.disabled=false;
   }
  });
 })();
