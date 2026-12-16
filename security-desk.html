@@ -280,16 +280,16 @@ footer{margin-top:65px;border-top:1px solid var(--line);background:#05131f;paddi
 
  function localSecurityTriage(sample,asset){
   const rules=[
-   {re:/\\b(?:innerHTML|outerHTML)\\s*=|document\\.write\\s*\\(|dangerouslySetInnerHTML/i,title:"Potential DOM-based cross-site scripting sink",cwe:"CWE-79",severity:"Medium",cause:"Untrusted data may be written into an HTML parsing context.",patch:"Prefer textContent or framework-safe text rendering. Where HTML is required, use context-aware output encoding and a maintained allowlist sanitizer."},
-   {re:/\\beval\\s*\\(|new\\s+Function\\s*\\(/i,title:"Dynamic code execution",cwe:"CWE-95",severity:"High",cause:"Runtime evaluation can turn attacker-controlled text into executable code.",patch:"Remove eval/new Function. Use explicit parsers, fixed dispatch maps, or a constrained expression parser."},
-   {re:/\\b(?:exec|execSync|spawn|shell_exec|system|popen)\\s*\\(/i,title:"Process or shell execution API",cwe:"CWE-78",severity:"High",cause:"A process execution call was found; risk depends on whether untrusted input reaches its arguments.",patch:"Avoid shell invocation where possible. Use fixed executable paths, argument arrays, strict allowlists and least-privilege process accounts. Never concatenate user input into a shell command."},
-   {re:/(?:SELECT|UPDATE|INSERT|DELETE)[\\s\\S]{0,180}(?:\\$\\{|\\+\\s*[A-Za-z_$]|%s)/i,title:"Possible dynamic SQL construction",cwe:"CWE-89",severity:"High",cause:"The snippet may be assembling a SQL statement with variable input.",patch:"Use parameterised queries or prepared statements. Bind every external value as data; do not build SQL by string concatenation."},
-   {re:/Access-Control-Allow-Origin\\s*:\\s*\\*/i,title:"Wildcard CORS policy",cwe:"CWE-942",severity:"Medium",cause:"A wildcard cross-origin policy appears in the sample. Whether this is dangerous depends on the endpoint and credential model.",patch:"Use a precise origin allowlist for private APIs. Do not combine wildcard origins with credentialed requests; validate authorization independently of CORS."},
-   {re:/(?:api[_-]?key|secret|password|private[_-]?key|access[_-]?token)\\s*[:=]\\s*["'][^"']{8,}/i,title:"Possible hard-coded credential",cwe:"CWE-798",severity:"High",cause:"A value appears to be assigned directly to a credential-related variable.",patch:"Remove the value from source code, rotate it if real, inspect repository history and move secrets into a server-side secret manager."},
-   {re:/\\bBearer\\s+[A-Za-z0-9._~+\\/-]{16,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|\\bAKIA[0-9A-Z]{16}\\b|\\b(?:ghp_|github_pat_|glpat-|xox[baprs]-)[A-Za-z0-9_-]{12,}/i,title:"Possible exposed token or private key",cwe:"CWE-522",severity:"High",cause:"The pasted text resembles an authentication token, cloud access key or private key.",patch:"Stop sharing the value. Revoke/rotate it immediately if genuine, audit its use and replace it with a protected server-side secret."},
-   {re:/(?:console\\.(?:log|error)|logger\\.(?:info|debug|error)|print)\\s*\\([^\\n]*(?:password|token|secret|authorization|api[_-]?key)/i,title:"Possible sensitive information in application logs",cwe:"CWE-532",severity:"Medium",cause:"A logging call appears to include credential-related data.",patch:"Remove sensitive fields from logs. Apply structured redaction at the logging boundary and restrict access and retention."},
-   {re:/(?:readFile|sendFile|open|include)\\s*\\([^\\n]*\\.\\.\\//i,title:"Possible path traversal input",cwe:"CWE-22",severity:"Medium",cause:"A file-related API appears near a parent-directory path segment.",patch:"Resolve paths against a fixed base directory, normalise them, verify the resolved path remains inside that base and use a strict filename allowlist."},
-   {re:/(?:debug\\s*[:=]\\s*true|display_errors\\s*=\\s*on|stack trace|traceback \\(most recent call last\\))/i,title:"Verbose debug or error disclosure",cwe:"CWE-209",severity:"Medium",cause:"The sample contains debug configuration or a verbose error/stack trace marker.",patch:"Disable production debug output. Return generic client errors and keep detailed diagnostics in access-controlled logs with secrets removed."}
+   {re:/\b(?:innerHTML|outerHTML)\s*=|document\.write\s*\(|dangerouslySetInnerHTML/i,title:"Potential DOM-based cross-site scripting sink",cwe:"CWE-79",severity:"Medium",cause:"Untrusted data may be written into an HTML parsing context.",patch:"Prefer textContent or framework-safe text rendering. Where HTML is required, use context-aware output encoding and a maintained allowlist sanitizer."},
+   {re:/\beval\s*\(|new\s+Function\s*\(/i,title:"Dynamic code execution",cwe:"CWE-95",severity:"High",cause:"Runtime evaluation can turn attacker-controlled text into executable code.",patch:"Remove eval/new Function. Use explicit parsers, fixed dispatch maps, or a constrained expression parser."},
+   {re:/\b(?:exec|execSync|spawn|shell_exec|system|popen)\s*\(/i,title:"Process or shell execution API",cwe:"CWE-78",severity:"High",cause:"A process execution call was found; risk depends on whether untrusted input reaches its arguments.",patch:"Avoid shell invocation where possible. Use fixed executable paths, argument arrays, strict allowlists and least-privilege process accounts. Never concatenate user input into a shell command."},
+   {re:/(?:SELECT|UPDATE|INSERT|DELETE)[\s\S]{0,180}(?:\$\{|\+\s*[A-Za-z_$]|%s)/i,title:"Possible dynamic SQL construction",cwe:"CWE-89",severity:"High",cause:"The snippet may be assembling a SQL statement with variable input.",patch:"Use parameterised queries or prepared statements. Bind every external value as data; do not build SQL by string concatenation."},
+   {re:/Access-Control-Allow-Origin\s*:\s*\*/i,title:"Wildcard CORS policy",cwe:"CWE-942",severity:"Medium",cause:"A wildcard cross-origin policy appears in the sample. Whether this is dangerous depends on the endpoint and credential model.",patch:"Use a precise origin allowlist for private APIs. Do not combine wildcard origins with credentialed requests; validate authorization independently of CORS."},
+   {re:/(?:api[_-]?key|secret|password|private[_-]?key|access[_-]?token)\s*[:=]\s*["'][^"']{8,}/i,title:"Possible hard-coded credential",cwe:"CWE-798",severity:"High",cause:"A value appears to be assigned directly to a credential-related variable.",patch:"Remove the value from source code, rotate it if real, inspect repository history and move secrets into a server-side secret manager."},
+   {re:/\bBearer\s+[A-Za-z0-9._~+\/-]{16,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|\bAKIA[0-9A-Z]{16}\b|\b(?:ghp_|github_pat_|glpat-|xox[baprs]-)[A-Za-z0-9_-]{12,}/i,title:"Possible exposed token or private key",cwe:"CWE-522",severity:"High",cause:"The pasted text resembles an authentication token, cloud access key or private key.",patch:"Stop sharing the value. Revoke/rotate it immediately if genuine, audit its use and replace it with a protected server-side secret."},
+   {re:/(?:console\.(?:log|error)|logger\.(?:info|debug|error)|print)\s*\([^\n]*(?:password|token|secret|authorization|api[_-]?key)/i,title:"Possible sensitive information in application logs",cwe:"CWE-532",severity:"Medium",cause:"A logging call appears to include credential-related data.",patch:"Remove sensitive fields from logs. Apply structured redaction at the logging boundary and restrict access and retention."},
+   {re:/(?:readFile|sendFile|open|include)\s*\([^\n]*\.\.\//i,title:"Possible path traversal input",cwe:"CWE-22",severity:"Medium",cause:"A file-related API appears near a parent-directory path segment.",patch:"Resolve paths against a fixed base directory, normalise them, verify the resolved path remains inside that base and use a strict filename allowlist."},
+   {re:/(?:debug\s*[:=]\s*true|display_errors\s*=\s*on|stack trace|traceback \(most recent call last\))/i,title:"Verbose debug or error disclosure",cwe:"CWE-209",severity:"Medium",cause:"The sample contains debug configuration or a verbose error/stack trace marker.",patch:"Disable production debug output. Return generic client errors and keep detailed diagnostics in access-controlled logs with secrets removed."}
   ];
   const findings=rules.filter(rule=>rule.re.test(sample));
   const rank={Critical:4,High:3,Medium:2,Low:1};
@@ -311,8 +311,8 @@ footer{margin-top:65px;border-top:1px solid var(--line);background:#05131f;paddi
    title:findings.length===1?findings[0].title:"Multiple potential code or log review signals",
    cwe:[...new Set(findings.map(item=>item.cwe))].join(", "),
    severity,
-   rootCause:findings.map((item,index)=>(index+1)+". "+item.title+" — "+item.cause).join("\\n"),
-   proposedPatch:findings.map((item,index)=>(index+1)+". "+item.patch).join("\\n"),
+   rootCause:findings.map((item,index)=>(index+1)+". "+item.title+" — "+item.cause).join("\n"),
+   proposedPatch:findings.map((item,index)=>(index+1)+". "+item.patch).join("\n"),
    customerSummary:findings.length+" potential review signal(s) were found locally. These are pattern matches, not confirmed vulnerabilities. A developer must validate the relevant data flow and impact.",
    findings:findings.map(item=>({title:item.title,cwe:item.cwe,severity:item.severity})),
    analysisMode:"offline-heuristics",
@@ -341,16 +341,16 @@ footer{margin-top:65px;border-top:1px solid var(--line);background:#05131f;paddi
   }
   if(result.model)lines.push("","MODEL: "+result.model);
   if(result.notice)lines.push("","NOTICE: "+result.notice);
-  $("codeOutput").textContent=lines.join("\\n");
+  $("codeOutput").textContent=lines.join("\n");
  }
  function detectLikelySecret(sample){
   const tests=[
    {re:/-----BEGIN (?:RSA |EC |OPENSSH |PGP )?PRIVATE KEY-----/i,name:"private key block"},
-   {re:/\\b(?:ghp_|github_pat_|glpat-|xox[baprs]-)[A-Za-z0-9_-]{12,}/i,name:"provider access token"},
-   {re:/\\bAKIA[0-9A-Z]{16}\\b/i,name:"cloud access key"},
-   {re:/\\bBearer\\s+[A-Za-z0-9._~+\\/-]{20,}/i,name:"bearer token"},
-   {re:/(?:api[_-]?key|secret|password|access[_-]?token)\\s*[:=]\\s*["'][^"']{10,}/i,name:"credential assignment"},
-   {re:/[?&](?:token|api[_-]?key|secret|password|access_token)=[^&\\s]{10,}/i,name:"credential in URL parameter"}
+   {re:/\b(?:ghp_|github_pat_|glpat-|xox[baprs]-)[A-Za-z0-9_-]{12,}/i,name:"provider access token"},
+   {re:/\bAKIA[0-9A-Z]{16}\b/i,name:"cloud access key"},
+   {re:/\bBearer\s+[A-Za-z0-9._~+\/-]{20,}/i,name:"bearer token"},
+   {re:/(?:api[_-]?key|secret|password|access[_-]?token)\s*[:=]\s*["'][^"']{10,}/i,name:"credential assignment"},
+   {re:/[?&](?:token|api[_-]?key|secret|password|access_token)=[^&\s]{10,}/i,name:"credential in URL parameter"}
   ];
   return tests.filter(test=>test.re.test(sample)).map(test=>test.name);
  }
