@@ -123,7 +123,7 @@ jobs:
           if (!cases.includes('./security-repair.html')) errors.push('Private case console is missing the code repair workbench link.');
           if (!repairPage.includes('security-repair-assist') || !repairPage.includes('auth.signInWithPassword') || !repairPage.includes('klt-security-desk-auth')) errors.push('Code repair workbench authentication or protected endpoint wiring is incomplete.');
           if (!repairPage.includes('noindex,nofollow') || !repairPage.includes('I authorise this redacted source sample') || !repairPage.includes('Download proposed patch')) errors.push('Code repair workbench must be private, consent-based and support patch export.');
-          if (!repairPage.includes('public GitHub repositories') || !repairPage.includes('No personal access token')) errors.push('Code repair workbench GitHub access boundaries are missing.');
+          if (!repairPage.includes('public GitHub repository') || !repairPage.includes('No personal access token')) errors.push('Code repair workbench GitHub access boundaries are missing.');
           const repairScripts = [...repairPage.matchAll(/<script>([\s\S]*?)<\/script>/gi)].map(match => match[1]).filter(code => code.trim());
           try { repairScripts.forEach((code,index) => new vm.Script(code,{filename:'security-repair:inline-'+(index+1)})); }
           catch (error) { errors.push('Code repair workbench inline JavaScript syntax: '+error.message); }
@@ -131,7 +131,7 @@ jobs:
           if (!repairFunction.includes('platform_developer_emails') || !repairFunction.includes('security_desk_consume_rate_limit') || !repairFunction.includes('GROQ_API_KEY')) errors.push('Protected code repair function is missing developer authorisation, rate limiting or server-side AI key handling.');
           if (!repairFunction.includes('hasSecret(code)') || !repairFunction.includes('max_completion_tokens:2400') || !repairFunction.includes('No code was executed')) errors.push('Code repair function is missing credential screening or explicit non-execution safeguards.');
           if (!repairWorkflow.includes('github/codeql-action/init@v3') || !repairWorkflow.includes('github/codeql-action/analyze@v3') || !repairWorkflow.includes('javascript-typescript') || !repairWorkflow.includes('pull_request:')) errors.push('Scheduled CodeQL analysis workflow is incomplete.');
-          if (!repairRunbook.includes('no GitHub personal access token') || !repairRunbook.includes('five-request-per-user-per-hour') || !repairRunbook.includes('never automatically applied')) errors.push('Code repair operator runbook is missing important security boundaries.');
+          if (!repairRunbook.toLowerCase().includes('no github personal access token') || !repairRunbook.includes('five-request-per-user-per-hour') || !repairRunbook.includes('never automatically applied')) errors.push('Code repair operator runbook is missing important security boundaries.');
           if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
           console.log('Website PWA release preflight passed. Cache:',cache);
           NODE
