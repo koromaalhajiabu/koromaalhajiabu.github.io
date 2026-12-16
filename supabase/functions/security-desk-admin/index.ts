@@ -81,7 +81,7 @@ Deno.serve(async (req: Request) => {
     if (action === "list") {
       const requestedStatus = clean(body.status, 40);
       let query = db.from("security_desk_cases")
-        .select("id,reference_code,organisation,contact_name,contact_email,asset,category,reported_priority,title,status,triage_priority,submitted_at,updated_at")
+        .select("id,reference_code,organisation,contact_name,contact_email,asset,category,reported_priority,title,status,triage_priority,finding_source,finding_verification_status,remediation_status,retest_status,submitted_at,updated_at")
         .order("submitted_at", { ascending: false }).limit(150);
       if (requestedStatus && requestedStatus !== "all") {
         if (!statuses.includes(requestedStatus)) return json({ error: "Invalid status filter." }, 400);
@@ -255,6 +255,51 @@ Deno.serve(async (req: Request) => {
       return json({success:true,notifications:notificationBody.notifications||{},all_sent:notificationBody.all_sent===true});
     }
 
+
+    if (action === "review_finding") {
+      const caseId=clean(body.case_id,36), step=clean(body.step,40), note=clean(body.note,2000,true);
+      if(!isUuid(caseId))return json({error:"Select a valid case."},400);
+      const {data:current,error:currentError}=await db.from("security_desk_cases")
+        .select("id,status,finding_source,finding_verification_status,remediation_status,retest_status")
+        .eq("id",caseId).maybeSingle();
+      if(currentError||!current)return json({error:"The selected case could not be found."},404);
+      if(["resolved","closed"].includes(current.status))return json({error:"Reopen the case before changing its finding lifecycle record."},409);
+      const now=new Date().toISOString(),patch:Record<string,unknown>={updated_at:now};
+      let eventType="",eventNote="";
+      if(step==="set_source"){
+        const source=clean(body.finding_source,40);
+        if(!["report_submission","offline_pattern","online_ai","manual_review"].includes(source))return json({error:"Select a valid finding origin."},400);
+        patch.finding_source=source;eventType="finding_source_recorded";eventNote="Finding origin recorded as "+source.replaceAll("_"," ")+".";
+      }else if(step==="verify"||step==="dismiss"){
+        if(current.finding_verification_status!=="pending_review")return json({error:"A human review decision already exists. Reopen the case and use a documented correction process."},409);
+        if(note.length<20)return json({error:"Enter at least 20 characters explaining the human review decision."},400);
+        patch.finding_verification_status=step==="verify"?"human_verified":"not_a_finding";
+        patch.verification_notes=note;patch.verified_by=user.id;patch.verified_at=now;
+        eventType=step==="verify"?"finding_human_verified":"finding_marked_not_a_finding";
+        eventNote=(step==="verify"?"Finding verified by an authorised human reviewer. ":"Finding marked as not a finding by an authorised human reviewer. ")+note;
+      }else if(step==="remediation"){
+        const state=clean(body.remediation_status,30);
+        if(current.finding_verification_status!=="human_verified")return json({error:"A finding must be human-verified before remediation can be recorded."},409);
+        if(!["in_progress","implemented"].includes(state))return json({error:"Select remediation in progress or implemented."},400);
+        if(note.length<20)return json({error:"Enter at least 20 characters describing the change and its evidence."},400);
+        patch.remediation_status=state;patch.remediation_notes=note;patch.remediation_recorded_by=user.id;patch.remediation_recorded_at=now;
+        patch.retest_status="not_tested";patch.retest_notes=null;patch.retested_by=null;patch.retested_at=null;
+        eventType="remediation_recorded";eventNote="Remediation "+state+". "+note+" Retest reset to not tested.";
+      }else if(step==="retest"){
+        const state=clean(body.retest_status,30);
+        if(current.finding_verification_status!=="human_verified"||current.remediation_status!=="implemented")return json({error:"Human verification and implemented remediation are required before retesting."},409);
+        if(!["passed","failed","inconclusive"].includes(state))return json({error:"Select passed, failed or inconclusive."},400);
+        if(note.length<20)return json({error:"Enter at least 20 characters describing the retest method and observed result."},400);
+        patch.retest_status=state;patch.retest_notes=note;patch.retested_by=user.id;patch.retested_at=now;
+        eventType="retest_recorded";eventNote="Post-remediation retest "+state+". "+note;
+      }else return json({error:"Select a recognised finding lifecycle action."},400);
+      const {error:updateError}=await db.from("security_desk_cases").update(patch).eq("id",caseId);
+      if(updateError){console.error("Finding lifecycle update failed:",updateError.message);return json({error:"The finding lifecycle update could not be saved."},500);}
+      const {error:eventError}=await db.from("security_desk_case_events").insert({case_id:caseId,event_type:eventType,note:eventNote,actor_user_id:user.id,actor_label:email});
+      if(eventError){console.error("Finding lifecycle audit failed:",eventError.message);return json({error:"The lifecycle change was saved, but its audit event failed. Contact the platform developer before continuing."},500);}
+      return json({success:true,message:"Finding lifecycle record saved and audited."});
+    }
+
     if (action === "update") {
       const caseId = clean(body.case_id, 36);
       if (!isUuid(caseId)) return json({ error: "Select a valid case." }, 400);
@@ -266,11 +311,18 @@ Deno.serve(async (req: Request) => {
       if (!nextStatus && !nextPriority && !note) return json({ error: "Make a status, priority or internal-note change first." }, 400);
 
       const { data: current, error: currentError } = await db.from("security_desk_cases")
-        .select("id,status,triage_priority,internal_notes,first_response_at,resolved_at,closed_at")
+        .select("id,status,triage_priority,internal_notes,first_response_at,resolved_at,closed_at,finding_verification_status,remediation_status,retest_status")
         .eq("id", caseId).maybeSingle();
       if (currentError || !current) return json({ error: "The selected case could not be found." }, 404);
 
       const statusChanged = !!nextStatus && nextStatus !== current.status;
+      if(statusChanged&&nextStatus==="resolved"){
+        const isNotAFinding=current.finding_verification_status==="not_a_finding";
+        const isRetestedFixed=current.finding_verification_status==="human_verified"&&current.remediation_status==="implemented"&&current.retest_status==="passed";
+        if(!isNotAFinding&&!isRetestedFixed)return json({error:"Resolution blocked. Verify the finding, record implemented remediation and pass a retest, or document that it is not a finding."},409);
+      }
+      if(statusChanged&&nextStatus==="closed"&&current.status!=="resolved")return json({error:"A case must first reach the verified Resolved state before it can be Closed."},409);
+
       const priorityChanged = !!nextPriority && nextPriority !== (current.triage_priority || "not_assessed");
       if (!statusChanged && !priorityChanged && !note) return json({ error: "No case changes were detected." }, 400);
 
@@ -279,8 +331,8 @@ Deno.serve(async (req: Request) => {
       if (statusChanged) {
         patch.status = nextStatus;
         if (!current.first_response_at && nextStatus !== "received") patch.first_response_at = now;
-        if (nextStatus === "resolved" && !current.resolved_at) patch.resolved_at = now;
-        if (nextStatus === "closed" && !current.closed_at) patch.closed_at = now;
+        if(nextStatus==="resolved")patch.resolved_at=now;else if(current.status==="resolved")patch.resolved_at=null;
+        if(nextStatus==="closed")patch.closed_at=now;else if(current.status==="closed")patch.closed_at=null;
       }
       if (priorityChanged) patch.triage_priority = nextPriority;
       if (note) {
