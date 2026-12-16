@@ -32,6 +32,7 @@ jobs:
           const index = fs.readFileSync('index.html','utf8');
           const security = fs.readFileSync('security-desk.html','utf8');
 const cases = fs.readFileSync('security-cases.html','utf8');
+const privacy = fs.readFileSync('privacy.html','utf8');
           const vm = require('node:vm');
           const cache = (sw.match(/const CACHE_NAME\s*=\s*['"]([^'"]+)['"]/) || [])[1];
           if (!cache || cache !== release.service_worker) errors.push('release.json does not match the service-worker cache version.');
@@ -71,6 +72,7 @@ const caseScripts = [...cases.matchAll(/<script>([\s\S]*?)<\/script>/gi)].map(ma
 try { caseScripts.forEach((code,index) => new vm.Script(code,{filename:'security-cases:inline-'+(index+1)})); }
 catch (error) { errors.push('Security case console inline JavaScript syntax: '+error.message); }
 if (!cases.includes('functions/v1/security-desk-admin') || !cases.includes('auth.signInWithPassword') || !cases.includes('Authorization') || !cases.includes('noindex,nofollow')) errors.push('Private case console authentication or endpoint checks are incomplete.');
+if (!privacy.includes('Security Diagnostics &amp; Remediation Desk reports') || !privacy.includes('private case-management database') || !privacy.includes('does not accept evidence attachments')) errors.push('Privacy notice does not disclose Security Desk report processing and evidence limits.');
 if (/service_role|sb_secret_|SUPABASE_SECRET_KEYS/i.test(cases)) errors.push('A server-side Supabase secret appears in the case console.');
           if (!security.includes('LOCAL REVIEW ONLY') || !security.includes('Written authorisation is required')) errors.push('Security Desk is missing local-only or authorisation safeguards.');
           if (!fs.readFileSync('install-centre.html','utf8').includes('Release / update version')) errors.push('Installation Centre is missing release-version checks.');
