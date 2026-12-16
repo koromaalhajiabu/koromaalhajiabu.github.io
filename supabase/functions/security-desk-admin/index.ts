@@ -122,7 +122,9 @@ Deno.serve(async (req: Request) => {
         console.error("Security Desk notification lookup failed:",notificationError.message);
         return json({error:"Notification delivery information could not be loaded."},500);
       }
-      return json({ success: true, case: caseRecord, events: events || [], attachments:attachments||[], notifications:notifications||[] });
+      const safeCase={...caseRecord};
+      delete safeCase.tracking_token_hash;
+      return json({ success: true, case: safeCase, events: events || [], attachments:attachments||[], notifications:notifications||[] });
     }
 
     if (action === "scan_attachment") {
@@ -161,7 +163,9 @@ Deno.serve(async (req: Request) => {
             "X-File-SHA256":digestHex,
             "X-File-Name":encodeURIComponent(attachment.original_filename)
           },
-          body:bytes
+          body:bytes,
+          redirect:"error",
+          signal:AbortSignal.timeout(30000)
         });
       } catch {
         await db.from("security_desk_case_attachments").update({scan_status:"error",scan_engine:"",scan_detail:"The configured malware scanner could not be reached.",scanned_at:new Date().toISOString()}).eq("id",attachmentId);
