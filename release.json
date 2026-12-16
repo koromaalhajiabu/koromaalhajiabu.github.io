@@ -1,13 +1,13 @@
 {
   "platform": "koroma-leone-tech-website",
   "display_name": "Koroma Leone Tech",
-  "release_version": "2026.12.16.4",
+  "release_version": "2026.12.16.5",
   "release_date": "2026-12-16",
   "release_channel": "main",
   "release_status": "tracked",
-  "service_worker": "koroma-leone-tech-site-v36",
+  "service_worker": "koroma-leone-tech-site-v37",
   "update_policy": "user-approved",
-  "release_notes": "Adds optional private evidence attachments (JPG, PNG, WebP, PDF and UTF-8 TXT with server-side file-signature validation), five-minute developer-only download links, automatic owner and reporter email notifications, delivery status tracking and notification retries for Security Desk cases.",
+  "release_notes": "Adds private reporter status tracking with one-time hashed access codes, status-change email notices, two-stage evidence quarantine (scanner clean verdict plus developer approval), manual evidence and case retention controls, and a documented Supabase Free backup and restore runbook. Malware scanning is not active until a private scanner is configured.",
   "known_good_branch": "known-good/pre-release-2026-12-15",
   "known_good_commit": "391a33c8c4aec8bfbd31a48cb54dd16d0f6ca769",
   "entry_points": [
@@ -26,6 +26,10 @@
     {
       "name": "Private Security Desk case console",
       "path": "/security-cases.html"
+    },
+    {
+      "name": "Security Desk reporter status tracking",
+      "path": "/security-track.html"
     }
   ],
   "verification": {
