@@ -38,6 +38,7 @@ jobs:
           const adminFunction = fs.readFileSync('supabase/functions/security-desk-admin/index.ts','utf8');
           const notifyFunction = fs.readFileSync('supabase/functions/security-desk-notify/index.ts','utf8');
           const trackerFunction = fs.readFileSync('supabase/functions/security-desk-track/index.ts','utf8');
+          const aiFunction = fs.readFileSync('supabase/functions/security-ai-triage/index.ts','utf8');
           const vm = require('node:vm');
           const cache = (sw.match(/const CACHE_NAME\s*=\s*['"]([^'"]+)['"]/) || [])[1];
           if (!cache || cache !== release.service_worker) errors.push('release.json does not match the service-worker cache version.');
@@ -63,8 +64,8 @@ jobs:
           if (!sw.includes('"/security-desk.html"')) errors.push('Service worker does not cache the Security Desk page.');
           if (!sw.includes('"/security-cases.html"')) errors.push('Service worker does not cache the private case console shell.');
           if (!sw.includes('"/security-track.html"')) errors.push('Service worker does not cache the reporter tracking page.');
-          if (release.release_version !== '2026.12.16.5' || release.service_worker !== 'koroma-leone-tech-site-v37') errors.push('Release metadata does not describe the reporter tracking and evidence quarantine release.');
-          if (!index.includes('service-worker.js?v=37') || !update.includes('service-worker.js?v=37')) errors.push('Website worker registrations do not match cache version v37.');
+          if (release.release_version !== '2026.12.16.6' || release.service_worker !== 'koroma-leone-tech-site-v38') errors.push('Release metadata does not describe the AI triage release.');
+          if (!index.includes('service-worker.js?v=38') || !update.includes('service-worker.js?v=38')) errors.push('Website worker registrations do not match cache version v38.');
           if (!security.includes('site-update.js?v=5')) errors.push('Security Desk does not load the site update coordinator.');
           if (!security.includes('https://www.first.org/cvss/calculator/v4-0')) errors.push('Security Desk is missing the official FIRST CVSS v4.0 calculator link.');
           const inlineScripts = [...security.matchAll(/<script>([\s\S]*?)<\/script>/gi)].map(match => match[1]).filter(code => code.trim());
@@ -72,7 +73,13 @@ jobs:
           catch (error) { errors.push('Security Desk inline JavaScript syntax: '+error.message); }
           if (inlineScripts.some(code => /localStorage|sessionStorage|XMLHttpRequest|sendBeacon/.test(code))) errors.push('Security Desk must not persist sensitive report data in browser storage or use legacy request APIs.');
           if (!security.includes('functions/v1/security-desk-submit') || !inlineScripts.some(code => /\bfetch\s*\(/.test(code) && code.includes('security-desk-submit'))) errors.push('Security Desk secure case-submission endpoint is missing.');
-          if (inlineScripts.some(code => /\bfetch\s*\(/.test(code) && !code.includes('security-desk-submit'))) errors.push('Security Desk may only transmit form data to its approved case-submission endpoint.');
+          if (!security.includes('functions/v1/security-ai-triage') || !inlineScripts.some(code => /\bfetch\s*\(/.test(code) && code.includes('security-ai-triage'))) errors.push('Security Desk online AI endpoint is missing.');
+          if (inlineScripts.some(code => /\bfetch\s*\(/.test(code) && !code.includes('security-desk-submit') && !code.includes('security-ai-triage'))) errors.push('Security Desk may only use its approved report and AI triage endpoints.');
+          if (!security.includes('id="scanCodeOnline"') || !security.includes('id="aiConsent"') || !security.includes('localSecurityTriage') || !security.includes('navigator.onLine')) errors.push('Security Desk offline/online AI triage controls are incomplete.');
+          if (/GROQ_API_KEY|AI_API_KEY|service_role|sb_secret_/i.test(security)) errors.push('AI provider or server-side secret appears in public Security Desk source.');
+          if (!aiFunction.includes('GROQ_API_KEY') || !aiFunction.includes('security_desk_consume_rate_limit') || !aiFunction.includes('max_completion_tokens') || !aiFunction.includes('openai/gpt-oss-20b')) errors.push('Protected AI triage function is missing server-side key handling, rate limiting or supported model configuration.');
+          if (!aiFunction.includes('https://api.groq.com/openai/v1/chat/completions') || !aiFunction.includes('response_format: { type: "json_object" }')) errors.push('AI function must use the supported Groq Chat Completions API and JSON response mode.');
+          if (!aiFunction.includes('body.codeOrLog.length > 6000') || !aiFunction.includes('url.search') || !aiFunction.includes('url.hash')) errors.push('AI triage input size limits or asset URL query/fragment stripping are missing.');
           if (/service_role|sb_secret_|SUPABASE_SECRET_KEYS/i.test(security)) errors.push('A server-side Supabase secret appears in the public Security Desk page.');
           if (!security.includes('I confirm I am authorised to submit this report')) errors.push('Security Desk submission consent is missing.');
           if (!security.includes('./security-cases.html') || !security.includes('./security-track.html')) errors.push('Security Desk does not link to the private console and reporter tracking page.');
@@ -97,6 +104,8 @@ jobs:
           if (!cases.includes('resend_notifications') || !cases.includes('Retry failed email notices') || !cases.includes('caseNotifications')) errors.push('Developer case console email delivery and retry controls are incomplete.');
           if (!cases.includes('runRetention') || !cases.includes('90 days') || !cases.includes('24 months') || !cases.includes('KLT_MALWARE_SCANNER_URL')) errors.push('Developer operations panel is missing the scanner configuration and retention runbook.');
           if (!privacy.includes('one-time reporter tracking code') || !privacy.includes('90 days') || !privacy.includes('24 months') || !privacy.includes('quarantined')) errors.push('Privacy notice is missing tracking, quarantine or retention details.');
+          if (!privacy.includes('Optional AI code and log triage') || !privacy.includes('Groq') || !privacy.includes('third-party AI processing')) errors.push('Privacy notice is missing the optional AI triage data-processing disclosure.');
+          if (!fs.readFileSync('supabase/SECURITY-AI-TRIAGE.md','utf8').includes('GROQ_API_KEY')) errors.push('AI triage operator runbook is missing provider-secret setup instructions.');
           if (/service_role|sb_secret_|SUPABASE_SECRET_KEYS/i.test(cases)) errors.push('A server-side Supabase secret appears in the case console.');
           if (!security.includes('LOCAL REVIEW ONLY') || !security.includes('Written authorisation is required')) errors.push('Security Desk is missing local-only or authorisation safeguards.');
           if (!fs.readFileSync('install-centre.html','utf8').includes('Release / update version')) errors.push('Installation Centre is missing release-version checks.');
