@@ -59,7 +59,7 @@ footer{margin-top:65px;border-top:1px solid var(--line);background:#05131f;paddi
   <a class="brand" href="./index.html"><img src="./koroma-leone-tech-crest.svg" alt=""><span>Koroma Leone Tech<small>SECURITY &amp; ENGINEERING</small></span></a>
   <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
   <nav aria-label="Security desk navigation"><ul class="navlinks" id="navlinks">
-   <li><a href="./index.html">Home</a></li><li><a href="#services">Services</a></li><li><a href="#workbench">Diagnostic tools</a></li><li><a href="#engagement">Engagement</a></li>
+   <li><a href="./index.html">Home</a></li><li><a href="#services">Services</a></li><li><a href="#workbench">Diagnostic tools</a></li><li><a href="#engagement">Engagement</a></li><li><a href="./security-track.html">Track a report</a></li>
   </ul></nav>
   <a class="navcta" href="mailto:koromaalhajiabu0@gmail.com?subject=Security%20and%20Remediation%20Enquiry">Request a review ↗</a>
  </div>
@@ -71,7 +71,7 @@ footer{margin-top:65px;border-top:1px solid var(--line);background:#05131f;paddi
    <span class="eyebrow">Authorised security · Software reliability · Freetown</span>
    <h1>Find the weakness.<br><span>Understand the risk.</span><br>Fix it with confidence.</h1>
    <p class="lead">A structured security diagnostics and software remediation service for businesses, schools, public institutions and product teams. From responsible vulnerability intake to root-cause analysis, patch planning and verification.</p>
-   <div class="hero-actions"><a class="btn primary" href="#workbench">Open diagnostic workbench <span aria-hidden="true">↓</span></a><a class="btn secondary" href="#engagement">Explore the engagement process</a></div>
+   <div class="hero-actions"><a class="btn primary" href="#workbench">Open diagnostic workbench <span aria-hidden="true">↓</span></a><a class="btn secondary" href="#engagement">Explore the engagement process</a><a class="btn secondary" href="./security-track.html">Track an existing report</a></div>
    <div class="hero-note"><span>Written authorisation first</span><span>Non-invasive by default</span><span>Evidence-led reporting</span></div>
   </div>
   <aside class="hero-panel">
@@ -165,9 +165,16 @@ footer{margin-top:65px;border-top:1px solid var(--line);background:#05131f;paddi
       <label for="reportEvidence">Sanitised evidence / observation</label><textarea id="reportEvidence" maxlength="5000" placeholder="Redacted response details, error summary or a reference to an approved evidence attachment. Never paste credentials or private data."></textarea>
       <label for="reportImpact">Impact and proposed remediation</label><textarea id="reportImpact" required maxlength="5000" placeholder="Explain the affected security property or workflow, possible business impact and recommended fix."></textarea>
       <label for="reportFiles">Evidence attachments (optional)</label><input id="reportFiles" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.pdf,.txt,image/jpeg,image/png,image/webp,application/pdf,text/plain"><p class="status-note">Up to 3 files; 5 MB per file; 10 MB total. Accepted formats: JPG, PNG, WebP, PDF and UTF-8 TXT. Files are stored privately and only authorised developers can request a temporary download link. No passwords, tokens, personal records or unrelated customer data.</p><div class="status-note" id="attachmentSelectionStatus" role="status">No evidence files selected.</div>
-      <label style="display:flex;gap:9px;align-items:flex-start;margin-top:14px"><input id="reportConsent" type="checkbox" required style="width:auto;min-height:auto;margin-top:4px"><span>I confirm I am authorised to submit this report, that the evidence is redacted, and that no passwords, access tokens or unrelated personal/customer records are included. I understand this report will be stored in Koroma Leone Tech's private case queue for triage. Submitting a report does not itself authorise active testing.</span></label>
-      <div class="btnrow"><button class="btn primary" id="submitSecurityReport" type="submit">Submit securely to case queue</button><button class="btn secondary" id="downloadSecurityDraft" type="button">Download local draft (.md)</button><button class="btn secondary" type="reset">Clear report fields</button></div><p class="status-note">Evidence is private at rest. Downloads are available only through the developer console using short-lived links. Attachments are not included in email notifications. Files are not automatically malware-scanned; submit only material you are authorised to share and that has been checked and redacted.</p>
+      <label style="display:flex;gap:9px;align-items:flex-start;margin-top:14px"><input id="reportConsent" type="checkbox" required style="width:auto;min-height:auto;margin-top:4px"><span>I confirm I am authorised to submit this report, that the evidence is redacted, and that no passwords, access tokens or unrelated personal/customer records are included. I understand this report will be stored in Koroma Leone Tech's private case queue for triage, that a private one-time tracking code will be issued, and that limited case-status emails may be sent to the contact email. Tracking shows status only, not internal notes or evidence. Submitting a report does not itself authorise active testing.</span></label>
+      <div class="btnrow"><button class="btn primary" id="submitSecurityReport" type="submit">Submit securely to case queue</button><button class="btn secondary" id="downloadSecurityDraft" type="button">Download local draft (.md)</button><button class="btn secondary" type="reset">Clear report fields</button></div><p class="status-note">Evidence is stored in private quarantine and is not included in email notifications. Files are not malware-scanned automatically. Downloads remain blocked until a configured server-side malware scanner returns a clean verdict and an authorised developer separately approves the file. No scanner is currently configured, so uploaded files will remain quarantined and unavailable for download. Submit only material you are authorised to share and have redacted.</p>
       <div class="status-note" id="reportStatus" role="status"></div>
+      <section id="trackingAccessPanel" class="info-card" hidden style="margin-top:16px;border-color:rgba(48,197,139,.35)">
+       <h3>Your private report tracking code</h3>
+       <p>Save this code now. It is returned once after submission and is also included in the reporter confirmation email. Koroma Leone Tech stores only a one-way hash, not the code itself. Anyone with this code and the case reference can view limited status information.</p>
+       <div id="trackingAccessCode" class="vector-display" style="user-select:all;overflow-wrap:anywhere"></div>
+       <div class="btnrow"><button class="btn primary" id="copyTrackingCode" type="button">Copy tracking code</button><a class="btn secondary" href="./security-track.html">Open status tracking</a></div>
+       <p class="tool-note" id="trackingCopyMessage" role="status">Keep the tracking code private. Do not place it in a URL or share it publicly.</p>
+      </section>
      </form>
     </section>
    </div>
@@ -364,6 +371,12 @@ footer{margin-top:65px;border-top:1px solid var(--line);background:#05131f;paddi
  },0);});
  $("reportFiles").addEventListener("change",validateEvidenceSelection);
  $("downloadSecurityDraft").addEventListener("click",saveLocalDraft);
+ $("reportDraft").addEventListener("reset",function(){setTimeout(function(){$("trackingAccessPanel").hidden=true;$("trackingAccessCode").textContent="";},0);});
+ $("copyTrackingCode").addEventListener("click",async function(){
+  const value=$("trackingAccessCode").textContent.trim();if(!value)return;
+  try{await navigator.clipboard.writeText(value);$("trackingCopyMessage").textContent="Tracking code copied. Store it in a private password manager or secure record.";}
+  catch{$("trackingCopyMessage").textContent="Automatic copy is unavailable. Long-press the displayed code and choose Copy.";}
+ });
  $("reportDraft").addEventListener("submit",async function(event){
   event.preventDefault();
   if(!$("reportConsent").checked){$("reportStatus").textContent="Confirm the authorisation and evidence-handling statement before submitting.";return;}
@@ -390,11 +403,15 @@ footer{margin-top:65px;border-top:1px solid var(--line);background:#05131f;paddi
    });
    const result=await response.json().catch(function(){return {};});
    if(!response.ok||!result.success)throw new Error(result.error||"The report could not be submitted.");
+   if(result.tracking_token){
+    $("trackingAccessCode").textContent=result.tracking_token;
+    $("trackingAccessPanel").hidden=false;
+   }
    const notificationInfo=result.notifications||{};
    const mailMessage=notificationInfo.all_sent===true
-    ?"Email confirmation and developer alert sent."
+    ?"Email acknowledgement and developer alert accepted by the mail server."
     :"The report is stored. One or more email notices could not be confirmed; the developer console can retry them.";
-   status.textContent="Report received. Case reference: "+result.reference_code+". Private evidence files stored: "+(result.attachment_count||0)+". "+mailMessage+" Keep the case reference for follow-up.";
+   status.textContent="Report received. Case reference: "+result.reference_code+". Private evidence files stored: "+(result.attachment_count||0)+". "+mailMessage+" Save the one-time tracking code displayed below. It cannot be recovered from the database if lost.";
    button.textContent="Report submitted";button.disabled=true;
   }catch(error){
    status.textContent=(error&&error.message?error.message:"Submission failed.")+" Your report details remain in this form. You can retry or download a local Markdown copy.";
