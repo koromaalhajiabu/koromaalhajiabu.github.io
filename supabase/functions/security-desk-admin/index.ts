@@ -349,18 +349,16 @@ Deno.serve(async (req: Request) => {
       const twoYearDate=new Date();
       twoYearDate.setUTCFullYear(twoYearDate.getUTCFullYear()-2);
       const twoYearCutoff=twoYearDate.toISOString();
-      const {data:staleEvidenceCases,error:evidenceCasesError}=await db.from("security_desk_cases")
-        .select("id").in("status",terminalStatuses).lt("updated_at",ninetyDayCutoff).limit(1000);
-      if(evidenceCasesError)return json({error:"The retention queue could not be inspected."},500);
-      const staleEvidenceIds=(staleEvidenceCases||[]).map((row:any)=>row.id);
       const failedCaseIds=new Set<string>();
       let evidenceDeleted=0;
       let errors=0;
-      if(staleEvidenceIds.length) {
-        const {data:attachments,error:attachmentsError}=await db.from("security_desk_case_attachments")
-          .select("id,case_id,storage_path").in("case_id",staleEvidenceIds).limit(5000);
-        if(attachmentsError)return json({error:"Evidence retention records could not be loaded."},500);
-        for(const attachment of attachments||[]) {
+      const {data:attachments,error:attachmentsError}=await db.from("security_desk_case_attachments")
+        .select("id,case_id,storage_path,security_desk_cases!inner(status,updated_at)")
+        .in("security_desk_cases.status",terminalStatuses)
+        .lt("security_desk_cases.updated_at",ninetyDayCutoff)
+        .limit(5000);
+      if(attachmentsError)return json({error:"Evidence retention records could not be loaded."},500);
+      for(const attachment of attachments||[]) {
           const {data:removed,error:removeError}=await db.storage.from("security-desk-evidence").remove([attachment.storage_path]);
           if(removeError||!removed||removed.length===0) {
             failedCaseIds.add(attachment.case_id);
@@ -374,12 +372,18 @@ Deno.serve(async (req: Request) => {
           } else {
             evidenceDeleted++;
           }
-        }
       }
       const {data:staleCases,error:staleCasesError}=await db.from("security_desk_cases")
         .select("id").in("status",terminalStatuses).lt("updated_at",twoYearCutoff).limit(500);
       if(staleCasesError)return json({error:"The case retention queue could not be inspected."},500);
-      const eligibleIds=(staleCases||[]).map((row:any)=>row.id).filter((id:string)=>!failedCaseIds.has(id));
+      const candidateIds=(staleCases||[]).map((row:any)=>row.id);
+      if(candidateIds.length) {
+        const {data:remainingAttachments,error:remainingError}=await db.from("security_desk_case_attachments")
+          .select("case_id").in("case_id",candidateIds).limit(5000);
+        if(remainingError)return json({error:"The remaining evidence references could not be verified; case deletion was stopped."},500);
+        for(const row of remainingAttachments||[])failedCaseIds.add(row.case_id);
+      }
+      const eligibleIds=candidateIds.filter((id:string)=>!failedCaseIds.has(id));
       let casesDeleted=0;
       for(let start=0;start<eligibleIds.length;start+=100) {
         const batch=eligibleIds.slice(start,start+100);
