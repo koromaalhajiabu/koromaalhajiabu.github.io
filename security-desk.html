@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071b2b">
+<meta name="description" content="Authorised security diagnostics, vulnerability triage, software reliability reviews and verified remediation from Koroma Leone Tech in Freetown, Sierra Leone.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://koromaalhajiabu.github.io/security-desk.html">
+<meta property="og:title" content="Security Diagnostics & Remediation Desk | Koroma Leone Tech">
+<meta property="og:description" content="Responsible, authorised security reviews and software remediation for businesses and institutions.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="stylesheet" href="./supporting-pages-visual-system-v1.css?v=1">
+<link rel="stylesheet" href="./site-responsive-audit-v1.css?v=1">
+<title>Security Diagnostics & Remediation Desk | Koroma Leone Tech</title>
+<style>
+:root{color-scheme:dark;--bg:#071726;--bg2:#0a2031;--panel:#102a3e;--panel2:#132f44;--ink:#f2f7fa;--muted:#a9bac6;--line:rgba(203,224,236,.14);--green:#30c58b;--green2:#a1edcb;--blue:#4ba8e8;--gold:#f0c16e;--red:#ff8585;--shadow:0 22px 65px rgba(0,0,0,.22)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}body{margin:0;background:radial-gradient(ellipse at 88% 5%,rgba(30,181,58,.12),transparent 34%),radial-gradient(ellipse at 7% 28%,rgba(0,114,198,.13),transparent 29%),var(--bg);color:var(--ink);font:15px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit}button,input,select,textarea{font:inherit}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.wrap{width:min(1160px,calc(100% - 38px));margin:auto}
+.tricolor{height:5px;background:linear-gradient(90deg,#1eb53a 0 33.333%,#fff 33.333% 66.666%,#0072c6 66.666%)}
+header{position:sticky;top:0;z-index:30;background:rgba(5,19,31,.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.topbar{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:900;letter-spacing:.02em}.brand img{width:42px;height:42px;object-fit:contain}.brand small{display:block;color:var(--green2);font-size:9px;letter-spacing:.17em;font-weight:900}
+.navlinks{display:flex;align-items:center;gap:21px;list-style:none;padding:0;margin:0}.navlinks a{font-size:12px;text-decoration:none;color:#c2d0d8;font-weight:750}.navlinks a:hover{color:#fff}
+.navcta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 15px;border-radius:11px;border:1px solid transparent;font-size:12px;font-weight:850;text-decoration:none;cursor:pointer;transition:transform .18s ease,background .18s ease,border-color .18s ease}.navcta,.primary{background:var(--green);color:#06251a}.secondary{border-color:var(--line);background:rgba(255,255,255,.035);color:var(--ink)}.btn:hover,.navcta:hover{transform:translateY(-2px)}.menu-toggle{display:none;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);padding:9px 12px;font-weight:800}
+.hero{padding:75px 0 54px}.hero-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);align-items:center;gap:45px}
+.eyebrow,.kicker{display:inline-flex;align-items:center;gap:8px;color:var(--green2);font-size:10px;font-weight:950;letter-spacing:.16em;text-transform:uppercase}.eyebrow:before{content:"";width:22px;height:2px;background:var(--green)}
+h1{max-width:780px;margin:16px 0 18px;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02;letter-spacing:-.065em}h1 span{color:var(--green2)}.lead{max-width:690px;color:#bac9d2;font-size:16px;margin:0}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:27px}.hero-note{display:flex;gap:15px;flex-wrap:wrap;margin-top:22px;color:#b2c3cd;font-size:11px;font-weight:700}.hero-note span:before{content:"✓";color:var(--green);margin-right:7px;font-weight:900}
+.hero-panel{position:relative;padding:24px;border:1px solid rgba(141,208,180,.21);border-radius:22px;background:linear-gradient(145deg,rgba(19,53,69,.98),rgba(10,31,47,.98));box-shadow:var(--shadow);overflow:hidden}.hero-panel:after{content:"";position:absolute;width:210px;height:210px;border-radius:50%;background:rgba(48,197,139,.09);right:-80px;top:-90px;filter:blur(2px)}
+.panel-label{position:relative;z-index:1;color:var(--green2);font-size:10px;font-weight:900;letter-spacing:.15em;text-transform:uppercase}.shield{position:relative;z-index:1;width:62px;height:62px;margin:17px 0 12px;border-radius:18px;display:grid;place-items:center;background:rgba(48,197,139,.11);border:1px solid rgba(48,197,139,.3);color:var(--green2);font-size:29px}
+.hero-panel h2{position:relative;z-index:1;font-size:20px;margin:0 0 7px}.hero-panel p{position:relative;z-index:1;color:var(--muted);font-size:12px;margin:0}.assurance-list{position:relative;z-index:1;display:grid;gap:9px;margin:20px 0 0;padding:15px 0 0;border-top:1px solid var(--line);list-style:none}.assurance-list li{display:flex;align-items:center;gap:9px;font-size:12px;color:#d6e1e6}.assurance-list b{color:var(--green2);font-size:13px}
+.trust-strip{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.025);overflow:hidden}.trust-item{padding:17px 19px;border-right:1px solid var(--line)}.trust-item:last-child{border:0}.trust-item b{display:block;font-size:12px}.trust-item span{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+section.block{padding:68px 0}.section-head{max-width:720px;margin-bottom:27px}.section-head h2{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.1;letter-spacing:-.045em;margin:10px 0 10px}.section-head p{color:var(--muted);margin:0;font-size:13px}.kicker{color:var(--blue)}
+.service-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.service{min-height:220px;padding:20px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(155deg,rgba(20,49,69,.94),rgba(10,29,44,.94))}.service-icon{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(75,168,232,.11);border:1px solid rgba(75,168,232,.2);color:#9bd1f5;font-size:19px}.service h3{margin:15px 0 6px;font-size:14px}.service p{margin:0;color:var(--muted);font-size:11px}
+.workbench{padding:25px;border:1px solid rgba(75,168,232,.22);border-radius:20px;background:linear-gradient(145deg,#102b40,#0a2031);box-shadow:var(--shadow)}.workbench-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px}.workbench-head h2{margin:0;font-size:21px}.workbench-head p{margin:5px 0 0;color:var(--muted);font-size:11px}.local-tag{flex:0 0 auto;color:var(--green2);padding:6px 9px;border-radius:99px;border:1px solid rgba(48,197,139,.25);background:rgba(48,197,139,.08);font-size:9px;font-weight:950;letter-spacing:.08em;text-transform:uppercase}
+.tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.tool-card{min-width:0;padding:19px;border-radius:15px;border:1px solid var(--line);background:rgba(3,17,28,.35)}.tool-card h3{margin:0 0 5px;font-size:14px}.tool-card>p{margin:0 0 13px;color:var(--muted);font-size:10px}
+label{display:block;color:#d9e4e9;font-size:10px;font-weight:800;margin:11px 0 5px}input,select,textarea{width:100%;min-height:42px;padding:10px 11px;border:1px solid rgba(195,216,228,.2);border-radius:9px;background:#081c2a;color:var(--ink);font-size:12px}textarea{min-height:110px;resize:vertical}input::placeholder,textarea::placeholder{color:#768d9c}input:focus,select:focus,textarea:focus{outline:2px solid rgba(75,168,232,.35);border-color:var(--blue)}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.tool-out{white-space:pre-wrap;overflow-wrap:anywhere;min-height:74px;max-height:260px;overflow:auto;margin:12px 0 0;padding:12px;border-radius:10px;background:#04111d;border:1px solid rgba(157,192,211,.14);color:#d9e7ee;font:11px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace}.tool-note{color:#93aab7;font-size:9px;margin-top:9px}
+.metric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.metric-grid label{margin-top:7px}.metric-grid select{min-height:38px;padding:8px;font-size:11px}
+.vector-display{margin-top:12px;padding:12px;border-radius:10px;background:#04111d;border:1px solid rgba(75,168,232,.25);font:11px/1.7 ui-monospace,monospace;color:#9bd1f5;overflow-wrap:anywhere}
+.policy-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.info-card{padding:22px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025)}.info-card h3{margin:0 0 10px;font-size:15px}.info-card p,.info-card li{color:var(--muted);font-size:11px}.info-card ul{padding-left:18px;margin:9px 0 0}.info-card li{padding:4px 0}
+.rate-table{width:100%;border-collapse:collapse;margin-top:9px;font-size:11px}.rate-table th,.rate-table td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}.rate-table th{color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.07em}.rate-table td strong{color:#edf7f3}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.step{padding:17px 15px;border-top:2px solid var(--green);background:rgba(255,255,255,.025);border-radius:0 0 13px 13px}.step b{color:var(--green2);font-size:10px;letter-spacing:.1em}.step h3{font-size:13px;margin:9px 0 5px}.step p{font-size:10px;color:var(--muted);margin:0}
+.disclosure{padding:17px 19px;border:1px solid rgba(240,193,110,.24);background:rgba(240,193,110,.07);border-radius:13px;color:#d8c9a8;font-size:11px}.disclosure strong{color:#ffe0a0}
+.cta-band{padding:29px;border:1px solid rgba(48,197,139,.25);border-radius:20px;background:linear-gradient(120deg,rgba(28,116,77,.2),rgba(0,114,198,.1));display:flex;align-items:center;justify-content:space-between;gap:22px}.cta-band h2{margin:0 0 5px;font-size:22px}.cta-band p{margin:0;color:var(--muted);font-size:11px}
+footer{margin-top:65px;border-top:1px solid var(--line);background:#05131f;padding:26px 0 32px;color:#8fa4b1;font-size:10px}.footer-flex{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.footer-flex a{color:#c6d8e1;text-decoration:none}
+.status-note{font-size:10px;color:var(--green2);min-height:16px;margin-top:8px}
+@media(max-width:980px){.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.hero-grid{gap:28px}}
+@media(max-width:760px){.navlinks{display:none}.menu-toggle{display:block}.topbar.menu-open{align-items:flex-start;flex-wrap:wrap;padding:14px 0}.topbar.menu-open .navlinks{order:3;display:flex;flex-direction:column;align-items:stretch;width:100%;gap:0}.topbar.menu-open .navlinks li{border-top:1px solid var(--line);padding:10px 0}.topbar.menu-open .navlinks a{display:block}.hero{padding:48px 0 35px}.hero-grid{grid-template-columns:1fr}.hero-panel{max-width:560px}.trust-strip{grid-template-columns:1fr 1fr}.trust-item:nth-child(2){border-right:0}.trust-item:nth-child(-n+2){border-bottom:1px solid var(--line)}.tool-grid,.policy-grid{grid-template-columns:1fr}.workbench{padding:17px}.steps{grid-template-columns:1fr 1fr}.cta-band{align-items:flex-start;flex-direction:column}}
+@media(max-width:480px){.wrap{width:min(100% - 28px,1160px)}.brand{font-size:12px}.brand img{width:37px;height:37px}.service-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.metric-grid{grid-template-columns:1fr 1fr}.trust-item{padding:13px}.workbench-head{flex-direction:column}.hero-actions .btn{width:100%}.btnrow .btn{flex:1}.rate-table{font-size:10px}.rate-table th,.rate-table td{padding:9px 5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="tricolor"></div>
+<header>
+ <div class="wrap topbar" id="topbar">
+  <a class="brand" href="./index.html"><img src="./koroma-leone-tech-crest.svg" alt=""><span>Koroma Leone Tech<small>SECURITY &amp; ENGINEERING</small></span></a>
+  <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
+  <nav aria-label="Security desk navigation"><ul class="navlinks" id="navlinks">
+   <li><a href="./index.html">Home</a></li><li><a href="#services">Services</a></li><li><a href="#workbench">Diagnostic tools</a></li><li><a href="#engagement">Engagement</a></li>
+  </ul></nav>
+  <a class="navcta" href="mailto:koromaalhajiabu0@gmail.com?subject=Security%20and%20Remediation%20Enquiry">Request a review ↗</a>
+ </div>
+</header>
+<main>
+<section class="hero">
+ <div class="wrap hero-grid">
+  <div>
+   <span class="eyebrow">Authorised security · Software reliability · Freetown</span>
+   <h1>Find the weakness.<br><span>Understand the risk.</span><br>Fix it with confidence.</h1>
+   <p class="lead">A structured security diagnostics and software remediation service for businesses, schools, public institutions and product teams. From responsible vulnerability intake to root-cause analysis, patch planning and verification.</p>
+   <div class="hero-actions"><a class="btn primary" href="#workbench">Open diagnostic workbench <span aria-hidden="true">↓</span></a><a class="btn secondary" href="#engagement">Explore the engagement process</a></div>
+   <div class="hero-note"><span>Written authorisation first</span><span>Non-invasive by default</span><span>Evidence-led reporting</span></div>
+  </div>
+  <aside class="hero-panel">
+   <div class="panel-label">Koroma Leone Tech · Security Desk</div>
+   <div class="shield" aria-hidden="true">⌑</div>
+   <h2>Responsible engineering, not reckless scanning.</h2>
+   <p>Every assessment begins with a defined asset owner, approved scope, rules of engagement and a clear plan for protecting customer data.</p>
+   <ul class="assurance-list">
+    <li><b>01</b> Scope and permission are recorded first</li>
+    <li><b>02</b> Findings are classified and prioritised</li>
+    <li><b>03</b> Fixes are reviewed and regression-tested</li>
+    <li><b>04</b> Reports contain redacted, necessary evidence</li>
+   </ul>
+  </aside>
+ </div>
+ <div class="wrap" style="margin-top:34px"><div class="trust-strip">
+  <div class="trust-item"><b>Security diagnostics</b><span>Configuration and code-risk review</span></div>
+  <div class="trust-item"><b>Bug triage</b><span>Reproduction, impact and prioritisation</span></div>
+  <div class="trust-item"><b>Remediation</b><span>Root-cause fixes and regression checks</span></div>
+  <div class="trust-item"><b>Reliability</b><span>Operational faults and recovery planning</span></div>
+ </div></div>
+</section>
+
+<section class="block" id="services">
+ <div class="wrap">
+  <div class="section-head"><span class="kicker">Security services</span><h2>Practical engineering support across the software lifecycle.</h2><p>Engagements are tailored to the organisation, technology and written scope. No service is represented as a certification or substitute for a formal independent audit.</p></div>
+  <div class="service-grid">
+   <article class="service"><div class="service-icon">⌕</div><h3>Security diagnostics</h3><p>Review of application behaviour, security headers, authentication design, access boundaries and configuration risks.</p></article>
+   <article class="service"><div class="service-icon">⌘</div><h3>Vulnerability triage</h3><p>Structured assessment of reported defects, affected assets, plausible impact, severity and evidence quality.</p></article>
+   <article class="service"><div class="service-icon">⚒</div><h3>Bug remediation</h3><p>Root-cause investigation, code-level fixes, configuration corrections and documented regression tests.</p></article>
+   <article class="service"><div class="service-icon">◈</div><h3>Reliability review</h3><p>Investigation of application errors, failed workflows, data-integrity risks, backup readiness and recovery procedures.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="block" id="workbench" style="padding-top:22px">
+ <div class="wrap">
+  <div class="workbench">
+   <div class="workbench-head"><div><span class="kicker">Local diagnostic utilities</span><h2>Security &amp; code-review workbench</h2><p>Run lightweight checks in this browser before deciding whether a formal assessment is needed.</p></div><span class="local-tag">Runs locally · No upload</span></div>
+   <div class="tool-grid">
+    <section class="tool-card">
+     <h3>01 · Passive URL hygiene review</h3>
+     <p>Reviews the URL text you provide. It does not visit, crawl, scan or send a request to the target.</p>
+     <label for="urlInput">URL or endpoint</label><input id="urlInput" type="url" placeholder="https://your-authorised-domain.example/login">
+     <div class="btnrow"><button class="btn primary" id="auditUrl" type="button">Review URL</button><button class="btn secondary" id="clearUrl" type="button">Clear</button></div>
+     <pre class="tool-out" id="urlOutput" aria-live="polite">Ready. Enter a URL for a local text-only review.</pre>
+     <div class="tool-note">This identifies review signals, not exploitable vulnerabilities. No connection is made to the entered host.</div>
+    </section>
+    <section class="tool-card">
+     <h3>02 · Static code and log signals</h3>
+     <p>Checks pasted text for common risk patterns. A match requires manual review; it is not a full static-analysis engine.</p>
+     <label for="codeInput">Code fragment, header or error log</label><textarea id="codeInput" class="mono" placeholder="Paste a small, non-sensitive code sample or redacted error message."></textarea>
+     <div class="btnrow"><button class="btn primary" id="scanCode" type="button">Review text</button><button class="btn secondary" id="clearCode" type="button">Clear</button></div>
+     <pre class="tool-out" id="codeOutput" aria-live="polite">Ready. Paste a sanitised snippet for local pattern review.</pre>
+     <div class="tool-note">Do not paste passwords, private keys, production tokens, customer records or unredacted logs.</div>
+    </section>
+    <section class="tool-card" style="grid-column:1/-1">
+     <h3>03 · CVSS v4.0 vector composer</h3>
+     <p>Builds a standards-format Base vector. It deliberately does not invent a score: use FIRST’s official calculator to calculate and validate the severity from the selected metrics.</p>
+     <div class="metric-grid">
+      <div><label for="mAV">Attack Vector (AV)</label><select id="mAV"><option value="N">Network (N)</option><option value="A">Adjacent (A)</option><option value="L">Local (L)</option><option value="P">Physical (P)</option></select></div>
+      <div><label for="mAC">Attack Complexity (AC)</label><select id="mAC"><option value="L">Low (L)</option><option value="H">High (H)</option></select></div>
+      <div><label for="mAT">Attack Requirements (AT)</label><select id="mAT"><option value="N">None (N)</option><option value="P">Present (P)</option></select></div>
+      <div><label for="mPR">Privileges Required (PR)</label><select id="mPR"><option value="N">None (N)</option><option value="L">Low (L)</option><option value="H">High (H)</option></select></div>
+      <div><label for="mUI">User Interaction (UI)</label><select id="mUI"><option value="N">None (N)</option><option value="P">Passive (P)</option><option value="A">Active (A)</option></select></div>
+      <div><label for="mVC">Vulnerable System Confidentiality (VC)</label><select id="mVC"><option value="H">High (H)</option><option value="L">Low (L)</option><option value="N" selected>None (N)</option></select></div>
+      <div><label for="mVI">Vulnerable System Integrity (VI)</label><select id="mVI"><option value="H">High (H)</option><option value="L">Low (L)</option><option value="N" selected>None (N)</option></select></div>
+      <div><label for="mVA">Vulnerable System Availability (VA)</label><select id="mVA"><option value="H">High (H)</option><option value="L">Low (L)</option><option value="N" selected>None (N)</option></select></div>
+      <div><label for="mSC">Subsequent System Confidentiality (SC)</label><select id="mSC"><option value="H">High (H)</option><option value="L">Low (L)</option><option value="N" selected>None (N)</option></select></div>
+      <div><label for="mSI">Subsequent System Integrity (SI)</label><select id="mSI"><option value="H">High (H)</option><option value="L">Low (L)</option><option value="N" selected>None (N)</option></select></div>
+      <div><label for="mSA">Subsequent System Availability (SA)</label><select id="mSA"><option value="H">High (H)</option><option value="L">Low (L)</option><option value="N" selected>None (N)</option></select></div>
+     </div>
+     <div class="vector-display" id="vectorOutput" aria-live="polite">CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:N/SC:N/SI:N/SA:N</div>
+     <div class="btnrow"><button class="btn primary" id="copyVector" type="button">Copy vector</button><a class="btn secondary" href="https://www.first.org/cvss/calculator/v4-0" target="_blank" rel="noopener noreferrer">Open official FIRST calculator ↗</a><a class="btn secondary" href="https://www.first.org/cvss/v4.0/specification-document" target="_blank" rel="noopener noreferrer">Read specification ↗</a></div>
+     <div class="status-note" id="vectorStatus" role="status"></div>
+    </section>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="block" id="engagement">
+ <div class="wrap">
+  <div class="section-head"><span class="kicker">A controlled engagement</span><h2>From authorised report to verified resolution.</h2><p>Every stage is documented so the owner understands what is being tested, what was found and what has actually been fixed.</p></div>
+  <div class="steps">
+   <article class="step"><b>01 / AUTHORISE</b><h3>Confirm ownership</h3><p>Agree written permission, assets, test window, exclusions and emergency contacts.</p></article>
+   <article class="step"><b>02 / TRIAGE</b><h3>Assess the report</h3><p>Validate the information, reproduce safely and determine practical impact.</p></article>
+   <article class="step"><b>03 / PLAN</b><h3>Agree remediation</h3><p>Provide prioritised recommendations, responsibilities, costs and timelines.</p></article>
+   <article class="step"><b>04 / REMEDIATE</b><h3>Implement the fix</h3><p>Patch within the agreed scope, preserve evidence and run regression checks.</p></article>
+   <article class="step"><b>05 / VERIFY</b><h3>Close the finding</h3><p>Record verification results, residual risks and the final handover.</p></article>
+  </div>
+  <div class="policy-grid" style="margin-top:18px">
+   <article class="info-card"><h3>Indicative service pricing</h3><p>These are planning estimates based on the submitted scope, not guaranteed bounty payouts or automated payment offers. A written proposal confirms the final fee, deliverables and schedule.</p>
+    <table class="rate-table"><thead><tr><th>Priority band</th><th>Indicative starting fee</th></tr></thead><tbody>
+     <tr><td>Low</td><td><strong>SLE 250 / USD 15</strong></td></tr>
+     <tr><td>Medium</td><td><strong>SLE 550 / USD 30</strong></td></tr>
+     <tr><td>High</td><td><strong>SLE 1,200 / USD 60</strong></td></tr>
+     <tr><td>Critical</td><td><strong>SLE 2,500 / USD 120</strong></td></tr>
+    </tbody></table>
+    <p>Final pricing depends on complexity, asset count, urgency, evidence quality and the agreed remediation scope. Emergency work is subject to availability and written approval.</p>
+   </article>
+   <article class="info-card"><h3>Responsible testing and disclosure</h3>
+    <ul>
+     <li>Written authorisation is required before any active test or code change.</li>
+     <li>No denial-of-service, destructive testing, mass scraping, credential attacks or access to unrelated records.</li>
+     <li>Use synthetic or redacted evidence wherever possible; collect only what is needed to verify the issue.</li>
+     <li>Findings are shared only with designated contacts and handled through an agreed secure channel.</li>
+     <li>CVSS communicates severity; business context and exploitability still require professional judgement.</li>
+    </ul>
+   </article>
+  </div>
+  <div class="disclosure" style="margin-top:17px"><strong>Important:</strong> This public page does not authorise testing of any website, API, network, account or device. The included tools perform local text checks only and do not contact target systems. Koroma Leone Tech does not claim ISO certification or independent security accreditation through this service page.</div>
+ </div>
+</section>
+
+<section class="block" style="padding-top:0">
+ <div class="wrap"><div class="cta-band"><div><h2>Have a security or reliability issue to review?</h2><p>Start with a conversation. We will confirm the asset owner, scope, evidence-handling method and engagement terms before work begins.</p></div><div class="hero-actions" style="margin:0"><a class="btn primary" href="mailto:koromaalhajiabu0@gmail.com?subject=Security%20Diagnostics%20Enquiry">Email Koroma Leone Tech ↗</a><a class="btn secondary" href="https://wa.me/23275075818?text=Hello%20Koroma%20Leone%20Tech%2C%20I%20would%20like%20to%20discuss%20a%20security%20review." target="_blank" rel="noopener noreferrer">WhatsApp ↗</a></div></div></div>
+</section>
+</main>
+<footer><div class="wrap footer-flex"><span><strong>Koroma Leone Tech</strong> · Security Diagnostics &amp; Remediation Desk · Freetown, Sierra Leone</span><span><a href="./privacy.html">Privacy notice</a> · <a href="./terms.html">Website terms</a> · <a href="./index.html">Main website</a></span><span>© <span id="year"></span> Koroma Leone Tech</span></div></footer>
+
+<script>
+"use strict";
+(function(){
+ const $=function(id){return document.getElementById(id);};
+ $("year").textContent=String(new Date().getFullYear());
+
+ const menu=$("menuToggle"),topbar=$("topbar");
+ menu.addEventListener("click",function(){
+  const open=topbar.classList.toggle("menu-open");
+  menu.setAttribute("aria-expanded",String(open));
+  menu.textContent=open?"Close":"Menu";
+ });
+ document.querySelectorAll("#navlinks a").forEach(function(link){
+  link.addEventListener("click",function(){
+   topbar.classList.remove("menu-open");menu.setAttribute("aria-expanded","false");menu.textContent="Menu";
+  });
+ });
+
+ $("auditUrl").addEventListener("click",function(){
+  const raw=$("urlInput").value.trim(),out=$("urlOutput");
+  if(!raw){out.textContent="Enter an authorised URL to review.";return;}
+  try{
+   const url=new URL(raw);
+   const results=[];
+   if(url.protocol==="https:")results.push("PASS · HTTPS scheme is present.");
+   else if(url.protocol==="http:")results.push("REVIEW · HTTP is unencrypted. Confirm whether HTTPS and HSTS are required.");
+   else results.push("REVIEW · This is not a standard HTTP(S) URL.");
+   if(url.username||url.password)results.push("HIGH ATTENTION · Credentials appear in the URL authority section. Remove them and rotate exposed secrets.");
+   const sensitive=/^(access[_-]?token|api[_-]?key|auth|authorization|jwt|password|passwd|secret|session|signature)$/i;
+   url.searchParams.forEach(function(value,key){
+    if(sensitive.test(key))results.push("HIGH ATTENTION · Sensitive-looking query parameter: "+key+". Query strings may be retained in browser history, logs and referrers.");
+   });
+   const redirect=/^(next|redirect|return|return_url|continue|callback|url)$/i;
+   url.searchParams.forEach(function(value,key){
+    if(redirect.test(key))results.push("REVIEW · Redirect-style parameter '"+key+"' should be checked against a strict allowlist.");
+   });
+   if(/(^|\/)\d+(?=\/|$)/.test(url.pathname))results.push("REVIEW · Numeric object identifier found in path. Confirm server-side ownership checks; the URL alone does not prove an access-control flaw.");
+   if(url.port&&url.port!=="443"&&url.port!=="80")results.push("REVIEW · Non-default port "+url.port+" is present. Confirm exposure is intentional.");
+   if(!results.length)results.push("No obvious URL-text signals detected. This is not a security clearance or vulnerability scan.");
+   out.textContent="LOCAL REVIEW ONLY\nHost: "+url.hostname+"\nPath: "+url.pathname+"\nChecks: "+results.length+"\n\n"+results.join("\n");
+  }catch(error){out.textContent="Invalid URL. Enter a complete URL beginning with https:// or http://.";}
+ });
+ $("clearUrl").addEventListener("click",function(){$("urlInput").value="";$("urlOutput").textContent="Ready. Enter a URL for a local text-only review.";});
+
+ $("scanCode").addEventListener("click",function(){
+  const sample=$("codeInput").value,out=$("codeOutput");
+  if(!sample.trim()){out.textContent="Paste a small, sanitised code fragment or log first.";return;}
+  const checks=[
+   {re:/\b(?:innerHTML|outerHTML)\s*=|document\.write\s*\(|dangerouslySetInnerHTML/i,title:"HTML/DOM injection sink pattern",detail:"Review whether untrusted input can reach this sink. Prefer safe text APIs and context-aware output encoding."},
+   {re:/\beval\s*\(|new\s+Function\s*\(|\bexec\s*\(|shell_exec\s*\(/i,title:"Dynamic code or command execution pattern",detail:"Trace the input source and avoid constructing executable code or shell commands from untrusted values."},
+   {re:/Access-Control-Allow-Origin\s*:\s*\*/i,title:"Wildcard CORS header",detail:"Confirm whether public cross-origin access is intended. Use an explicit origin allowlist when credentials or private APIs are involved."},
+   {re:/(?:SELECT|UPDATE|INSERT|DELETE)[\s\S]{0,160}(?:\$\{|\+\s*[A-Za-z_$]|%s)/i,title:"Possible dynamic SQL construction",detail:"Inspect the query construction path and use parameterised statements or safe query-builder bindings."},
+   {re:/(?:api[_-]?key|secret|password|private[_-]?key)\s*[:=]\s*["'][^"']{10,}/i,title:"Possible hard-coded secret",detail:"Do not share the value. Remove it from source, rotate it if real, and store secrets in an appropriate secret manager."},
+   {re:/(?:debug\s*[:=]\s*true|display_errors\s*=\s*on|stack trace|traceback \(most recent call last\))/i,title:"Debug or verbose error output",detail:"Check production configuration and ensure internal paths, tokens and personal data are not disclosed."}
+  ];
+  const matches=checks.filter(function(item){return item.re.test(sample);});
+  if(!matches.length){out.textContent="No listed text pattern matched. This does not establish that the code is safe; manual review and appropriate tests are still required.";return;}
+  out.textContent="POTENTIAL REVIEW SIGNALS · "+matches.length+"\nNo vulnerability is confirmed by a pattern match.\n\n"+matches.map(function(item,index){return (index+1)+". "+item.title+"\n   "+item.detail;}).join("\n\n");
+ });
+ $("clearCode").addEventListener("click",function(){$("codeInput").value="";$("codeOutput").textContent="Ready. Paste a sanitised snippet for local pattern review.";});
+
+ const metricIds=["mAV","mAC","mAT","mPR","mUI","mVC","mVI","mVA","mSC","mSI","mSA"];
+ function getVector(){
+  return "CVSS:4.0/"+metricIds.map(function(id){return id.replace(/^m/,"")+":"+$(id).value;}).join("/");
+ }
+ function updateVector(){$("vectorOutput").textContent=getVector();}
+ metricIds.forEach(function(id){$(id).addEventListener("change",updateVector);});
+ $("copyVector").addEventListener("click",async function(){
+  const text=getVector(),status=$("vectorStatus");
+  try{
+   if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);}
+   else{
+    const field=document.createElement("textarea");field.value=text;field.setAttribute("readonly","");field.style.position="fixed";field.style.opacity="0";document.body.appendChild(field);field.select();
+    const copied=document.execCommand("copy");field.remove();if(!copied)throw new Error("Clipboard unavailable");
+   }
+   status.textContent="CVSS vector copied. Open the FIRST calculator and enter the vector to obtain the official score.";
+  }catch(error){status.textContent="Copy is unavailable in this browser. Select and copy the vector text above.";}
+ });
+ updateVector();
+})();
+</script>
+</body>
+</html>
