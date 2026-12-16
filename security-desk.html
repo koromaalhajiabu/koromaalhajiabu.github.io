@@ -150,8 +150,8 @@ footer{margin-top:65px;border-top:1px solid var(--line);background:#05131f;paddi
     </section>
     <section class="tool-card" style="grid-column:1/-1">
      <h3>04 · Structured finding report draft</h3>
-     <p>Create a structured Markdown report on this device. It is downloaded to your device only; this page does not transmit or store report details.</p>
-     <form id="reportDraft">
+     <p>Submit a structured report to the private Koroma Leone Tech case queue, or download a local Markdown copy. The secure intake stores the report for authorised developer triage. Do not include passwords, live tokens, customer records or unredacted personal information.</p>
+     <form id="reportDraft"><input type="hidden" id="reportStartedAt"><input type="hidden" id="reportSubmissionKey"><div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden"><label for="reportWebsite">Leave this field empty</label><input id="reportWebsite" type="text" tabindex="-1" autocomplete="off"></div>
       <div class="metric-grid">
        <div><label for="reportClient">Organisation / asset owner</label><input id="reportClient" required maxlength="120" placeholder="Organisation name"></div>
        <div><label for="reportContact">Authorised contact</label><input id="reportContact" required maxlength="120" placeholder="Name and role"></div>
@@ -164,8 +164,8 @@ footer{margin-top:65px;border-top:1px solid var(--line);background:#05131f;paddi
       <label for="reportRepro">Preconditions and reproduction summary</label><textarea id="reportRepro" required maxlength="5000" placeholder="Use numbered, non-destructive steps. Do not include real customer records."></textarea>
       <label for="reportEvidence">Sanitised evidence / observation</label><textarea id="reportEvidence" maxlength="5000" placeholder="Redacted response details, error summary or a reference to an approved evidence attachment. Never paste credentials or private data."></textarea>
       <label for="reportImpact">Impact and proposed remediation</label><textarea id="reportImpact" required maxlength="5000" placeholder="Explain the affected security property or workflow, possible business impact and recommended fix."></textarea>
-      <label style="display:flex;gap:9px;align-items:flex-start;margin-top:14px"><input id="reportConsent" type="checkbox" required style="width:auto;min-height:auto;margin-top:4px"><span>I confirm I am authorised to prepare this report and that evidence has been redacted. I understand this download does not itself authorise testing or submit the report to Koroma Leone Tech.</span></label>
-      <div class="btnrow"><button class="btn primary" type="submit">Download report draft (.md)</button><button class="btn secondary" type="reset">Clear report fields</button></div>
+      <label style="display:flex;gap:9px;align-items:flex-start;margin-top:14px"><input id="reportConsent" type="checkbox" required style="width:auto;min-height:auto;margin-top:4px"><span>I confirm I am authorised to submit this report, that the evidence is redacted, and that no passwords, access tokens or unrelated personal/customer records are included. I understand this report will be stored in Koroma Leone Tech's private case queue for triage. Submitting a report does not itself authorise active testing.</span></label>
+      <div class="btnrow"><button class="btn primary" id="submitSecurityReport" type="submit">Submit securely to case queue</button><button class="btn secondary" id="downloadSecurityDraft" type="button">Download local draft (.md)</button><button class="btn secondary" type="reset">Clear report fields</button></div><p class="status-note">Initial intake accepts redacted text only. Do not attach evidence files or include secrets. Any later file exchange must use a separately agreed private channel.</p>
       <div class="status-note" id="reportStatus" role="status"></div>
      </form>
     </section>
@@ -221,7 +221,7 @@ footer{margin-top:65px;border-top:1px solid var(--line);background:#05131f;paddi
  <div class="wrap"><div class="cta-band"><div><h2>Have a security or reliability issue to review?</h2><p>Start with a conversation. We will confirm the asset owner, scope, evidence-handling method and engagement terms before work begins.</p></div><div class="hero-actions" style="margin:0"><a class="btn primary" href="mailto:koromaalhajiabu0@gmail.com?subject=Security%20Diagnostics%20Enquiry">Email Koroma Leone Tech ↗</a><a class="btn secondary" href="https://wa.me/23275075818?text=Hello%20Koroma%20Leone%20Tech%2C%20I%20would%20like%20to%20discuss%20a%20security%20review." target="_blank" rel="noopener noreferrer">WhatsApp ↗</a></div></div></div>
 </section>
 </main>
-<footer><div class="wrap footer-flex"><span><strong>Koroma Leone Tech</strong> · Security Diagnostics &amp; Remediation Desk · Freetown, Sierra Leone</span><span><a href="./privacy.html">Privacy notice</a> · <a href="./terms.html">Website terms</a> · <a href="./index.html">Main website</a></span><span>© <span id="year"></span> Koroma Leone Tech</span></div></footer>
+<footer><div class="wrap footer-flex"><span><strong>Koroma Leone Tech</strong> · Security Diagnostics &amp; Remediation Desk · Freetown, Sierra Leone</span><span><a href="./privacy.html">Privacy notice</a> · <a href="./terms.html">Website terms</a> · <a href="./security-cases.html">Secure team case access</a> · <a href="./index.html">Main website</a></span><span>© <span id="year"></span> Koroma Leone Tech</span></div></footer>
 
 <script>
 "use strict";
@@ -303,23 +303,77 @@ footer{margin-top:65px;border-top:1px solid var(--line);background:#05131f;paddi
  });
  updateVector();
 
- $("reportDraft").addEventListener("submit",function(event){
-  event.preventDefault();
-  if(!$("reportConsent").checked){$("reportStatus").textContent="Confirm the authorisation and redaction statement before generating a report.";return;}
-  const fields=[
-   ["Organisation / asset owner","reportClient"],["Authorised contact","reportContact"],["Contact email","reportEmail"],["Affected asset / endpoint","reportAsset"],["Finding category","reportClass"],["Initial priority","reportSeverity"],["Finding title","reportTitle"],["Preconditions and reproduction summary","reportRepro"],["Sanitised evidence / observation","reportEvidence"],["Impact and proposed remediation","reportImpact"]
+ function getReportFields(){
+  return [
+   ["Organisation / asset owner","reportClient"],["Authorised contact","reportContact"],
+   ["Contact email","reportEmail"],["Affected asset / endpoint","reportAsset"],
+   ["Finding category","reportClass"],["Initial priority","reportSeverity"],
+   ["Finding title","reportTitle"],["Preconditions and reproduction summary","reportRepro"],
+   ["Sanitised evidence / observation","reportEvidence"],["Impact and proposed remediation","reportImpact"]
   ];
-  const lines=["# Koroma Leone Tech — Security Finding Report Draft","","Generated: "+new Date().toISOString(),"","**Status:** Draft for authorised review only","**CVSS v4.0 Base vector (not scored here):** "+getVector(),"","---"];
-  fields.forEach(function(field){lines.push("", "## "+field[0], $(field[1]).value.trim()||"Not provided");});
-  lines.push("","## Scope and evidence handling","This draft was generated locally in the browser. It has not been submitted to Koroma Leone Tech. Active testing requires separate written authorisation and an agreed scope.","","Evidence must remain redacted and limited to information necessary for review.","","---","Prepared using the Koroma Leone Tech Security Diagnostics & Remediation Desk.");
-  const blob=new Blob([lines.join("\n")],{type:"text/markdown;charset=utf-8"});
-  const fileUrl=URL.createObjectURL(blob);
-  const link=document.createElement("a");
+ }
+ function reportMarkdown(){
+  const lines=["# Koroma Leone Tech — Security Finding Report","",
+   "Generated: "+new Date().toISOString(),"","**Status:** Submitted for authorised triage or retained as a local draft",
+   "**CVSS v4.0 Base vector (not scored here):** "+getVector(),"","---"];
+  getReportFields().forEach(function(field){
+   lines.push("","## "+field[0],$(field[1]).value.trim()||"Not provided");
+  });
+  lines.push("","## Scope and evidence handling",
+   "This report was submitted through the Koroma Leone Tech Security Diagnostics & Remediation Desk. Submission does not authorise active testing.",
+   "Evidence must remain redacted and limited to information necessary for review.","","---",
+   "Prepared using the Koroma Leone Tech Security Diagnostics & Remediation Desk.");
+  return lines.join("\n");
+ }
+ function saveLocalDraft(){
+  if(!$("reportDraft").reportValidity())return;
+  if(!$("reportConsent").checked){$("reportStatus").textContent="Confirm the authorisation and evidence-handling statement first.";return;}
+  const blob=new Blob([reportMarkdown()],{type:"text/markdown;charset=utf-8"});
+  const fileUrl=URL.createObjectURL(blob),link=document.createElement("a");
   const safeName=$("reportTitle").value.trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,55)||"security-finding";
   link.href=fileUrl;link.download="klt-security-report-"+safeName+".md";
   document.body.appendChild(link);link.click();link.remove();
   window.setTimeout(function(){URL.revokeObjectURL(fileUrl);},1500);
-  $("reportStatus").textContent="Report draft generated on this device. Nothing was submitted or saved to a Koroma Leone Tech server.";
+  $("reportStatus").textContent="A local Markdown copy was generated on this device.";
+ }
+ function resetSubmissionKey(){
+  $("reportSubmissionKey").value=crypto.randomUUID();
+  $("reportStartedAt").value=String(Date.now());
+ }
+ resetSubmissionKey();
+ $("reportDraft").addEventListener("reset",function(){window.setTimeout(resetSubmissionKey,0);});
+ $("downloadSecurityDraft").addEventListener("click",saveLocalDraft);
+ $("reportDraft").addEventListener("submit",async function(event){
+  event.preventDefault();
+  if(!$("reportConsent").checked){$("reportStatus").textContent="Confirm the authorisation and evidence-handling statement before submitting.";return;}
+  const button=$("submitSecurityReport"),status=$("reportStatus");
+  button.disabled=true;button.textContent="Submitting securely…";
+  status.textContent="Sending the redacted report to the private case queue. Do not close this page.";
+  const payload={
+   organisation:$("reportClient").value.trim(),contact_name:$("reportContact").value.trim(),
+   contact_email:$("reportEmail").value.trim(),asset:$("reportAsset").value.trim(),
+   category:$("reportClass").value,reported_priority:$("reportSeverity").value,
+   title:$("reportTitle").value.trim(),reproduction_summary:$("reportRepro").value.trim(),
+   evidence_summary:$("reportEvidence").value.trim(),impact_remediation:$("reportImpact").value.trim(),
+   cvss_vector:getVector(),consent_confirmed:$("reportConsent").checked,
+   submission_key:$("reportSubmissionKey").value,started_at:$("reportStartedAt").value,
+   website:$("reportWebsite").value
+  };
+  try{
+   const response=await fetch("https://nclncqlgnxnijlumznnt.supabase.co/functions/v1/security-desk-submit",{
+    method:"POST",headers:{"Content-Type":"application/json","apikey":"sb_publishable_iPIsAysPnlvPCAoqntoNRg_dKcSZxKX"},
+    body:JSON.stringify(payload)
+   });
+   const result=await response.json().catch(function(){return {};});
+   if(!response.ok||!result.success)throw new Error(result.error||"The report could not be submitted.");
+   status.textContent="Report received. Case reference: "+result.reference_code+". The record is stored in the private Koroma Leone Tech case queue for developer triage. Keep this reference for follow-up. No attachments were uploaded.";
+   button.textContent="Report submitted";
+   button.disabled=true;
+  }catch(error){
+   status.textContent=(error&&error.message?error.message:"Submission failed.")+" Your report details remain in this form. You can retry or download a local Markdown copy.";
+   button.textContent="Retry secure submission";
+   button.disabled=false;
+  }
  });
 })();
 </script>
