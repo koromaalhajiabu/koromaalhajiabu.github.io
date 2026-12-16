@@ -55,7 +55,24 @@ supabase db dump --remote=nclncqlgnxnijlumznnt --role-only -f backups/roles.sql<
    <div class="detail-block"><h3>CVSS v4.0 vector</h3><p id="caseVector"></p></div>
    <div class="detail-block"><h3>Private evidence attachments</h3><p class="muted">Each attachment is quarantined. Download is available only after a configured scanner returns <strong>clean</strong> and an authorised developer approves the file. Secure links expire after five minutes. No scanner is currently configured.</p><div id="caseAttachments" class="history"></div></div>
    <div class="detail-block"><h3>Email notification delivery</h3><div id="caseNotifications" class="history"></div><div class="btnrow"><button class="btn" id="resendNotifications" type="button">Retry failed email notices</button></div></div>
-   <div class="detail-block"><h3>Developer case update</h3>
+   
+   <div class="detail-block"><h3>Finding verification and remediation lifecycle</h3>
+    <p class="muted">AI and offline pattern results are provisional signals, not confirmed vulnerabilities. Only an authorised human reviewer can verify or dismiss a finding. A case cannot be marked Resolved until the finding is verified and an implemented remediation passes retesting, or it is documented as not a finding. Closing requires the Resolved state.</p>
+    <label for="findingSource">Finding origin</label><select id="findingSource"><option value="report_submission">Submitted report</option><option value="offline_pattern">Offline pattern analyser</option><option value="online_ai">Online AI analysis</option><option value="manual_review">Manual review</option></select>
+    <div class="btnrow"><button class="btn" id="saveFindingSource" type="button">Save finding origin</button></div>
+    <div class="row"><div><strong>Human verification</strong><p class="muted" id="findingVerificationState">Pending review</p></div><div><strong>Remediation</strong><p class="muted" id="remediationState">Not started</p></div><div><strong>Retest</strong><p class="muted" id="retestState">Not tested</p></div></div>
+    <label for="findingReviewNote">Human review notes (required; minimum 20 characters)</label><textarea id="findingReviewNote" maxlength="2000" placeholder="Describe the code path, evidence reviewed, reproduction result and impact. Do not rely on AI output alone."></textarea>
+    <div class="btnrow"><button class="btn primary" id="verifyFinding" type="button">Verify finding</button><button class="btn secondary" id="dismissFinding" type="button">Mark not a finding</button></div>
+    <label for="remediationStage">Remediation stage</label><select id="remediationStage"><option value="in_progress">In progress</option><option value="implemented">Implemented</option></select>
+    <label for="remediationNote">Remediation evidence / change reference (minimum 20 characters)</label><textarea id="remediationNote" maxlength="2000" placeholder="Describe the code/configuration change and identify the commit, release or change record."></textarea>
+    <div class="btnrow"><button class="btn" id="recordRemediation" type="button">Record remediation</button></div>
+    <label for="retestResult">Post-remediation retest result</label><select id="retestResult"><option value="passed">Passed</option><option value="failed">Failed</option><option value="inconclusive">Inconclusive</option></select>
+    <label for="retestNote">Retest method and observed result (minimum 20 characters)</label><textarea id="retestNote" maxlength="2000" placeholder="Describe the retest steps, environment, expected result and observed evidence."></textarea>
+    <div class="btnrow"><button class="btn" id="recordRetest" type="button">Record retest</button></div>
+    <p class="muted">Reviewer, remediation and retest actions are written to the private audit history. Recording a proposed patch does not count as implemented remediation. A successful AI response never marks a case as verified or secure.</p>
+   </div>
+   <div class="detail-block"><div class="row"><div><h3>Security assessment export</h3><p class="muted">Creates a local Markdown record using the case details and recorded lifecycle state. The export is a report, not a certification.</p></div><button class="btn secondary" id="downloadCaseAssessment" type="button">Download assessment (.md)</button></div></div>
+<div class="detail-block"><h3>Developer case update</h3>
     <div class="row"><div><label for="editStatus">Case status</label><select id="editStatus"><option value="received">Received</option><option value="triage">Triage</option><option value="awaiting_authorisation">Awaiting authorisation</option><option value="accepted">Accepted</option><option value="in_progress">In progress</option><option value="resolved">Resolved</option><option value="closed">Closed</option><option value="rejected">Rejected</option></select></div><div><label for="editPriority">Triage priority</label><select id="editPriority"><option value="not_assessed">Not assessed</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="critical">Critical</option></select></div></div>
     <label for="internalNote">Internal note (not shown to the reporter)</label><textarea id="internalNote" maxlength="4000" placeholder="Record validation results, ownership confirmation, next action or remediation notes."></textarea>
     <div class="btnrow"><button class="btn primary" id="saveCase" type="button">Save case update</button></div>
@@ -76,6 +93,8 @@ supabase db dump --remote=nclncqlgnxnijlumznnt --role-only -f backups/roles.sql<
  const authClient=window.supabase.createClient(SUPABASE_URL,PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:"klt-security-desk-auth"}});
  const $=id=>document.getElementById(id);
  let selectedCaseId="";
+ let selectedCaseRecord=null;
+ let selectedCaseEvents=[];
  function message(id,text,isError=false){$(id).textContent=text;$(id).classList.toggle("error",isError);}
  async function adminCall(payload){
   const {data:{session}}=await authClient.auth.getSession();
@@ -96,7 +115,7 @@ supabase db dump --remote=nclncqlgnxnijlumznnt --role-only -f backups/roles.sql<
    result.cases.forEach(record=>{
     const button=document.createElement("button");button.type="button";button.className="casebutton"+(record.id===selectedCaseId?" active":"");
     const title=document.createElement("strong");title.textContent=record.title;
-    const meta=document.createElement("small");meta.textContent=record.reference_code+" · "+record.status.replaceAll("_"," ")+" · "+record.reported_priority;
+    const meta=document.createElement("small");meta.textContent=record.reference_code+" · "+record.status.replaceAll("_"," ")+" · "+record.reported_priority+" · "+String(record.finding_verification_status||"pending_review").replaceAll("_"," ");
     const org=document.createElement("small");org.textContent=record.organisation+" · "+date(record.submitted_at);
     button.append(title,meta,org);button.addEventListener("click",()=>loadDetail(record.id));holder.appendChild(button);
    });
@@ -105,13 +124,25 @@ supabase db dump --remote=nclncqlgnxnijlumznnt --role-only -f backups/roles.sql<
  }
  async function loadDetail(id){
   try{
-   const result=await adminCall({action:"detail",case_id:id});const c=result.case;selectedCaseId=c.id;
+   const result=await adminCall({action:"detail",case_id:id});const c=result.case;selectedCaseId=c.id;selectedCaseRecord=c;selectedCaseEvents=result.events||[];
    $("caseEmpty").classList.add("hide");$("caseDetail").classList.remove("hide");
    text("caseTitle",c.title);text("caseReference",c.reference_code);text("caseReceived",date(c.submitted_at));text("caseReportedPriority",c.reported_priority);
    text("caseOrganisation",c.organisation);text("caseContact",c.contact_name);text("caseEmail",c.contact_email);text("caseAsset",c.asset);
    text("caseCategory",c.category);text("caseReproduction",c.reproduction_summary);text("caseEvidence",c.evidence_summary);
    text("caseImpact",c.impact_remediation);text("caseVector",c.cvss_vector);
    $("editStatus").value=c.status;$("editPriority").value=c.triage_priority||"not_assessed";$("internalNote").value="";
+   $("findingSource").value=c.finding_source||"report_submission";
+   $("findingVerificationState").textContent=(c.finding_verification_status||"pending_review").replaceAll("_"," ");
+   $("remediationState").textContent=(c.remediation_status||"not_started").replaceAll("_"," ")+(c.remediation_recorded_at?" · "+date(c.remediation_recorded_at):"");
+   $("retestState").textContent=(c.retest_status||"not_tested").replaceAll("_"," ")+(c.retested_at?" · "+date(c.retested_at):"");
+   $("findingReviewNote").value=c.verification_notes||"";
+   $("remediationNote").value=c.remediation_notes||"";
+   $("retestNote").value=c.retest_notes||"";
+   $("verifyFinding").disabled=(c.finding_verification_status||"pending_review")!=="pending_review";
+   $("dismissFinding").disabled=(c.finding_verification_status||"pending_review")!=="pending_review";
+   $("recordRemediation").disabled=c.finding_verification_status!=="human_verified"||c.status==="resolved"||c.status==="closed";
+   $("recordRetest").disabled=c.finding_verification_status!=="human_verified"||c.remediation_status!=="implemented"||c.status==="resolved"||c.status==="closed";
+   $("saveFindingSource").disabled=c.status==="resolved"||c.status==="closed";
    const history=$("caseHistory");history.replaceChildren();
    if(!result.events.length){const p=document.createElement("p");p.className="muted";p.textContent="No history available.";history.appendChild(p);}
    result.events.forEach(event=>{
@@ -185,7 +216,80 @@ supabase db dump --remote=nclncqlgnxnijlumznnt --role-only -f backups/roles.sql<
    await loadCases();
   }catch(error){message("consoleMessage",error.message,true);}
  }
- $("loginForm").addEventListener("submit",async event=>{
+ 
+  async function runFindingAction(step,extra){
+   if(!selectedCaseId)return;
+   try{
+    const result=await adminCall(Object.assign({action:"review_finding",case_id:selectedCaseId,step},extra||{}));
+    message("consoleMessage",result.message||"Finding lifecycle action recorded.");
+    await loadDetail(selectedCaseId);
+   }catch(error){message("consoleMessage",error.message,true);}
+  }
+  $("saveFindingSource").addEventListener("click",()=>runFindingAction("set_source",{finding_source:$("findingSource").value}));
+  $("verifyFinding").addEventListener("click",()=>{
+   const note=$("findingReviewNote").value.trim();
+   if(note.length<20){message("consoleMessage","Enter at least 20 characters of human review evidence.",true);return;}
+   if(!confirm("Record this finding as human-verified? This is a professional review decision, not an AI decision."))return;
+   runFindingAction("verify",{note});
+  });
+  $("dismissFinding").addEventListener("click",()=>{
+   const note=$("findingReviewNote").value.trim();
+   if(note.length<20){message("consoleMessage","Enter at least 20 characters explaining why this is not a finding.",true);return;}
+   if(!confirm("Record that this report is not a valid finding based on the evidence reviewed?"))return;
+   runFindingAction("dismiss",{note});
+  });
+  $("recordRemediation").addEventListener("click",()=>{
+   const note=$("remediationNote").value.trim();
+   if(note.length<20){message("consoleMessage","Enter at least 20 characters of remediation evidence.",true);return;}
+   runFindingAction("remediation",{remediation_status:$("remediationStage").value,note});
+  });
+  $("recordRetest").addEventListener("click",()=>{
+   const note=$("retestNote").value.trim();
+   if(note.length<20){message("consoleMessage","Enter at least 20 characters describing the retest method and result.",true);return;}
+   runFindingAction("retest",{retest_status:$("retestResult").value,note});
+  });
+  $("downloadCaseAssessment").addEventListener("click",()=>{
+   const c=selectedCaseRecord;if(!c)return;
+   const lines=[
+    "# Koroma Leone Tech — Security Finding Assessment","",
+    "Generated: "+new Date().toISOString(),
+    "**Case reference:** "+c.reference_code,
+    "**Organisation:** "+(c.organisation||"Not supplied"),
+    "**Asset:** "+(c.asset||"Not supplied"),
+    "**Title:** "+(c.title||"Untitled finding"),
+    "**Finding origin:** "+String(c.finding_source||"report_submission").replaceAll("_"," "),
+    "**Case workflow status:** "+String(c.status||"received").replaceAll("_"," "),
+    "**Human verification:** "+String(c.finding_verification_status||"pending_review").replaceAll("_"," "),
+    "**Remediation:** "+String(c.remediation_status||"not_started").replaceAll("_"," "),
+    "**Retest:** "+String(c.retest_status||"not_tested").replaceAll("_"," "),
+    "",
+    "## Finding and evidence","",c.reproduction_summary||"Not supplied",
+    "",
+    "## Sanitised evidence","",c.evidence_summary||"Not supplied",
+    "",
+    "## Impact and proposed remediation","",c.impact_remediation||"Not supplied",
+    "",
+    "## Human verification record","",c.verification_notes||"No human verification decision recorded.",
+    c.verified_at?"Reviewer decision recorded: "+date(c.verified_at):"No verification timestamp recorded.",
+    "",
+    "## Remediation record","",c.remediation_notes||"No implemented remediation recorded.",
+    c.remediation_recorded_at?"Remediation record timestamp: "+date(c.remediation_recorded_at):"No remediation timestamp recorded.",
+    "",
+    "## Retest record","",c.retest_notes||"No retest recorded.",
+    c.retested_at?"Retest timestamp: "+date(c.retested_at):"No retest timestamp recorded.",
+    "",
+    "## Audit history","",
+    ...selectedCaseEvents.map(e=>"- "+date(e.created_at)+" · "+e.actor_label+" · "+e.event_type.replaceAll("_"," ")+": "+(e.note||"")),
+    "",
+    "---",
+    "This assessment reflects the records stored in the Koroma Leone Tech case system at the generation time. AI and heuristic analysis are provisional. A human verification decision, remediation record and successful retest are separate steps. This document is not a certification or guarantee that the asset is secure."
+   ];
+   const blob=new Blob([lines.join("\n")],{type:"text/markdown;charset=utf-8"});
+   const url=URL.createObjectURL(blob),link=document.createElement("a");
+   link.href=url;link.download="klt-security-assessment-"+String(c.reference_code||"case").toLowerCase().replace(/[^a-z0-9-]+/g,"-")+".md";
+   document.body.appendChild(link);link.click();link.remove();window.setTimeout(()=>URL.revokeObjectURL(url),1500);
+  });
+$("loginForm").addEventListener("submit",async event=>{
   event.preventDefault();const button=$("loginButton");button.disabled=true;message("loginMessage","Verifying your Supabase account and developer access…");
   try{
    const {data,error}=await authClient.auth.signInWithPassword({email:$("loginEmail").value.trim(),password:$("loginPassword").value});
