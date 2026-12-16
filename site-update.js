@@ -92,7 +92,7 @@
   navigator.serviceWorker.addEventListener("controllerchange",() => {
     if (applyRequested) location.reload();
   });
-  navigator.serviceWorker.register("./service-worker.js?v=37",{updateViaCache:"none"})
+  navigator.serviceWorker.register("./service-worker.js?v=38",{updateViaCache:"none"})
     .then(reg => { registration = reg; inspect(); })
     .catch(error => console.warn("Website service worker registration failed:",error));
   document.addEventListener("visibilitychange",() => {
