@@ -1,13 +1,13 @@
 {
   "platform": "koroma-leone-tech-website",
   "display_name": "Koroma Leone Tech",
-  "release_version": "2026.12.16.2",
+  "release_version": "2026.12.16.3",
   "release_date": "2026-12-16",
   "release_channel": "main",
   "release_status": "tracked",
-  "service_worker": "koroma-leone-tech-site-v34",
+  "service_worker": "koroma-leone-tech-site-v35",
   "update_policy": "user-approved",
-  "release_notes": "Launches the Security Diagnostics & Remediation Desk with local-only URL/code reviews, CVSS v4.0 vector composition, secure local report generation, current OWASP/FIRST references and offline-ready website integration.",
+  "release_notes": "Adds secure Security Desk case intake to the private Koroma Leone Tech Supabase database, developer-allowlisted case management, case audit history, submission rate limits, idempotent submissions and a retained local Markdown export option.",
   "known_good_branch": "known-good/pre-release-2026-12-15",
   "known_good_commit": "391a33c8c4aec8bfbd31a48cb54dd16d0f6ca769",
   "entry_points": [
@@ -22,6 +22,10 @@
     {
       "name": "Security Diagnostics & Remediation Desk",
       "path": "/security-desk.html"
+    },
+    {
+      "name": "Private Security Desk case console",
+      "path": "/security-cases.html"
     }
   ],
   "verification": {
