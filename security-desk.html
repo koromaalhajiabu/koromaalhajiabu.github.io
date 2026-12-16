@@ -148,6 +148,27 @@ footer{margin-top:65px;border-top:1px solid var(--line);background:#05131f;paddi
      <div class="btnrow"><button class="btn primary" id="copyVector" type="button">Copy vector</button><a class="btn secondary" href="https://www.first.org/cvss/calculator/v4-0" target="_blank" rel="noopener noreferrer">Open official FIRST calculator ↗</a><a class="btn secondary" href="https://www.first.org/cvss/v4.0/specification-document" target="_blank" rel="noopener noreferrer">Read specification ↗</a></div>
      <div class="status-note" id="vectorStatus" role="status"></div>
     </section>
+    <section class="tool-card" style="grid-column:1/-1">
+     <h3>04 · Structured finding report draft</h3>
+     <p>Create a structured Markdown report on this device. It is downloaded to your device only; this page does not transmit or store report details.</p>
+     <form id="reportDraft">
+      <div class="metric-grid">
+       <div><label for="reportClient">Organisation / asset owner</label><input id="reportClient" required maxlength="120" placeholder="Organisation name"></div>
+       <div><label for="reportContact">Authorised contact</label><input id="reportContact" required maxlength="120" placeholder="Name and role"></div>
+       <div><label for="reportEmail">Contact email</label><input id="reportEmail" type="email" required maxlength="160" placeholder="security@example.org"></div>
+       <div><label for="reportAsset">Affected asset / endpoint</label><input id="reportAsset" required maxlength="240" placeholder="Approved domain, app or component"></div>
+       <div><label for="reportClass">Finding category</label><select id="reportClass"><option>Broken access control</option><option>Authentication or session management</option><option>Cryptographic or transport security</option><option>Injection or unsafe output handling</option><option>Security misconfiguration</option><option>Business logic defect</option><option>Availability or reliability defect</option><option>Other / needs triage</option></select></div>
+       <div><label for="reportSeverity">Initial priority (provisional)</label><select id="reportSeverity"><option>Not yet assessed</option><option>Critical — pending validation</option><option>High — pending validation</option><option>Medium — pending validation</option><option>Low — pending validation</option></select></div>
+      </div>
+      <label for="reportTitle">Finding title</label><input id="reportTitle" required maxlength="180" placeholder="Describe the defect and its potential effect">
+      <label for="reportRepro">Preconditions and reproduction summary</label><textarea id="reportRepro" required maxlength="5000" placeholder="Use numbered, non-destructive steps. Do not include real customer records."></textarea>
+      <label for="reportEvidence">Sanitised evidence / observation</label><textarea id="reportEvidence" maxlength="5000" placeholder="Redacted response details, error summary or a reference to an approved evidence attachment. Never paste credentials or private data."></textarea>
+      <label for="reportImpact">Impact and proposed remediation</label><textarea id="reportImpact" required maxlength="5000" placeholder="Explain the affected security property or workflow, possible business impact and recommended fix."></textarea>
+      <label style="display:flex;gap:9px;align-items:flex-start;margin-top:14px"><input id="reportConsent" type="checkbox" required style="width:auto;min-height:auto;margin-top:4px"><span>I confirm I am authorised to prepare this report and that evidence has been redacted. I understand this download does not itself authorise testing or submit the report to Koroma Leone Tech.</span></label>
+      <div class="btnrow"><button class="btn primary" type="submit">Download report draft (.md)</button><button class="btn secondary" type="reset">Clear report fields</button></div>
+      <div class="status-note" id="reportStatus" role="status"></div>
+     </form>
+    </section>
    </div>
   </div>
  </div>
@@ -272,7 +293,27 @@ footer{margin-top:65px;border-top:1px solid var(--line);background:#05131f;paddi
   }catch(error){status.textContent="Copy is unavailable in this browser. Select and copy the vector text above.";}
  });
  updateVector();
+
+ $("reportDraft").addEventListener("submit",function(event){
+  event.preventDefault();
+  if(!$("reportConsent").checked){$("reportStatus").textContent="Confirm the authorisation and redaction statement before generating a report.";return;}
+  const fields=[
+   ["Organisation / asset owner","reportClient"],["Authorised contact","reportContact"],["Contact email","reportEmail"],["Affected asset / endpoint","reportAsset"],["Finding category","reportClass"],["Initial priority","reportSeverity"],["Finding title","reportTitle"],["Preconditions and reproduction summary","reportRepro"],["Sanitised evidence / observation","reportEvidence"],["Impact and proposed remediation","reportImpact"]
+  ];
+  const lines=["# Koroma Leone Tech — Security Finding Report Draft","","Generated: "+new Date().toISOString(),"","**Status:** Draft for authorised review only","**CVSS v4.0 Base vector (not scored here):** "+getVector(),"","---"];
+  fields.forEach(function(field){lines.push("", "## "+field[0], $(field[1]).value.trim()||"Not provided");});
+  lines.push("","## Scope and evidence handling","This draft was generated locally in the browser. It has not been submitted to Koroma Leone Tech. Active testing requires separate written authorisation and an agreed scope.","","Evidence must remain redacted and limited to information necessary for review.","","---","Prepared using the Koroma Leone Tech Security Diagnostics & Remediation Desk.");
+  const blob=new Blob([lines.join("\n")],{type:"text/markdown;charset=utf-8"});
+  const fileUrl=URL.createObjectURL(blob);
+  const link=document.createElement("a");
+  const safeName=$("reportTitle").value.trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,55)||"security-finding";
+  link.href=fileUrl;link.download="klt-security-report-"+safeName+".md";
+  document.body.appendChild(link);link.click();link.remove();
+  window.setTimeout(function(){URL.revokeObjectURL(fileUrl);},1500);
+  $("reportStatus").textContent="Report draft generated on this device. Nothing was submitted or saved to a Koroma Leone Tech server.";
+ });
 })();
 </script>
+<script src="./site-update.js?v=4" defer></script>
 </body>
 </html>
