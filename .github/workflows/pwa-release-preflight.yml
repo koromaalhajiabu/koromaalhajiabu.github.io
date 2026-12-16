@@ -56,10 +56,10 @@ jobs:
           if (!sw.includes('"/security-desk.html"')) errors.push('Service worker does not cache the Security Desk page.');
           if (!security.includes('site-update.js?v=4')) errors.push('Security Desk does not load the site update coordinator.');
           if (!security.includes('https://www.first.org/cvss/calculator/v4-0')) errors.push('Security Desk is missing the official FIRST CVSS v4.0 calculator link.');
-          const inlineScripts = [...security.matchAll(/<script>([\\s\\S]*?)<\\/script>/gi)].map(match => match[1]).filter(code => code.trim());
+          const inlineScripts = [...security.matchAll(/<script>([\s\S]*?)<\/script>/gi)].map(match => match[1]).filter(code => code.trim());
           try { inlineScripts.forEach((code,index) => new vm.Script(code,{filename:'security-desk:inline-'+(index+1)})); }
           catch (error) { errors.push('Security Desk inline JavaScript syntax: '+error.message); }
-          if (inlineScripts.some(code => /localStorage|sessionStorage|XMLHttpRequest|sendBeacon|\\bfetch\\s*\\(/.test(code))) errors.push('Security Desk local tools must not persist or transmit user input.');
+          if (inlineScripts.some(code => /localStorage|sessionStorage|XMLHttpRequest|sendBeacon|\bfetch\s*\(/.test(code))) errors.push('Security Desk local tools must not persist or transmit user input.');
           if (!security.includes('LOCAL REVIEW ONLY') || !security.includes('Written authorisation is required')) errors.push('Security Desk is missing local-only or authorisation safeguards.');
           if (!fs.readFileSync('install-centre.html','utf8').includes('Release / update version')) errors.push('Installation Centre is missing release-version checks.');
           if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
