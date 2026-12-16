@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081629">
+<meta name="robots" content="noindex,nofollow">
+<title>Security Desk Case Console | Koroma Leone Tech</title>
+<style>
+:root{color-scheme:dark;--bg:#071321;--panel:#0e2034;--panel2:#132b43;--line:#25415b;--ink:#edf5fb;--muted:#a6b8c9;--green:#27c58a;--blue:#5ca6e8;--danger:#ff8d8d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% -10%,#163c5a 0,transparent 36%),var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:#87c6fa}.wrap{width:min(1160px,calc(100% - 32px));margin:auto}.top{border-bottom:1px solid var(--line);background:#081829eF;position:sticky;top:0;z-index:4;backdrop-filter:blur(12px)}.topin{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:15px 0}.brand{font-weight:850;letter-spacing:.02em}.brand span{color:var(--green)}.top a{text-decoration:none}.hero{padding:38px 0 22px}.eyebrow{color:#7ee2b9;text-transform:uppercase;letter-spacing:.16em;font-weight:750;font-size:.72rem}.hero h1{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.1;margin:9px 0}.muted{color:var(--muted)}.panel{background:linear-gradient(155deg,#11283e,#0b1a2c);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 18px 55px #0003;margin:15px 0}.login{max-width:490px;margin:10px auto 70px}.grid{display:grid;grid-template-columns:minmax(260px,.9fr) minmax(0,1.3fr);gap:16px;align-items:start}.cases{display:grid;gap:10px}.casebutton{width:100%;text-align:left;border:1px solid var(--line);border-radius:13px;background:#0a1a2c;color:var(--ink);padding:13px;cursor:pointer}.casebutton:hover,.casebutton.active{border-color:var(--green);background:#112b3d}.casebutton strong{display:block;color:#dff9ee}.casebutton small{color:var(--muted)}label{display:block;font-weight:700;margin:12px 0 6px}input,select,textarea{width:100%;border-radius:10px;border:1px solid #35516b;background:#071727;color:var(--ink);padding:11px;font:inherit;min-height:44px}textarea{min-height:110px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:1px solid #39607b;border-radius:11px;padding:10px 15px;background:#142d45;color:var(--ink);font-weight:750;cursor:pointer}.btn.primary{background:linear-gradient(100deg,#0f9b70,#197ca9);border-color:transparent}.btn:disabled{opacity:.5;cursor:not-allowed}.btnrow{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}.notice{padding:12px 14px;border:1px solid #34506b;background:#0a1a2c;border-radius:12px;color:var(--muted);white-space:pre-wrap}.error{color:var(--danger)}.success{color:#8ce6bd}.meta{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0}.pill{font-size:.76rem;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:#c5d6e3}.detail h2{margin:4px 0 10px}.detail-block{padding:12px 0;border-top:1px solid var(--line)}.detail-block h3{font-size:.8rem;color:#9fd8c3;text-transform:uppercase;letter-spacing:.08em;margin:0 0 5px}.detail-block p{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;color:#dce9f2}.history{display:grid;gap:8px}.history article{border-left:2px solid #2b9f7d;padding:8px 12px;background:#0b1a2b;border-radius:0 10px 10px 0}.history small{display:block;color:var(--muted)}.hide{display:none!important}.empty{padding:25px;text-align:center;color:var(--muted)}footer{padding:30px 0;color:var(--muted);font-size:.84rem;border-top:1px solid var(--line);margin-top:50px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.topin{align-items:flex-start}.row{grid-template-columns:1fr}.panel{padding:16px}.wrap{width:min(100% - 22px,1160px)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap topin"><a class="brand" href="./index.html">KOROMA <span>LEONE</span> TECH · SECURITY DESK</a><a href="./security-desk.html">Public Security Desk ↗</a></div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">Private developer workspace</div><h1>Security Desk case console</h1><p class="muted">Review incoming reports, record triage decisions and keep a staff-only case history. Access requires an active Supabase sign-in and an address on the Koroma Leone Tech developer allowlist.</p></section>
+<section id="loginPanel" class="panel login">
+ <h2>Developer sign-in</h2><p class="muted">Use your existing Koroma Leone Tech account. There is no public registration on this page.</p>
+ <form id="loginForm"><label for="loginEmail">Developer email</label><input id="loginEmail" type="email" autocomplete="username" required><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required><div class="btnrow"><button class="btn primary" id="loginButton" type="submit">Sign in securely</button></div></form>
+ <p id="loginMessage" class="notice" role="status">Your email must already be registered in the platform developer allowlist.</p>
+</section>
+<section id="consolePanel" class="hide">
+ <div class="panel"><div class="row"><div><strong id="signedInAs"></strong><p class="muted">Developer-authorised session</p></div><div class="btnrow" style="justify-content:flex-end;align-content:start"><button class="btn" id="refreshCases" type="button">Refresh queue</button><button class="btn" id="signOut" type="button">Sign out</button></div></div><div id="consoleMessage" class="notice" role="status">Loading case queue…</div></div>
+ <div class="grid">
+  <section class="panel"><div class="row"><div><h2>Incoming cases</h2><p class="muted">Most recent 150 records</p></div><div><label for="statusFilter">Filter</label><select id="statusFilter"><option value="all">All statuses</option><option value="received">Received</option><option value="triage">Triage</option><option value="awaiting_authorisation">Awaiting authorisation</option><option value="accepted">Accepted</option><option value="in_progress">In progress</option><option value="resolved">Resolved</option><option value="closed">Closed</option><option value="rejected">Rejected</option></select></div></div><div id="caseList" class="cases"><div class="empty">Loading…</div></div></section>
+  <section class="panel detail"><div id="caseEmpty" class="empty">Select a report to view its details.</div><div id="caseDetail" class="hide">
+   <div class="eyebrow">Selected report</div><h2 id="caseTitle"></h2><div class="meta"><span class="pill" id="caseReference"></span><span class="pill" id="caseReceived"></span><span class="pill" id="caseReportedPriority"></span></div>
+   <div class="detail-block"><h3>Organisation and contact</h3><p id="caseOrganisation"></p><p id="caseContact"></p><p id="caseEmail"></p></div>
+   <div class="detail-block"><h3>Affected asset</h3><p id="caseAsset"></p></div>
+   <div class="detail-block"><h3>Category</h3><p id="caseCategory"></p></div>
+   <div class="detail-block"><h3>Reproduction summary</h3><p id="caseReproduction"></p></div>
+   <div class="detail-block"><h3>Sanitised evidence</h3><p id="caseEvidence"></p></div>
+   <div class="detail-block"><h3>Impact and proposed remediation</h3><p id="caseImpact"></p></div>
+   <div class="detail-block"><h3>CVSS v4.0 vector</h3><p id="caseVector"></p></div>
+   <div class="detail-block"><h3>Developer case update</h3>
+    <div class="row"><div><label for="editStatus">Case status</label><select id="editStatus"><option value="received">Received</option><option value="triage">Triage</option><option value="awaiting_authorisation">Awaiting authorisation</option><option value="accepted">Accepted</option><option value="in_progress">In progress</option><option value="resolved">Resolved</option><option value="closed">Closed</option><option value="rejected">Rejected</option></select></div><div><label for="editPriority">Triage priority</label><select id="editPriority"><option value="not_assessed">Not assessed</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="critical">Critical</option></select></div></div>
+    <label for="internalNote">Internal note (not shown to the reporter)</label><textarea id="internalNote" maxlength="4000" placeholder="Record validation results, ownership confirmation, next action or remediation notes."></textarea>
+    <div class="btnrow"><button class="btn primary" id="saveCase" type="button">Save case update</button></div>
+   </div>
+   <div class="detail-block"><h3>Case audit history</h3><div id="caseHistory" class="history"></div></div>
+  </div></section>
+ </div>
+</section>
+</main>
+<footer><div class="wrap">Koroma Leone Tech · Private case console · Never share this page's session or password. All case actions are restricted to developer-authorised accounts.</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
+<script>
+"use strict";
+(function(){
+ const SUPABASE_URL="https://nclncqlgnxnijlumznnt.supabase.co";
+ const PUBLISHABLE_KEY="sb_publishable_iPIsAysPnlvPCAoqntoNRg_dKcSZxKX";
+ const ADMIN_ENDPOINT=SUPABASE_URL+"/functions/v1/security-desk-admin";
+ const authClient=window.supabase.createClient(SUPABASE_URL,PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:"klt-security-desk-auth"}});
+ const $=id=>document.getElementById(id);
+ let selectedCaseId="";
+ function message(id,text,isError=false){$(id).textContent=text;$(id).classList.toggle("error",isError);}
+ async function adminCall(payload){
+  const {data:{session}}=await authClient.auth.getSession();
+  if(!session)throw new Error("Your session has expired. Sign in again.");
+  const response=await fetch(ADMIN_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","apikey":PUBLISHABLE_KEY,"Authorization":"Bearer "+session.access_token},body:JSON.stringify(payload)});
+  const body=await response.json().catch(()=>({}));
+  if(!response.ok||!body.success)throw new Error(body.error||"The request could not be completed.");
+  return body;
+ }
+ function text(id,value){$(id).textContent=value===null||value===undefined||value===""?"—":String(value);}
+ function date(value){try{return new Date(value).toLocaleString();}catch{return "—";}}
+ async function loadCases(){
+  message("consoleMessage","Loading private case queue…");
+  try{
+   const result=await adminCall({action:"list",status:$("statusFilter").value});
+   const holder=$("caseList");holder.replaceChildren();
+   if(!result.cases.length){const e=document.createElement("div");e.className="empty";e.textContent="No reports match this filter.";holder.appendChild(e);}
+   result.cases.forEach(record=>{
+    const button=document.createElement("button");button.type="button";button.className="casebutton"+(record.id===selectedCaseId?" active":"");
+    const title=document.createElement("strong");title.textContent=record.title;
+    const meta=document.createElement("small");meta.textContent=record.reference_code+" · "+record.status.replaceAll("_"," ")+" · "+record.reported_priority;
+    const org=document.createElement("small");org.textContent=record.organisation+" · "+date(record.submitted_at);
+    button.append(title,meta,org);button.addEventListener("click",()=>loadDetail(record.id));holder.appendChild(button);
+   });
+   message("consoleMessage","Private case queue loaded. "+result.cases.length+" case(s) displayed.");
+  }catch(error){message("consoleMessage",error.message,true);}
+ }
+ async function loadDetail(id){
+  try{
+   const result=await adminCall({action:"detail",case_id:id});const c=result.case;selectedCaseId=c.id;
+   $("caseEmpty").classList.add("hide");$("caseDetail").classList.remove("hide");
+   text("caseTitle",c.title);text("caseReference",c.reference_code);text("caseReceived",date(c.submitted_at));text("caseReportedPriority",c.reported_priority);
+   text("caseOrganisation",c.organisation);text("caseContact",c.contact_name);text("caseEmail",c.contact_email);text("caseAsset",c.asset);
+   text("caseCategory",c.category);text("caseReproduction",c.reproduction_summary);text("caseEvidence",c.evidence_summary);
+   text("caseImpact",c.impact_remediation);text("caseVector",c.cvss_vector);
+   $("editStatus").value=c.status;$("editPriority").value=c.triage_priority||"not_assessed";$("internalNote").value="";
+   const history=$("caseHistory");history.replaceChildren();
+   if(!result.events.length){const p=document.createElement("p");p.className="muted";p.textContent="No history available.";history.appendChild(p);}
+   result.events.forEach(event=>{
+    const article=document.createElement("article"),heading=document.createElement("strong"),detail=document.createElement("p"),stamp=document.createElement("small");
+    heading.textContent=event.event_type.replaceAll("_"," ");
+    detail.textContent=event.note||((event.from_status||"")+" → "+(event.to_status||""));
+    stamp.textContent=(event.actor_label||"System")+" · "+date(event.created_at);
+    article.append(heading,detail,stamp);history.appendChild(article);
+   });
+   await loadCases();
+  }catch(error){message("consoleMessage",error.message,true);}
+ }
+ $("loginForm").addEventListener("submit",async event=>{
+  event.preventDefault();const button=$("loginButton");button.disabled=true;message("loginMessage","Verifying your Supabase account and developer access…");
+  try{
+   const {data,error}=await authClient.auth.signInWithPassword({email:$("loginEmail").value.trim(),password:$("loginPassword").value});
+   if(error)throw error;
+   $("signedInAs").textContent=data.user.email;$("loginPanel").classList.add("hide");$("consolePanel").classList.remove("hide");
+   await loadCases();
+  }catch(error){message("loginMessage",error.message||"Sign-in failed.",true);}
+  finally{button.disabled=false;}
+ });
+ $("signOut").addEventListener("click",async()=>{await authClient.auth.signOut();selectedCaseId="";$("consolePanel").classList.add("hide");$("loginPanel").classList.remove("hide");message("loginMessage","You have signed out.");});
+ $("refreshCases").addEventListener("click",loadCases);$("statusFilter").addEventListener("change",loadCases);
+ $("saveCase").addEventListener("click",async()=>{
+  if(!selectedCaseId)return;const button=$("saveCase");button.disabled=true;message("consoleMessage","Saving case update…");
+  try{
+   const result=await adminCall({action:"update",case_id:selectedCaseId,status:$("editStatus").value,triage_priority:$("editPriority").value,note:$("internalNote").value.trim()});
+   $("internalNote").value="";message("consoleMessage",result.message);await loadDetail(selectedCaseId);
+  }catch(error){message("consoleMessage",error.message,true);}
+  finally{button.disabled=false;}
+ });
+ authClient.auth.getSession().then(async({data})=>{
+  if(data.session){$("signedInAs").textContent=data.session.user.email;$("loginPanel").classList.add("hide");$("consolePanel").classList.remove("hide");await loadCases();}
+ });
+})();
+</script>
+</body>
+</html>
