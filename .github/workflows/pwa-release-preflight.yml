@@ -43,6 +43,7 @@ jobs:
           const repairPage = fs.readFileSync('security-repair.html','utf8');
           const repairFunction = fs.readFileSync('supabase/functions/security-repair-assist/index.ts','utf8');
           const repairWorkflow = fs.readFileSync('.github/workflows/security-code-analysis.yml','utf8');
+          const codeql = repairWorkflow;
           const repairRunbook = fs.readFileSync('supabase/SECURITY-REPAIR-WORKBENCH.md','utf8');
           const vm = require('node:vm');
           const cache = (sw.match(/const CACHE_NAME\s*=\s*['"]([^'"]+)['"]/) || [])[1];
@@ -131,7 +132,7 @@ jobs:
           if (repairScripts.some(code => /localStorage|sessionStorage|innerHTML\s*=/.test(code))) errors.push('Code repair workbench must not store source/session data manually or render untrusted results using innerHTML.');
           if (!repairFunction.includes('platform_developer_emails') || !repairFunction.includes('security_desk_consume_rate_limit') || !repairFunction.includes('GROQ_API_KEY')) errors.push('Protected code repair function is missing developer authorisation, rate limiting or server-side AI key handling.');
           if (!repairFunction.includes('hasSecret(code)') || !repairFunction.includes('max_completion_tokens:2400') || !repairFunction.includes('No code was executed')) errors.push('Code repair function is missing credential screening or explicit non-execution safeguards.');
-          if (!repairWorkflow.includes('github/codeql-action/init@v3') || !repairWorkflow.includes('github/codeql-action/analyze@v3') || !repairWorkflow.includes('javascript-typescript') || !repairWorkflow.includes('pull_request:')) errors.push('Scheduled CodeQL analysis workflow is incomplete.');
+          if (!repairWorkflow.includes('github/codeql-action/init@v4') || !repairWorkflow.includes('github/codeql-action/analyze@v4') || !repairWorkflow.includes('javascript-typescript') || !repairWorkflow.includes('pull_request:')) errors.push('Scheduled CodeQL analysis workflow is incomplete.');
           if (!repairRunbook.toLowerCase().includes('no github personal access token') || !repairRunbook.includes('five-request-per-user-per-hour') || !repairRunbook.includes('never automatically applied')) errors.push('Code repair operator runbook is missing important security boundaries.');
           const qualityCore = fs.readFileSync('scripts/klt-quality-core.mjs','utf8');
           const qualityTests = fs.readFileSync('scripts/klt-quality-core.test.mjs','utf8');
@@ -145,7 +146,7 @@ jobs:
           if (!repairPrWorkflow.includes('supabase/') || !repairPrWorkflow.includes('.github/') || !repairPrWorkflow.includes('10 files')) errors.push('Repair workflow must restrict sensitive paths and patch size.');
           if (!dependencyWorkflow.includes('actions/dependency-review-action@v5') || !dependencyWorkflow.includes('fail-on-severity: high')) errors.push('Dependency review gate is incomplete.');
           if (!dependencyBot.includes('package-ecosystem: "github-actions"')) errors.push('Dependabot GitHub Actions update configuration is missing.');
-          if (codeql.includes('github/codeql-action/init@v3') || !codeql.includes('github/codeql-action/init@v4') || !codeql.includes('node-version: 24')) errors.push('CodeQL workflow must use the current supported action and Node runtime.');
+          if (codeql.includes('github/codeql-action/init@v4') || !codeql.includes('github/codeql-action/init@v4') || !codeql.includes('node-version: 24')) errors.push('CodeQL workflow must use the current supported action and Node runtime.');
           if (!cases.includes('./security-repair.html') || !repairPage.includes('klt-prepare-repair-pr.yml')) errors.push('Developer console or repair workbench is missing the controlled repair action link.');
           if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
           console.log('Website PWA release preflight passed. Cache:',cache);
