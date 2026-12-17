@@ -1,0 +1,101 @@
+name: KLT Prepare Repair Pull Request
+on:
+  workflow_dispatch:
+    inputs:
+      base_branch:
+        description: Branch to repair from (normally main)
+        required: true
+        default: main
+        type: string
+      commit_message:
+        description: Brief description of the proposed repair
+        required: true
+        type: string
+      patch_text:
+        description: Paste the reviewed unified diff from the KLT Code Repair Workbench
+        required: true
+        type: string
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: klt-repair-pr-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  prepare-proposal:
+    name: Prepare isolated repair branch and draft pull request
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out base branch
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.base_branch }}
+          fetch-depth: 0
+      - name: Validate inputs and write patch file
+        env:
+          BASE_BRANCH: ${{ inputs.base_branch }}
+          PATCH_TEXT: ${{ inputs.patch_text }}
+          COMMIT_MESSAGE: ${{ inputs.commit_message }}
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const branch = process.env.BASE_BRANCH || '';
+          const message = process.env.COMMIT_MESSAGE || '';
+          const patch = process.env.PATCH_TEXT || '';
+          if (!/^(main|release\/[A-Za-z0-9._/-]+)$/.test(branch) || branch.includes('..')) {
+            throw new Error('Only main or release/* is an allowed base branch.');
+          }
+          if (!message.trim() || message.length > 120) throw new Error('Commit message must be 1–120 characters.');
+          if (!patch.trim() || Buffer.byteLength(patch, 'utf8') > 50000) throw new Error('Patch must be non-empty and no larger than 50 KB.');
+          if (patch.includes('\u0000')) throw new Error('Patch contains a NUL byte.');
+          fs.writeFileSync('/tmp/klt-repair.patch', patch, { mode: 0o600 });
+          NODE
+      - name: Check patch format, limits and permitted paths
+        run: |
+          git apply --check --whitespace=error /tmp/klt-repair.patch
+          git apply --numstat /tmp/klt-repair.patch > /tmp/klt-repair-numstat.txt
+          node <<'NODE'
+          const fs = require('node:fs');
+          const rows = fs.readFileSync('/tmp/klt-repair-numstat.txt', 'utf8').trim().split('\n').filter(Boolean);
+          if (!rows.length) throw new Error('Patch contains no file changes.');
+          if (rows.length > 10) throw new Error('One repair proposal may change at most 10 files.');
+          const allowed = /\.(?:html|css|js|mjs|cjs|ts|tsx|jsx|py|go|php|java|cs|rb|rs)$/i;
+          for (const row of rows) {
+            const fields = row.split('\t');
+            const file = fields.slice(2).join('\t');
+            if (!file || file.startsWith('/') || file.split('/').includes('..') ||
+                !allowed.test(file) || file.startsWith('.github/') ||
+                file.startsWith('supabase/') || file === 'service-worker.js') {
+              throw new Error('Patch contains a restricted path: ' + file);
+            }
+          }
+          NODE
+          git apply --whitespace=error /tmp/klt-repair.patch
+          git diff --check
+      - name: Run repository regression tests
+        run: |
+          if [ -f scripts/klt-quality-core.test.mjs ]; then node --test scripts/klt-quality-core.test.mjs; fi
+          if [ -f scripts/klt-static-review.mjs ]; then node scripts/klt-static-review.mjs; fi
+      - name: Commit isolated repair branch and open draft PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BASE_BRANCH: ${{ inputs.base_branch }}
+          COMMIT_MESSAGE: ${{ inputs.commit_message }}
+          RUN_ID: ${{ github.run_id }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          BRANCH="klt-repair/$RUN_ID"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git add --all
+          git commit -m "$COMMIT_MESSAGE"
+          git push origin "$BRANCH"
+          gh pr create \
+            --repo "$REPOSITORY" \
+            --base "$BASE_BRANCH" \
+            --head "$BRANCH" \
+            --draft \
+            --title "KLT repair proposal: $COMMIT_MESSAGE" \
+            --body "Automated KLT proposal. The supplied diff was format-checked, restricted to application source files and passed lightweight regression checks. This is a draft pull request only. Reproduce the defect, inspect the full diff, run application tests and review CodeQL/dependency results before approval. It is not automatically merged or deployed."

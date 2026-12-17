@@ -1,13 +1,13 @@
 {
   "platform": "koroma-leone-tech-website",
   "display_name": "Koroma Leone Tech",
-  "release_version": "2026.12.16.7",
-  "release_date": "2026-12-16",
+  "release_version": "2026.12.17.1",
+  "release_date": "2026-12-17",
   "release_channel": "main",
   "release_status": "tracked",
-  "service_worker": "koroma-leone-tech-site-v39",
+  "service_worker": "koroma-leone-tech-site-v41",
   "update_policy": "user-approved",
-  "release_notes": "Adds a developer-authenticated finding lifecycle with human verification, explicit not-a-finding decisions, recorded remediation evidence, post-remediation retest outcomes, server-enforced resolution and closure gates, private audit history and downloadable assessment reports. Public AI/offline triage output and exports are explicitly provisional. Existing offline/online Groq triage and privacy safeguards remain.",
+  "release_notes": "Adds regression-tested source inspection, a character-based HTML script tokenizer, secure same-descriptor source reads, CodeQL and dependency-review workflows, Dependabot action updates, and a guarded GitHub Actions workflow that turns reviewed unified diffs into isolated draft repair pull requests. Repairs are never automatically merged or deployed.",
   "known_good_branch": "known-good/pre-release-2026-12-15",
   "known_good_commit": "391a33c8c4aec8bfbd31a48cb54dd16d0f6ca769",
   "entry_points": [
@@ -34,6 +34,10 @@
     {
       "name": "Security Desk offline and online AI code/log triage",
       "path": "/security-desk.html#workbench"
+    },
+    {
+      "name": "Private Intelligent Code Repair Workbench",
+      "path": "/security-repair.html"
     }
   ],
   "verification": {
