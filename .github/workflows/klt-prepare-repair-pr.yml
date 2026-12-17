@@ -19,7 +19,7 @@ permissions:
   contents: write
   pull-requests: write
 concurrency:
-  group: klt-repair-pr-${{ github.ref }
+  group: klt-repair-pr-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   prepare-proposal:
@@ -29,13 +29,13 @@ jobs:
       - name: Check out base branch
         uses: actions/checkout@v7
         with:
-          ref: ${{ inputs.base_branch }
+          ref: ${{ inputs.base_branch }}
           fetch-depth: 0
       - name: Validate inputs and write patch file
         env:
-          BASE_BRANCH: ${{ inputs.base_branch }
-          PATCH_TEXT: ${{ inputs.patch_text }
-          COMMIT_MESSAGE: ${{ inputs.commit_message }
+          BASE_BRANCH: ${{ inputs.base_branch }}
+          PATCH_TEXT: ${{ inputs.patch_text }}
+          COMMIT_MESSAGE: ${{ inputs.commit_message }}
         run: |
           node <<'NODE'
           const fs = require('node:fs');
@@ -78,11 +78,11 @@ jobs:
           if [ -f scripts/klt-static-review.mjs ]; then node scripts/klt-static-review.mjs; fi
       - name: Commit isolated repair branch and open draft PR
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }
-          BASE_BRANCH: ${{ inputs.base_branch }
-          COMMIT_MESSAGE: ${{ inputs.commit_message }
-          RUN_ID: ${{ github.run_id }
-          REPOSITORY: ${{ github.repository }
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BASE_BRANCH: ${{ inputs.base_branch }}
+          COMMIT_MESSAGE: ${{ inputs.commit_message }}
+          RUN_ID: ${{ github.run_id }}
+          REPOSITORY: ${{ github.repository }}
         run: |
           set -euo pipefail
           BRANCH="klt-repair/$RUN_ID"
