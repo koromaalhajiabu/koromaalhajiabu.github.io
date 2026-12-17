@@ -1,6 +1,10 @@
 # KLT Autonomous Software Quality & Safe Repair Pipeline
 
 ## Included controls
+
+- No GitHub personal access token is embedded in the website or browser.
+- The protected AI repair endpoint requires developer allowlist verification and enforces a five-request-per-user-per-hour limit.
+- Proposed patches are never automatically applied, committed, merged or deployed.
 - CodeQL advanced security analysis for JavaScript and TypeScript.
 - Lightweight tracked-source review, credential-pattern checks and heuristic warnings.
 - Regression tests for the HTML script tokenizer, source-pattern checks and safe file reads.
