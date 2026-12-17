@@ -815,7 +815,7 @@ $("enquiryForm").addEventListener("submit",async event=>{
 
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./service-worker.js?v=40",{updateViaCache:"none"})
+      navigator.serviceWorker.register("./service-worker.js?v=41",{updateViaCache:"none"})
         .then(registration => registration.update())
         .catch(error => {
           console.warn("Koroma Leone Tech service worker registration failed:", error);
