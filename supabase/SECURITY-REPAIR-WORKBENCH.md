@@ -23,6 +23,10 @@
 7. Review the diff, reproduce the original issue, run the full application test suite and examine CodeQL/dependency results.
 8. Mark the PR ready only after human review. Merge and deploy remain separate actions.
 
+## First-use repository setting
+
+For the workflow to create a draft pull request, open repository Settings > Actions > General and enable the option allowing GitHub Actions to create and approve pull requests. A PR created using GITHUB_TOKEN may place its pull-request workflows in an approval-required state; a repository writer must approve those runs before checks begin.
+
 ## Boundaries and limitations
 - GitHub Actions uses its run-scoped GITHUB_TOKEN. No personal access token is embedded in the website.
 - The patch workflow cannot modify .github/, supabase/ or service-worker.js. These areas need separate, explicitly reviewed maintenance.
