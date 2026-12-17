@@ -15,11 +15,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
+          package-manager-cache: false
       - name: Validate website PWA and release metadata
         run: |
           node <<'NODE'
@@ -69,8 +70,8 @@ jobs:
           if (!sw.includes('"/security-cases.html"')) errors.push('Service worker does not cache the private case console shell.');
           if (!sw.includes('"/security-track.html"')) errors.push('Service worker does not cache the reporter tracking page.');
           if (!sw.includes('"/security-repair.html"')) errors.push('Service worker does not cache the private code repair workbench shell.');
-          if (release.release_version !== '2026.12.16.8' || release.service_worker !== 'koroma-leone-tech-site-v40') errors.push('Release metadata does not describe the intelligent code repair release.');
-          if (!index.includes('service-worker.js?v=40') || !update.includes('service-worker.js?v=40')) errors.push('Website worker registrations do not match cache version v40.');
+          if (release.release_version !== '2026.12.17.1' || release.service_worker !== 'koroma-leone-tech-site-v41') errors.push('Release metadata does not describe the intelligent code repair release.');
+          if (!index.includes('service-worker.js?v=41') || !update.includes('service-worker.js?v=40')) errors.push('Website worker registrations do not match cache version v41.');
           if (!security.includes('site-update.js?v=5')) errors.push('Security Desk does not load the site update coordinator.');
           if (!security.includes('https://www.first.org/cvss/calculator/v4-0')) errors.push('Security Desk is missing the official FIRST CVSS v4.0 calculator link.');
           const inlineScripts = [...security.matchAll(/<script>([\s\S]*?)<\/script>/gi)].map(match => match[1]).filter(code => code.trim());
@@ -132,6 +133,20 @@ jobs:
           if (!repairFunction.includes('hasSecret(code)') || !repairFunction.includes('max_completion_tokens:2400') || !repairFunction.includes('No code was executed')) errors.push('Code repair function is missing credential screening or explicit non-execution safeguards.');
           if (!repairWorkflow.includes('github/codeql-action/init@v3') || !repairWorkflow.includes('github/codeql-action/analyze@v3') || !repairWorkflow.includes('javascript-typescript') || !repairWorkflow.includes('pull_request:')) errors.push('Scheduled CodeQL analysis workflow is incomplete.');
           if (!repairRunbook.toLowerCase().includes('no github personal access token') || !repairRunbook.includes('five-request-per-user-per-hour') || !repairRunbook.includes('never automatically applied')) errors.push('Code repair operator runbook is missing important security boundaries.');
+          const qualityCore = fs.readFileSync('scripts/klt-quality-core.mjs','utf8');
+          const qualityTests = fs.readFileSync('scripts/klt-quality-core.test.mjs','utf8');
+          const repairPrWorkflow = fs.readFileSync('.github/workflows/klt-prepare-repair-pr.yml','utf8');
+          const dependencyWorkflow = fs.readFileSync('.github/workflows/dependency-review.yml','utf8');
+          const dependencyBot = fs.readFileSync('.github/dependabot.yml','utf8');
+          if (!fs.existsSync('scripts/klt-quality-core.mjs') || !fs.existsSync('scripts/klt-quality-core.test.mjs')) errors.push('KLT source quality core or regression tests are missing.');
+          if (!qualityCore.includes('extractInlineScriptBlocks') || !qualityCore.includes('O_NOFOLLOW') || !qualityCore.includes('fstatSync')) errors.push('KLT source checks must use a tokenizer and same-descriptor safe file reads.');
+          if (!qualityTests.includes('ignored attributes') || !qualityTests.includes('escaped')) errors.push('KLT source quality regression tests are incomplete.');
+          if (!repairPrWorkflow.includes('workflow_dispatch:') || !repairPrWorkflow.includes('git apply --check') || !repairPrWorkflow.includes('--draft') || !repairPrWorkflow.includes('GITHUB_TOKEN')) errors.push('Guarded repair-to-draft-PR workflow is incomplete.');
+          if (!repairPrWorkflow.includes('supabase/') || !repairPrWorkflow.includes('.github/') || !repairPrWorkflow.includes('10 files')) errors.push('Repair workflow must restrict sensitive paths and patch size.');
+          if (!dependencyWorkflow.includes('actions/dependency-review-action@v5') || !dependencyWorkflow.includes('fail-on-severity: high')) errors.push('Dependency review gate is incomplete.');
+          if (!dependencyBot.includes('package-ecosystem: "github-actions"')) errors.push('Dependabot GitHub Actions update configuration is missing.');
+          if (codeql.includes('github/codeql-action/init@v3') || !codeql.includes('github/codeql-action/init@v4') || !codeql.includes('node-version: 24')) errors.push('CodeQL workflow must use the current supported action and Node runtime.');
+          if (!cases.includes('./security-repair.html') || !repairPage.includes('klt-prepare-repair-pr.yml')) errors.push('Developer console or repair workbench is missing the controlled repair action link.');
           if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
           console.log('Website PWA release preflight passed. Cache:',cache);
           NODE
