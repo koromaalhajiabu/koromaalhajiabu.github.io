@@ -10,7 +10,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/dependency-review-action@v5
+      - name: Run dependency review when a package manifest exists
+        if: hashFiles('**/package.json', '**/package-lock.json', '**/requirements.txt', '**/Cargo.toml', '**/go.mod', '**/pom.xml', '**/Gemfile.lock') != ''
+        uses: actions/dependency-review-action@v5
         with:
           fail-on-severity: high
           comment-summary-in-pr: always
