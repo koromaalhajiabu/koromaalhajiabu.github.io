@@ -1,6 +1,5 @@
 #!/usr/bin/env node
 import fs from "node:fs";
-import path from "node:path";
 import { execFileSync } from "node:child_process";
 import vm from "node:vm";
 
@@ -18,15 +17,29 @@ const secretPatterns = [
 ];
 
 for (const file of sourceFiles) {
-  let stat;
-  try { stat = fs.statSync(file); } catch { continue; }
-  if (!stat.isFile() || stat.size > 700000) continue;
-  const content = fs.readFileSync(file, "utf8");
+  let fd;
+  let source;
+  try {
+    fd = fs.openSync(file, "r");
+    const stat = fs.fstatSync(fd);
+    if (!stat.isFile() || stat.size > 700000) {
+      fs.closeSync(fd);
+      continue;
+    }
+    source = fs.readFileSync(fd, "utf8");
+    fs.closeSync(fd);
+  } catch {
+    if (fd !== undefined) {
+      try { fs.closeSync(fd); } catch {}
+    }
+    continue;
+  }
+  const content = source;
   if (secretPatterns.some(pattern => pattern.test(content))) {
     warnings.push(file + ": possible hard-coded credential pattern; inspect manually.");
   }
   if (file === "security-repair.html") {
-    const blocks = [...content.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+    const blocks = [...content.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)];
     for (const block of blocks) {
       const attrs = block[1] || "";
       const code = block[2] || "";
