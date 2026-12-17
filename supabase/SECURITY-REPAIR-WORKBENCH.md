@@ -1,36 +1,30 @@
-# KLT Intelligent Code Repair Workbench
+# KLT Autonomous Software Quality & Safe Repair Pipeline
 
-## Current release capabilities
+## Included controls
+- CodeQL advanced security analysis for JavaScript and TypeScript.
+- Lightweight tracked-source review, credential-pattern checks and heuristic warnings.
+- Regression tests for the HTML script tokenizer, source-pattern checks and safe file reads.
+- Dependency Review for changed dependency manifests in pull requests.
+- Dependabot update proposals for GitHub Actions and npm manifests.
+- Manual patch intake that validates unified diffs, restricts changed paths, runs regression tests, commits to a dedicated branch and creates a draft pull request.
+- No automatic merge or deployment.
 
-- Developer-only workbench using the existing KLT Supabase authentication session and developer allowlist.
-- Public GitHub repository metadata and recursive tree inspection.
-- Individual source-file selection with a 150 KB download cap; files are not automatically bulk-downloaded.
-- Local heuristic checks for selected JavaScript and web security patterns.
-- Optional Groq-assisted review of one redacted code excerpt, capped at 6,000 characters.
-- AI-generated unified-diff proposal and Markdown report export.
-- GitHub CodeQL workflow for JavaScript/TypeScript on push to main, pull requests, manual runs and weekly schedule.
+## Repair proposal procedure
+1. Inspect a repository file using the private KLT Code Repair Workbench.
+2. Review the finding and proposed diff. AI output is a hypothesis, not proof.
+3. Open the GitHub Actions workflow named KLT Prepare Repair Pull Request.
+4. Select the base branch, provide a concise commit message and paste the reviewed unified diff into the patch input.
+5. The workflow validates the patch, limits it to 10 application-source files and rejects workflow, Supabase and service-worker changes.
+6. It applies the patch on a new klt-repair branch, runs regression checks, commits and opens a draft pull request.
+7. Review the diff, reproduce the original issue, run the full application test suite and examine CodeQL/dependency results.
+8. Mark the PR ready only after human review. Merge and deploy remain separate actions.
 
-## Security controls
-
-- No GitHub personal access token or write credential is embedded in GitHub Pages.
-- The repair Edge Function validates the Supabase user and the private platform_developer_emails allowlist.
-- The repair Edge Function has a five-request-per-user-per-hour limit via the existing private rate-limit RPC.
-- Credential-like strings are rejected server-side before forwarding the sample to Groq.
-- Source text is treated as untrusted data, not instructions.
-- Source samples are not written to the KLT case database by this function.
-- Proposed patches are never automatically applied, committed, merged or deployed.
-
-## Supabase configuration
-
-The function uses the existing private GROQ_API_KEY secret (or the legacy AI_API_KEY), along with the standard Supabase URL, publishable key and secret key environment values. Do not put credentials in GitHub Pages, the repository, browser storage or chat.
-
-If online review reports that Groq is not configured, add GROQ_API_KEY in Supabase Dashboard > Edge Functions > Secrets. The offline browser checks and GitHub CodeQL workflow are separate from Groq.
-
-## Limits and safe procedure
-
-- Repository browsing in the page is for public GitHub repositories only. Private repository access requires a GitHub App/OAuth integration with server-side credentials, which is not part of this release.
-- Browser checks are heuristic. They may produce false positives and miss defects.
-- AI sees only the supplied excerpt. It cannot inspect unseen files, execute source code, run tests or verify a patch.
-- CodeQL results are published to GitHub code scanning only after a successful workflow run. CodeQL is not an auto-repair engine.
-- Branch creation, patch application, pull-request creation, merge and deployment remain explicit developer actions.
-- Before a patch is merged: apply it on a separate branch, run the repository's tests, inspect the diff, resolve required code scanning alerts, then require human review.
+## Boundaries and limitations
+- GitHub Actions uses its run-scoped GITHUB_TOKEN. No personal access token is embedded in the website.
+- The patch workflow cannot modify .github/, supabase/ or service-worker.js. These areas need separate, explicitly reviewed maintenance.
+- Only main or a release/* base branch is accepted.
+- AI does not execute code, run tests or validate its own patch.
+- Local pattern checks can produce false positives and miss defects.
+- CodeQL and dependency checks run in CI; the workbench is not continuous runtime monitoring.
+- Dependency Review evaluates dependency changes visible in pull requests. Dependabot can only update declared manifests.
+- Repair proposals are never automatically merged or deployed.
