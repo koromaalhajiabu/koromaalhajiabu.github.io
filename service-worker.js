@@ -19,7 +19,8 @@ self.addEventListener("install", event => {
       const response = await fetch(path, { cache: "reload" });
       if (response.ok) await cache.put(path, response);
     }));
-    // New versions remain waiting until the user chooses to apply them.
+    // Activate the fully precached website release automatically.
+    self.skipWaiting();
   })());
 });
 self.addEventListener("message", event => {
