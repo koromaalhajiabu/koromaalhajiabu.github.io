@@ -1,0 +1,54 @@
+/* Revenue and local checkout section — Koroma Leone Tech */
+.revenue-section{
+  padding:84px 0;
+  background:linear-gradient(180deg,#0b1e2d 0%,#0d2435 100%);
+  border-top:1px solid rgba(197,220,235,.09);
+  border-bottom:1px solid rgba(197,220,235,.09);
+}
+.revenue-section .section-heading{max-width:780px;margin:0 auto 34px}
+.revenue-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.revenue-card{
+  min-width:0;padding:25px 23px 23px;border:1px solid rgba(191,215,230,.16);
+  border-radius:20px;background:linear-gradient(155deg,rgba(20,48,68,.98),rgba(12,31,47,.98));
+  box-shadow:0 18px 45px rgba(0,0,0,.14);display:flex;flex-direction:column;
+}
+.revenue-card.revenue-featured{border-color:rgba(48,197,139,.48);box-shadow:0 18px 48px rgba(0,0,0,.18),inset 0 1px rgba(48,197,139,.1)}
+.revenue-kicker{display:block;color:#75d8b2;font-size:.69rem;font-weight:850;letter-spacing:.105em;text-transform:uppercase;margin-bottom:13px}
+.revenue-card h3{font-size:1.35rem;line-height:1.25;margin:0 0 11px;color:#f5f9fb}
+.revenue-card>p{color:#b9cbd6;font-size:.91rem;margin:0 0 17px}
+.revenue-price-list{border-top:1px solid rgba(197,220,235,.13);margin:3px 0 15px}
+.revenue-price-list>div{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:11px 0;border-bottom:1px solid rgba(197,220,235,.12)}
+.revenue-price-list span{color:#c0d0d9;font-size:.84rem}
+.revenue-price-list strong{color:#fff;text-align:right;font-size:.92rem;line-height:1.35}
+.revenue-price-list small{display:block;color:#a9c0cc;font-size:.75rem;font-weight:650;margin-top:2px}
+.revenue-note{font-size:.79rem!important;line-height:1.55;color:#9fb4c1!important;margin-top:auto!important;padding-top:6px}
+.revenue-card .btn{width:100%;justify-content:center;margin-top:16px}
+.revenue-card .revenue-text-link{display:inline-flex;align-items:center;gap:7px;margin-top:auto;padding-top:17px;color:#8fe4c1;font-weight:800;text-decoration:none}
+.revenue-card .revenue-text-link:hover{text-decoration:underline}
+.revenue-payment{
+  display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:26px;
+  margin-top:22px;padding:27px;border:1px solid rgba(197,220,235,.16);border-radius:19px;
+  background:rgba(7,23,36,.76);
+}
+.revenue-payment h3{margin:0 0 10px;font-size:1.18rem;color:#f5f9fb}
+.revenue-payment p{margin:0 0 12px;color:#b9cbd6;font-size:.88rem}
+.revenue-payment ol{margin:0;padding-left:20px;color:#c4d3dc;font-size:.86rem}
+.revenue-payment li{padding:0 0 9px 4px}
+.revenue-payment strong{color:#eff8f4}
+.revenue-payment-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}
+.revenue-payment-actions .btn{justify-content:center}
+.revenue-payment-warning{
+  padding:13px 15px;border-left:3px solid #e5b85d;border-radius:8px;
+  background:rgba(229,184,93,.08);color:#f0d8a6!important;font-size:.8rem!important;
+}
+.revenue-payment-footnote{margin:16px 0 0!important;text-align:center;color:#9db2bf!important;font-size:.78rem!important}
+@media(max-width:980px){.revenue-grid{grid-template-columns:1fr 1fr}.revenue-card:last-child{grid-column:1/-1}}
+@media(max-width:680px){
+  .revenue-section{padding:65px 0}
+  .revenue-grid{grid-template-columns:1fr}
+  .revenue-card:last-child{grid-column:auto}
+  .revenue-card{padding:22px 19px}
+  .revenue-payment{grid-template-columns:1fr;padding:21px 18px;gap:14px}
+  .revenue-payment-actions{flex-direction:column}
+  .revenue-payment-actions .btn{width:100%}
+}
