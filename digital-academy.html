@@ -131,7 +131,7 @@ footer{padding:27px 0;background:#06121e;border-top:1px solid var(--line)}.foote
 const SUPABASE_URL="https://nclncqlgnxnijlumznnt.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iPIsAysPnlvPCAoqntoNRg_dKcSZxKX";
 const BUSINESS_ID="50b69fb6-688c-4f28-8755-12cb5c34dc77";
-const academy=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+let academy=null;try{if(window.supabase&&typeof window.supabase.createClient==="function"){academy=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true}});}}catch(e){console.error("Supabase client could not be created:",e);}
 const $=id=>document.getElementById(id);
 const state={user:null,courses:[],enrollments:[],selectedLevel:"all",activeCourse:null,lessons:[],resources:[],assignments:[],quizzes:[],sessions:[],progress:[],submissions:[],certificates:[],activeQuiz:null,quizTimer:null};
 function esc(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
@@ -141,6 +141,7 @@ function priceText(c){const cur=c.currency==="USD"?"US$":"SLE ";return c.price==
 function safeUrl(raw){try{const u=new URL(raw);return ["https:","http:"].includes(u.protocol)?u.href:null;}catch{return null;}}
 function setMessage(nodeId,msg,kind){status($(nodeId),msg,kind);}
 async function loadCourses(){
+ if(!academy){$("courseGrid").innerHTML='<div class="empty">The course catalogue is temporarily unavailable. Please check your connection and try again.</div>';return;}
  const {data,error}=await academy.from("academy_courses").select("id,title,slug,category,study_level,delivery_mode,description,learning_outcomes,duration_weeks,price,currency,is_featured,status").eq("business_id",BUSINESS_ID).eq("status","published").order("is_featured",{ascending:false}).order("title");
  if(error){$("courseGrid").innerHTML='<div class="empty">The course catalogue could not be loaded. Refresh the page or contact support.</div>';console.error(error);return;}
  state.courses=data||[];$("statCourses").textContent=String(state.courses.length);renderCourses();
@@ -152,6 +153,7 @@ function renderCourses(){
  $("courseGrid").innerHTML=filtered.map(c=>'<article class="course"><div class="course-top"><span class="tag">'+esc(levelName(c.study_level))+'</span>'+(c.is_featured?'<span class="tag goldtag">Featured</span>':'')+'</div><h3>'+esc(c.title)+'</h3><p>'+esc(c.description)+'</p><ul><li>'+esc(c.category)+'</li><li>'+Number(c.duration_weeks)+' weeks · '+esc(c.delivery_mode.replace("_"," "))+'</li><li>'+esc(c.learning_outcomes)+'</li></ul><div class="course-meta"><span>Course fee: <b>'+esc(priceText(c))+'</b></span></div><div class="course-actions"><button class="btn primary" data-enroll="'+esc(c.id)+'" type="button">Request enrolment</button><button class="btn outline" data-detail="'+esc(c.id)+'" type="button">Course overview</button></div></article>').join("");
 }
 async function loadSession(){
+ if(!academy){state.user=null;$("signedInBar").classList.add("hidden");$("authForms").classList.remove("hidden");$("myLearningGate").classList.remove("hidden");$("studentDashboard").classList.add("hidden");return;}
  const {data,error}=await academy.auth.getSession();if(error)console.error(error);
  state.user=data?.session?.user||null;
  $("signedInBar").classList.toggle("hidden",!state.user);
@@ -188,7 +190,7 @@ $("resetPasswordBtn").addEventListener("click",async()=>{
  catch(err){status($("signInStatus"),err.message||"Password reset could not be requested.","err");}
 });
 $("signOutBtn").addEventListener("click",async()=>{await academy.auth.signOut();state.user=null;state.enrollments=[];state.activeCourse=null;await loadSession();});
-academy.auth.onAuthStateChange((_event,session)=>{const next=session?.user||null;if(next?.id!==state.user?.id){state.user=next;setTimeout(()=>loadSession(),0);}});
+academy?.auth?.onAuthStateChange((_event,session)=>{const next=session?.user||null;if(next?.id!==state.user?.id){state.user=next;setTimeout(()=>loadSession(),0);}});
 $("courseSearch").addEventListener("input",renderCourses);
 $("courseFilters").addEventListener("click",e=>{const b=e.target.closest("button[data-level]");if(!b)return;state.selectedLevel=b.dataset.level;document.querySelectorAll(".filter").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));renderCourses();});
 $("courseGrid").addEventListener("click",e=>{

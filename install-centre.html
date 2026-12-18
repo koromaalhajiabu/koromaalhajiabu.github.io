@@ -273,17 +273,21 @@ h1{font-size:clamp(2.2rem,5.8vw,4.5rem);line-height:1.04;letter-spacing:-.055em;
   }catch(error){
    failed=true;checks.push(["Service worker file",error.message||"Unavailable","fail"]);
   }
-  try{
-   const release=await fetchJson(app.release);
-   const versionMatches=!!workerVersion&&release.service_worker===workerVersion;
-   if(versionMatches){
-    checks.push(["Release / update version",(release.release_version||"Release tracked")+" · worker matches","pass"]);
-   }else{
-    warning=true;
-    checks.push(["Release / update version",(release.release_version||"Release missing")+" · expected "+(release.service_worker||"unknown")+", found "+(workerVersion||"unknown"),"warn"]);
+  if(!app.release){
+   checks.push(["Release / update version","Not published for this platform","pass"]);
+  }else{
+   try{
+    const release=await fetchJson(app.release);
+    const versionMatches=!!workerVersion&&release.service_worker===workerVersion;
+    if(versionMatches){
+     checks.push(["Release / update version",(release.release_version||"Release tracked")+" · worker matches","pass"]);
+    }else{
+     warning=true;
+     checks.push(["Release / update version",(release.release_version||"Release missing")+" · expected "+(release.service_worker||"unknown")+", found "+(workerVersion||"unknown"),"warn"]);
+    }
+   }catch(error){
+    failed=true;checks.push(["Release / update version",error.message||"Release record unavailable","fail"]);
    }
-  }catch(error){
-   failed=true;checks.push(["Release / update version",error.message||"Release record unavailable","fail"]);
   }
   try{
    if("serviceWorker"in navigator){

@@ -90,7 +90,7 @@ supabase db dump --remote=nclncqlgnxnijlumznnt --role-only -f backups/roles.sql<
  const SUPABASE_URL="https://nclncqlgnxnijlumznnt.supabase.co";
  const PUBLISHABLE_KEY="sb_publishable_iPIsAysPnlvPCAoqntoNRg_dKcSZxKX";
  const ADMIN_ENDPOINT=SUPABASE_URL+"/functions/v1/security-desk-admin";
- const authClient=window.supabase.createClient(SUPABASE_URL,PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:"klt-security-desk-auth"}});
+ let authClient=null;try{if(window.supabase&&typeof window.supabase.createClient==="function"){authClient=window.supabase.createClient(SUPABASE_URL,PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:"klt-security-desk-auth"}});}}catch(e){console.error("Supabase client could not be created:",e);}
  const $=id=>document.getElementById(id);
  let selectedCaseId="";
  let selectedCaseRecord=null;
@@ -332,9 +332,10 @@ $("loginForm").addEventListener("submit",async event=>{
   }catch(error){message("consoleMessage",error.message,true);}
   finally{button.disabled=false;}
  });
- authClient.auth.getSession().then(async({data})=>{
+ if(!authClient){message("loginMessage","This console is temporarily unavailable. Please check your connection and try again.",true);}
+ else{authClient.auth.getSession().then(async({data})=>{
   if(data.session){$("signedInAs").textContent=data.session.user.email;$("loginPanel").classList.add("hide");$("consolePanel").classList.remove("hide");await loadCases();}
- });
+ });}
 })();
 </script>
 </body>

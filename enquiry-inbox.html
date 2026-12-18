@@ -29,13 +29,14 @@
 const URL='https://nclncqlgnxnijlumznnt.supabase.co';
 const KEY='sb_publishable_iPIsAysPnlvPCAoqntoNRg_dKcSZxKX';
 const $=id=>document.getElementById(id);
-const client=window.supabase.createClient(URL,KEY);
+let client=null;try{if(window.supabase&&typeof window.supabase.createClient==="function"){client=window.supabase.createClient(URL,KEY);}}catch(e){console.error("Supabase client could not be created:",e);}
 let rows=[];
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const say=(id,msg,type='')=>{const el=$(id);el.textContent=msg;el.className='status '+type};
 function showApp(){ $('loginPanel').classList.add('hidden');$('appPanel').classList.remove('hidden');$('signOut').classList.remove('hidden');}
 function showLogin(){ $('loginPanel').classList.remove('hidden');$('appPanel').classList.add('hidden');$('signOut').classList.add('hidden');}
 async function verifyDeveloper(){
+ if(!client){showLogin();say('loginStatus','The developer inbox is temporarily unavailable. Please check your connection and try again.','err');return false;}
  const {data:{session},error}=await client.auth.getSession();
  if(error||!session){showLogin();return false;}
  const {data,error:roleError}=await client.rpc('is_platform_developer');
@@ -75,7 +76,7 @@ $('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginBt
 $('signOut').addEventListener('click',async()=>{await client.auth.signOut();rows=[];showLogin();say('loginStatus','You have signed out.');});
 $('refresh').addEventListener('click',loadRows);$('search').addEventListener('input',render);$('filter').addEventListener('change',render);$('export').addEventListener('click',csv);
 $('items').addEventListener('click',e=>{const b=e.target.closest('.saveRow');if(b)saveRow(b);});
-client.auth.onAuthStateChange((_event,session)=>{if(!session)showLogin();});
+client?.auth?.onAuthStateChange((_event,session)=>{if(!session)showLogin();});
 verifyDeveloper().catch(e=>{showLogin();say('loginStatus','Could not verify access: '+e.message,'err');});
 })();
 </script></body></html>

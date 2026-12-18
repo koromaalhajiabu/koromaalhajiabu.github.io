@@ -35,10 +35,11 @@
 "use strict";
 (function(){
 const URL="https://nclncqlgnxnijlumznnt.supabase.co",KEY="sb_publishable_iPIsAysPnlvPCAoqntoNRg_dKcSZxKX",ADMIN=URL+"/functions/v1/security-desk-admin",REPAIR=URL+"/functions/v1/security-repair-assist";
-const auth=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:"klt-security-desk-auth"}});
+let auth=null;try{if(window.supabase&&typeof window.supabase.createClient==="function"){auth=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:"klt-security-desk-auth"}});}}catch(e){console.error("Supabase client could not be created:",e);}
 const $=id=>document.getElementById(id);let session=null,repo=null,filePath="",ai=null;
 function say(id,msg,bad){$(id).textContent=msg;$(id).classList.toggle("bad",!!bad);}
 async function gate(){
+if(!auth){say("authState","This workbench is temporarily unavailable. Please check your connection and try again.",true);return false;}
 const got=await auth.auth.getSession();session=got.data.session;if(!session){say("authState","Sign in with your developer account to continue.");return false;}
 const res=await fetch(ADMIN,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY,"Authorization":"Bearer "+session.access_token},body:JSON.stringify({action:"list",status:"all"})});const data=await res.json().catch(()=>({}));
 if(!res.ok||!data.success){await auth.auth.signOut();session=null;say("authState",data.error||"Developer authorisation failed.",true);return false;}
