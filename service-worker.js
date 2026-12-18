@@ -19,8 +19,7 @@ self.addEventListener("install", event => {
       const response = await fetch(path, { cache: "reload" });
       if (response.ok) await cache.put(path, response);
     }));
-    // Activate the fully precached website release automatically.
-    self.skipWaiting();
+    // site-update.js automatically sends KLT_SKIP_WAITING after this full asset cache pass completes.
   })());
 });
 self.addEventListener("message", event => {
