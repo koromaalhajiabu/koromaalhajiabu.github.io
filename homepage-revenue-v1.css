@@ -52,3 +52,20 @@
   .revenue-payment-actions{flex-direction:column}
   .revenue-payment-actions .btn{width:100%}
 }
+.klt-payment-destination{
+  display:flex;flex-direction:column;gap:5px;
+  margin:14px 0 16px;padding:17px 18px;
+  border:1px solid rgba(48,197,139,.42);border-radius:14px;
+  background:linear-gradient(135deg,rgba(48,197,139,.12),rgba(7,23,36,.82));
+}
+.klt-payment-destination>span{
+  color:#b8d1dc;font-size:.72rem;font-weight:800;
+  letter-spacing:.08em;text-transform:uppercase;
+}
+.klt-payment-destination strong{
+  font-size:clamp(1.45rem,4vw,1.9rem);line-height:1.2;
+  font-weight:900;letter-spacing:.015em;color:#fff;
+}
+.klt-payment-destination strong a{color:inherit;text-decoration:none}
+.klt-payment-destination strong a:hover{text-decoration:underline}
+.klt-payment-destination small{color:#a8d8c3;font-size:.79rem;font-weight:700}
