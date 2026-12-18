@@ -1,13 +1,13 @@
 {
   "platform": "koroma-leone-tech-website",
   "display_name": "Koroma Leone Tech",
-  "release_version": "2026.12.17.1",
-  "release_date": "2026-12-17",
+  "release_version": "2026.12.18.1",
+  "release_date": "2026-12-18",
   "release_channel": "main",
   "release_status": "tracked",
-  "service_worker": "koroma-leone-tech-site-v41",
+  "service_worker": "koroma-leone-tech-site-v42",
   "update_policy": "user-approved",
-  "release_notes": "Adds regression-tested source inspection, a character-based HTML script tokenizer, secure same-descriptor source reads, CodeQL and dependency-review workflows, Dependabot action updates, and a guarded GitHub Actions workflow that turns reviewed unified diffs into isolated draft repair pull requests. Repairs are never automatically merged or deployed.",
+  "release_notes": "Adds three clear paid offers, SME Business OS founding-customer pricing, live Digital Academy course-fee routing, Security Desk service starting prices, verified Orange Money/Afrimoney manual payment instructions, and a PWA cache refresh. Payments and activation remain manually verified; no automatic wallet debit or payment confirmation is claimed.",
   "known_good_branch": "known-good/pre-release-2026-12-15",
   "known_good_commit": "391a33c8c4aec8bfbd31a48cb54dd16d0f6ca769",
   "entry_points": [
