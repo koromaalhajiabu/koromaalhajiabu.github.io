@@ -5,6 +5,11 @@
 <meta name="robots" content="index,follow"><link rel="canonical" href="https://koromaalhajiabu.github.io/slfa-league-app.html">
 <meta property="og:title" content="SLFA League App | Koroma Leone Tech"><meta property="og:description" content="Review the SLFA League App project by Koroma Leone Tech, a football league information and competition operations platform.">
 <title>SLFA League App | Koroma Leone Tech</title><link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="manifest" href="./site.webmanifest">
+<link rel="apple-touch-icon" sizes="192x192" href="./pwa-icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Koroma Leone Tech">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -75,4 +80,5 @@ const menu=document.getElementById("menu"),nav=document.getElementById("navLinks
 menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));menu.textContent=open?"Close ✕":"Menu ☰";});
 nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false");menu.textContent="Menu ☰";}));
 </script>
+<script src="./site-update.js?v=5" defer></script>
 </body></html>

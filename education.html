@@ -14,6 +14,11 @@
 <meta property="og:image" content="https://koromaalhajiabu.github.io/koroma-leone-tech-crest.svg">
 <title>Education Hub | Koroma Leone Tech</title>
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="manifest" href="./site.webmanifest">
+<link rel="apple-touch-icon" sizes="192x192" href="./pwa-icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Koroma Leone Tech">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -277,5 +282,6 @@ menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.
 nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false");menu.textContent="Menu ☰";}));
 document.getElementById("year").textContent=new Date().getFullYear();
 </script>
+<script src="./site-update.js?v=5" defer></script>
 </body>
 </html>
