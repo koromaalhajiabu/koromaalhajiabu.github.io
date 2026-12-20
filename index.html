@@ -6,7 +6,7 @@
 <link rel="preload" href="./homepage-full-style-performance-v2.css?v=2" as="style">
 <link rel="stylesheet" href="./homepage-full-style-performance-v2.css?v=2">
 <link rel="stylesheet" href="./homepage-conversion-v1.css?v=1">
-<link rel="stylesheet" href="./homepage-revenue-v1.css?v=1">
+<link rel="stylesheet" href="./homepage-revenue-v1.css?v=2">
 <link rel="sitemap" type="application/xml" href="./sitemap.xml">
 <link rel="dns-prefetch" href="//cdn.jsdelivr.net">
 <meta name="google-site-verification" content="g8qGfuk6vjEhtyRSoRw7_CvNdFmTMpnYaygWC8hrwLQ" />
@@ -320,31 +320,37 @@
    </article>
   </div>
 
-  <div class="revenue-payment" id="local-payments">
-   <div>
-    <span class="revenue-kicker">Local payment options</span>
-    <h3>Pay Koroma Leone Tech by mobile money</h3>
-    <p>Pay for an approved product, course or service using the mobile-money wallet on which this receiving number is active.</p>
-    <div class="klt-payment-destination">
-     <span>Mobile-money payment number</span>
+  <div class="revenue-payment" id="local-payments" aria-labelledby="local-payment-title">
+   <div class="local-payment-method">
+    <span class="revenue-kicker">Local payment · Sierra Leone</span>
+    <h3 id="local-payment-title">Pay using Orange Money</h3>
+    <p>Orange Money is the mobile-money network currently configured for this Koroma Leone Tech payment number.</p>
+    <div class="klt-payment-destination" aria-label="Orange Money payment destination">
+     <span>Payment network · Orange Money</span>
      <strong><a href="tel:+23275075818">+232 75 075 818</a></strong>
-     <small>Koroma Leone Tech · Freetown, Sierra Leone</small>
+     <small>Recipient name: Koroma Leone Tech</small>
+     <small>Freetown, Sierra Leone</small>
     </div>
-    <p>Orange Money and Afrimoney customers should select the provider supported by the receiving wallet. Before confirming the transfer, check that your wallet displays the correct recipient name.</p>
-    <p class="revenue-payment-warning"><strong>Important:</strong> Cancel the transfer if the number is not recognised or the recipient name does not match the payment details provided for your order. Never share your mobile-money PIN or one-time password.</p>
+    <div class="local-payment-check" role="note">
+     <strong>Check this before sending money</strong>
+     <span>Your Orange Money confirmation screen must show the recipient name <b>Koroma Leone Tech</b> for this number. Stop and do not authorise the transfer if the name or number is different.</span>
+    </div>
+    <p class="local-payment-alternative"><strong>Using Afrimoney?</strong> Please contact us first to confirm whether it can be accepted. Do not assume this number is an Afrimoney destination.</p>
+    <p class="revenue-payment-warning"><strong>Keep your wallet secure.</strong> Never share your mobile-money PIN, password or one-time code with anyone, including someone claiming to verify a payment.</p>
     <div class="revenue-payment-actions">
-     <a class="btn btn-primary" href="https://wa.me/23275075818?text=Hello%20Koroma%20Leone%20Tech.%20I%20have%20made%20a%20mobile-money%20payment%20to%20%2B232%2075%20075%20818.%20Please%20help%20me%20verify%20my%20payment.%0AProduct%20or%20service%3A%20%0AAmount%3A%20%0ATransaction%20ID%3A%20" target="_blank" rel="noopener noreferrer">Send payment receipt on WhatsApp ↗</a>
+     <a class="btn btn-primary" href="https://wa.me/23275075818?text=Hello%20Koroma%20Leone%20Tech.%20I%20have%20made%20an%20Orange%20Money%20payment.%0AProduct%20or%20service%3A%20%0AAmount%20and%20currency%3A%20%0ATransaction%20ID%3A%20%0APayment%20date%3A%20" target="_blank" rel="noopener noreferrer">Send payment receipt on WhatsApp ↗</a>
      <a class="btn btn-outline" href="mailto:koromaalhajiabu0@gmail.com?subject=Koroma%20Leone%20Tech%20payment%20receipt">Email payment receipt</a>
+     <a class="local-payment-question" href="https://wa.me/23275075818?text=Hello%20Koroma%20Leone%20Tech.%20I%20would%20like%20to%20confirm%20whether%20Afrimoney%20is%20accepted%20before%20I%20send%20a%20payment." target="_blank" rel="noopener noreferrer">Ask about Afrimoney before paying</a>
     </div>
    </div>
-   <div>
-    <h3>How payment and activation work</h3>
-    <ol>
-     <li><strong>Choose an offer.</strong> Confirm the product or course, exact amount due and any agreed setup or support charges.</li>
-     <li><strong>Pay the displayed destination.</strong> Send the agreed amount to <strong>+232 75 075 818</strong> using the mobile-money provider supported by the receiving wallet.</li>
-     <li><strong>Check before authorising.</strong> Confirm the recipient name shown inside your Orange Money or Afrimoney app. Cancel if it is unexpected. Never share your wallet PIN or one-time code.</li>
-     <li><strong>Send your receipt.</strong> Use the WhatsApp receipt link and include the product or service, amount and transaction ID. Keep your own receipt.</li>
-     <li><strong>Wait for verification.</strong> Access, a course PIN or a licence is issued after the payment is manually checked and matched to your order.</li>
+   <div class="local-payment-steps">
+    <h3>How to pay and receive your product or access</h3>
+    <ol class="revenue-payment-steps">
+     <li><div><strong>Confirm your order</strong><span>Choose the product, course or service. Confirm the exact amount and what is included before paying.</span></div></li>
+     <li><div><strong>Open Orange Money</strong><span>Send the agreed amount to <b>+232 75 075 818</b>.</span></div></li>
+     <li><div><strong>Check the recipient</strong><span>Confirm that the Orange Money screen displays <b>Koroma Leone Tech</b>. Cancel if the name or number does not match.</span></div></li>
+     <li><div><strong>Keep your transaction ID</strong><span>After you authorise the transfer, save the receipt and transaction reference from your wallet.</span></div></li>
+     <li><div><strong>Send your receipt and wait</strong><span>Send the product or service, amount, payment date and transaction ID by WhatsApp or email. We manually verify the payment before activating access or delivering the service.</span></div></li>
     </ol>
    </div>
   </div>
@@ -899,7 +905,7 @@ $("enquiryForm").addEventListener("submit",async event=>{
 
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./service-worker.js?v=42",{updateViaCache:"none"})
+      navigator.serviceWorker.register("./service-worker.js?v=43",{updateViaCache:"none"})
         .then(registration => registration.update())
         .catch(error => {
           console.warn("Koroma Leone Tech service worker registration failed:", error);
