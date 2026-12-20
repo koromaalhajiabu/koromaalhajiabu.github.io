@@ -57,7 +57,7 @@
     controlledAtStartup = true;
   });
 
-  navigator.serviceWorker.register("./service-worker.js?v=42", {
+  navigator.serviceWorker.register("./service-worker.js?v=43", {
     updateViaCache: "none"
   }).then(reg => {
     registration = reg;
