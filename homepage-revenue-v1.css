@@ -69,3 +69,171 @@
 .klt-payment-destination strong a{color:inherit;text-decoration:none}
 .klt-payment-destination strong a:hover{text-decoration:underline}
 .klt-payment-destination small{color:#a8d8c3;font-size:.79rem;font-weight:700}
+
+
+/* Local payment clarity refresh — high contrast and phone-first layout. */
+#local-payments.revenue-payment{
+  grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);
+  align-items:stretch;
+  gap:20px;
+  padding:clamp(18px,3vw,28px);
+  background:linear-gradient(135deg,#102d40 0%,#0b1e2d 100%) !important;
+  border:1px solid rgba(121,220,185,.28);
+  color:#f4f8fb;
+}
+#local-payments .local-payment-method,
+#local-payments .local-payment-steps{min-width:0}
+#local-payments h3{
+  color:#ffffff !important;
+  font-size:clamp(1.12rem,2.6vw,1.35rem);
+  line-height:1.3;
+  margin:0 0 11px;
+}
+#local-payments p{
+  color:#d7e3eb !important;
+  font-size:.92rem;
+  line-height:1.65;
+}
+#local-payments .revenue-kicker{color:#83e2bd !important}
+#local-payments .klt-payment-destination{
+  margin:14px 0;
+  padding:19px;
+  border:1px solid rgba(99,225,177,.55);
+  border-radius:15px;
+  background:linear-gradient(135deg,#124b4a 0%,#123449 100%);
+  gap:7px;
+}
+#local-payments .klt-payment-destination>span{
+  color:#c9f4e4 !important;
+  font-size:.76rem;
+  font-weight:850;
+  letter-spacing:.07em;
+}
+#local-payments .klt-payment-destination strong{
+  color:#ffffff !important;
+  font-size:clamp(1.65rem,4vw,2rem);
+  line-height:1.25;
+  letter-spacing:.015em;
+}
+#local-payments .klt-payment-destination strong a{color:#ffffff !important}
+#local-payments .klt-payment-destination small{
+  color:#d6f3e7 !important;
+  font-size:.85rem;
+  font-weight:750;
+}
+#local-payments .local-payment-check{
+  display:grid;
+  gap:5px;
+  margin:12px 0;
+  padding:13px 14px;
+  border:1px solid rgba(87,205,162,.42);
+  border-radius:11px;
+  background:rgba(37,133,100,.18);
+  color:#effff8;
+  font-size:.88rem;
+  line-height:1.6;
+}
+#local-payments .local-payment-check strong{color:#a8f0cf !important}
+#local-payments .local-payment-check span{color:#e0f2ea}
+#local-payments .local-payment-check b{color:#ffffff}
+#local-payments .local-payment-alternative{
+  padding:10px 12px;
+  border-left:3px solid #6dbbe2;
+  border-radius:8px;
+  background:rgba(58,142,190,.12);
+  font-size:.84rem !important;
+}
+#local-payments .local-payment-alternative strong{color:#bfeaff !important}
+#local-payments .revenue-payment-warning{
+  color:#fff0c8 !important;
+  background:rgba(229,184,93,.12);
+  border-left-color:#e5b85d;
+  font-size:.83rem !important;
+  line-height:1.6;
+}
+#local-payments .local-payment-steps{
+  padding:17px 17px 12px;
+  border:1px solid rgba(183,211,228,.2);
+  border-radius:15px;
+  background:rgba(35,67,88,.62);
+}
+#local-payments .local-payment-steps h3{margin-bottom:13px}
+#local-payments .revenue-payment-steps{
+  list-style:none;
+  counter-reset:klt-payment-step;
+  display:grid;
+  gap:9px;
+  margin:0;
+  padding:0;
+}
+#local-payments .revenue-payment-steps li{
+  counter-increment:klt-payment-step;
+  display:grid;
+  grid-template-columns:32px minmax(0,1fr);
+  align-items:start;
+  gap:10px;
+  margin:0;
+  padding:11px 12px;
+  border:1px solid rgba(191,216,230,.15);
+  border-radius:10px;
+  background:rgba(7,25,39,.48);
+  color:#e4edf3 !important;
+}
+#local-payments .revenue-payment-steps li::before{
+  content:counter(klt-payment-step);
+  width:29px;
+  height:29px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:#1e9b70;
+  color:#fff;
+  font-size:.85rem;
+  font-weight:900;
+}
+#local-payments .revenue-payment-steps li strong{
+  display:block;
+  margin:0 0 3px;
+  color:#ffffff !important;
+  font-size:.9rem;
+}
+#local-payments .revenue-payment-steps li span{
+  display:block;
+  color:#d3e0e9 !important;
+  font-size:.83rem;
+  line-height:1.6;
+}
+#local-payments .revenue-payment-steps li b{color:#ffffff !important}
+#local-payments .revenue-payment-actions{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:9px;
+}
+#local-payments .revenue-payment-actions .btn{
+  width:100%;
+  min-height:47px;
+  justify-content:center;
+  text-align:center;
+}
+#local-payments .local-payment-question{
+  display:block;
+  padding:7px 3px;
+  color:#a9ebd0 !important;
+  font-size:.85rem;
+  font-weight:800;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+@media(max-width:760px){
+  #local-payments.revenue-payment{
+    grid-template-columns:minmax(0,1fr);
+    gap:14px;
+    padding:17px 15px;
+  }
+  #local-payments .local-payment-steps{padding:15px 12px 10px}
+  #local-payments p{font-size:.9rem}
+  #local-payments .revenue-payment-steps{gap:8px}
+  #local-payments .revenue-payment-steps li{padding:11px 10px;gap:9px}
+  #local-payments .revenue-payment-steps li span{font-size:.86rem}
+}
