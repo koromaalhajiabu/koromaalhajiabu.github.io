@@ -1,13 +1,13 @@
 {
   "platform": "koroma-leone-tech-website",
   "display_name": "Koroma Leone Tech",
-  "release_version": "2026.12.20.1",
+  "release_version": "2026.12.20.2",
   "release_date": "2026-12-20",
   "release_channel": "main",
   "release_status": "tracked",
-  "service_worker": "koroma-leone-tech-site-v43",
+  "service_worker": "koroma-leone-tech-site-v44",
   "update_policy": "automatic_on_detection",
-  "release_notes": "Fixes an unguarded Supabase client initialisation in Digital Academy, Digital Academy Administration and the developer Enquiry Inbox: if the Supabase SDK failed to load from its CDN (blocked network, ad blocker, offline), the page's entire inline script crashed, silently breaking sign-in, navigation and data loading with no explanation to the user. The client is now created defensively and every page shows a clear 'temporarily unavailable' message instead of failing silently. Clarifies local payments with an Orange Money-only configured destination, a visible recipient-name check, a clear Afrimoney enquiry route, numbered payment and activation steps, stronger mobile text contrast and a one-column layout at common phone widths.",
+  "release_notes": "Fixes an unguarded Supabase client initialisation in Digital Academy, Digital Academy Administration and the developer Enquiry Inbox: if the Supabase SDK failed to load from its CDN (blocked network, ad blocker, offline), the page's entire inline script crashed, silently breaking sign-in, navigation and data loading with no explanation to the user. The client is now created defensively and every page shows a clear 'temporarily unavailable' message instead of failing silently. Clarifies local payments with an Orange Money-only configured destination, a visible recipient-name check, a clear Afrimoney enquiry route, numbered payment and activation steps, stronger mobile text contrast and a one-column layout at common phone widths. Adds a direct customer checkout and service-order tracking link from the public payment section into the authenticated SME Business OS customer portal. Customer service orders require an approved quotation before payment submission; receipt review remains manual.",
   "known_good_branch": "known-good/pre-release-2026-12-15",
   "known_good_commit": "391a33c8c4aec8bfbd31a48cb54dd16d0f6ca769",
   "entry_points": [
