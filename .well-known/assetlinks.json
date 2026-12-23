@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.koromaalhajiabu.klt.twa",
+      "sha256_cert_fingerprints": [
+        "14:37:32:12:9B:FA:F3:36:AE:67:44:76:7E:EE:EC:91:8A:C4:52:23:20:A7:EA:49:4B:DC:18:27:56:70:EA:CF"
+      ]
+    }
+  }
+]
