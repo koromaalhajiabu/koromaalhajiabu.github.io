@@ -77,7 +77,7 @@ jobs:
           if (!sw.includes('"/security-track.html"')) errors.push('Service worker does not cache the reporter tracking page.');
           if (!sw.includes('"/security-repair.html"')) errors.push('Service worker does not cache the private code repair workbench shell.');
           if (release.release_version !== '2026.12.26.6' || release.service_worker !== 'koroma-leone-tech-site-v48') errors.push('Release metadata does not describe the current release.');
-          if (!index.includes('service-worker.js?v=48') || !update.includes('service-worker.js?v=47')) errors.push('Website worker registrations do not match cache version v42.');
+          if (!index.includes('service-worker.js?v=48') || !update.includes('service-worker.js?v=48')) errors.push('Website worker registrations do not match cache version v42.');
           if (!security.includes('site-update.js?v=5')) errors.push('Security Desk does not load the site update coordinator.');
           if (!security.includes('https://www.first.org/cvss/calculator/v4-0')) errors.push('Security Desk is missing the official FIRST CVSS v4.0 calculator link.');
           const inlineScripts = [...security.matchAll(/<script>([\s\S]*?)<\/script>/gi)].map(match => match[1]).filter(code => code.trim());
