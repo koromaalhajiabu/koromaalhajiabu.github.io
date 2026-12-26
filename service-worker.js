@@ -1,8 +1,8 @@
 "use strict";
-const CACHE_NAME = "koroma-leone-tech-site-v45";
+const CACHE_NAME = "koroma-leone-tech-site-v46";
 // Keep first installation small; other same-origin pages and assets are cached on first visit.
 const CORE_ASSETS = [
-  "/", "/index.html", "/site.webmanifest", "/install-centre.html", "/install-help.html", "/site-update.js?v=5", "/release.json", "/security-desk.html", "/security-cases.html", "/security-track.html", "/security-repair.html",
+  "/", "/index.html", "/products.html", "/sme-business-os.html", "/digital-academy.html", "/education.html", "/wassce-digital-classroom.html", "/slfa-league-app.html", "/site.webmanifest", "/install-centre.html", "/install-help.html", "/site-update.js?v=5", "/release.json", "/security-desk.html", "/security-cases.html", "/security-track.html", "/security-repair.html",
   "/pwa-icon.svg", "/pwa-icon-192.png", "/pwa-icon-512.png", "/icon.svg",
   "/koroma-leone-tech-crest.svg",
   "/homepage-full-style-performance-v2.css?v=2",
@@ -19,7 +19,7 @@ self.addEventListener("install", event => {
       const response = await fetch(path, { cache: "reload" });
       if (response.ok) await cache.put(path, response);
     }));
-    // site-update.js automatically sends KLT_SKIP_WAITING after this full asset cache pass completes.
+    // The update coordinator waits for customer approval before activating a waiting worker.
   })());
 });
 self.addEventListener("message", event => {
