@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Customer Centre | Koroma Leone Tech</title>
+<meta name="description" content="Secure Koroma Leone Tech Customer Centre. Track your enquiries, request support, follow up support tickets and access customer guidance.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://koromaalhajiabu.github.io/customer-centre.html">
+<meta name="theme-color" content="#087d55">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="manifest" href="./site.webmanifest">
+<link rel="stylesheet" href="./site-responsive-audit-v1.css?v=1">
+<link rel="stylesheet" href="./supporting-pages-visual-system-v1.css?v=1">
+<style>
+:root{color-scheme:dark;--bg:#081725;--surface:#10283b;--surface2:#0d2030;--ink:#f1f6f8;--muted:#b2c2cb;--green:#30c58b;--gold:#edc476;--line:rgba(211,231,240,.15);--red:#ff9c9c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 Inter,system-ui,-apple-system,Segoe UI,sans-serif}a{color:inherit}.wrap{width:min(1080px,calc(100% - 34px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(7,20,33,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:850}.brand img{width:40px;height:40px}.navlinks{display:flex;align-items:center;gap:17px}.navlinks a{text-decoration:none;color:#c5d3da;font-size:.87rem}.navlinks a:hover{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:9px 14px;border:1px solid transparent;border-radius:10px;text-decoration:none;font:800 .86rem/1.2 inherit;cursor:pointer}.primary{background:var(--green);color:#062419}.outline{background:transparent;border-color:var(--line);color:var(--ink)}.gold{background:var(--gold);color:#25301f}.btn:disabled{opacity:.55;cursor:wait}
+.hero{padding:46px 0 35px;background:radial-gradient(ellipse at 86% 4%,rgba(48,197,139,.17),transparent 28rem),linear-gradient(180deg,#0c2031,#081725);border-bottom:1px solid var(--line)}.eyebrow,.kicker{color:#81e2b8;text-transform:uppercase;letter-spacing:.14em;font-weight:900;font-size:.7rem}.hero h1{margin:10px 0;font-size:clamp(2rem,4.8vw,3.4rem);line-height:1.1;letter-spacing:-.055em}.hero p{max-width:760px;color:#c2d0d8;margin:8px 0 0}.hero-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+main{padding:26px 0 54px}.panel{background:linear-gradient(145deg,#112b3e,#0d2030);border:1px solid var(--line);border-radius:17px;padding:22px;margin:15px 0;min-width:0}.panel h2{font-size:1.24rem;margin:0 0 6px}.muted{color:var(--muted);font-size:.88rem}.auth-wrap{max-width:620px;margin:0 auto}.auth-tabs{display:flex;gap:8px;margin:16px 0}.auth-tabs button{flex:1;border:1px solid var(--line);border-radius:9px;padding:10px;background:transparent;color:var(--ink);font-weight:800}.auth-tabs button.active{background:var(--green);border-color:var(--green);color:#062419}.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}.field label{font-size:.8rem;color:#c4d2d9;font-weight:750}.field input,.field select,.field textarea{width:100%;min-width:0;padding:11px 12px;border:1px solid #385267;border-radius:9px;background:#091a29;color:var(--ink);font:inherit}.field textarea{min-height:110px;resize:vertical}.field small{color:var(--muted);font-size:.76rem}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.full{grid-column:1/-1}.status{min-height:22px;margin:10px 0 0;color:var(--muted);font-size:.85rem}.status.error{color:var(--red)}.status.success{color:#86e0b6}.hidden{display:none!important}.link-button{border:0;background:none;color:#9edfc3;text-decoration:underline;padding:5px 0;cursor:pointer;font:inherit;font-size:.82rem}
+.welcome{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}.stat{padding:15px;border:1px solid var(--line);border-radius:12px;background:rgba(4,17,28,.3)}.stat b{display:block;font-size:1.65rem;color:var(--gold)}.stat span{color:var(--muted);font-size:.78rem}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tabs button{border:1px solid var(--line);background:transparent;color:var(--ink);padding:9px 13px;border-radius:9px;font-size:.81rem;font-weight:800}.tabs button.active{background:#173b34;border-color:#2b8862;color:#b9f0d6}
+.record{border:1px solid var(--line);border-radius:12px;padding:15px;margin:10px 0;background:rgba(5,19,29,.32);min-width:0}.record-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}.record h3{font-size:1rem;margin:0 0 3px}.record p{margin:7px 0;color:#c2d0d8;white-space:pre-wrap;overflow-wrap:anywhere}.meta{font-size:.75rem;color:var(--muted)}.pill{display:inline-flex;align-items:center;border:1px solid var(--line);padding:4px 9px;border-radius:999px;color:#d9e8e1;font-size:.72rem;font-weight:800;background:#183447}.pill.new,.pill.submitted{color:#ffe1a4;background:rgba(237,196,118,.12)}.pill.closed,.pill.resolved{color:#9ce4bf;background:rgba(48,197,139,.12)}.empty{padding:25px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:.87rem}
+.messages{display:grid;gap:8px;margin:12px 0}.message{border-radius:10px;padding:10px 12px;background:#132f40;border:1px solid var(--line);font-size:.83rem;white-space:pre-wrap;overflow-wrap:anywhere}.message.customer{background:#123a32;border-color:rgba(48,197,139,.25)}.message small{display:block;color:var(--muted);font-size:.7rem;margin-bottom:4px;text-transform:capitalize}
+.notice{border:1px solid rgba(237,196,118,.3);background:rgba(237,196,118,.07);color:#d1dbe0;border-radius:12px;padding:13px 15px;font-size:.83rem;line-height:1.6}.notice strong{color:#f3dba6}
+footer{border-top:1px solid var(--line);background:#06121e;padding:24px 0;color:#9eafb9;font-size:.81rem}.foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.foot a{color:#d0dbe1}
+@media(max-width:760px){.nav{flex-wrap:wrap;padding:8px 0}.navlinks{width:100%;justify-content:space-between;gap:10px;flex-wrap:wrap}.navlinks a{font-size:.79rem}.panel{padding:16px}.stats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:540px){.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}.hero{padding:35px 0 27px}.hero-actions .btn{flex:1 1 100%}.welcome .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="./"><img src="./koroma-leone-tech-crest.svg" alt=""><span>Koroma Leone Tech</span></a>
+<nav class="navlinks" aria-label="Customer navigation"><a href="./">Website home</a><a href="./products.html">Products</a><a href="./support.html">Help centre</a><a href="./#contact">Make an enquiry</a></nav>
+</div></header>
+<section class="hero"><div class="wrap"><span class="eyebrow">Secure customer access</span><h1>Customer Centre</h1><p>Track your product enquiries, request assistance and continue support conversations in one secure place. Use the verified email address you provided when contacting Koroma Leone Tech.</p><div class="hero-actions"><a class="btn outline" href="./products.html">Explore products</a><a class="btn outline" href="./#contact">Request a walkthrough</a></div></div></section>
+<main class="wrap">
+<section id="authPanel" class="auth-wrap panel">
+<h2>Access your customer account</h2><p class="muted">Create an account using the same email address as your enquiry. Email verification is required before enquiry history can be displayed.</p>
+<div class="auth-tabs" role="tablist"><button type="button" class="active" id="signInTab" aria-selected="true">Sign in</button><button type="button" id="signUpTab" aria-selected="false">Create account</button></div>
+<form id="signInForm">
+<div class="field"><label for="signInEmail">Email address</label><input id="signInEmail" type="email" autocomplete="username" maxlength="254" required></div>
+<div class="field"><label for="signInPassword">Password</label><input id="signInPassword" type="password" autocomplete="current-password" minlength="8" required></div>
+<button id="signInButton" class="btn primary" type="submit">Sign in securely</button>
+<button id="forgotPassword" class="link-button" type="button">Forgot password?</button>
+</form>
+<form id="signUpForm" class="hidden">
+<div class="field"><label for="signUpName">Full name</label><input id="signUpName" type="text" autocomplete="name" maxlength="120" required></div>
+<div class="field"><label for="signUpEmail">Email address</label><input id="signUpEmail" type="email" autocomplete="email" maxlength="254" required></div>
+<div class="field"><label for="signUpPassword">Create password</label><input id="signUpPassword" type="password" autocomplete="new-password" minlength="8" required><small>Use at least 8 characters. Never reuse your business application password if it is shared with others.</small></div>
+<button id="signUpButton" class="btn primary" type="submit">Create customer account</button>
+</form>
+<form id="recoveryForm" class="hidden">
+<div class="field"><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password" required></div>
+<button class="btn primary" type="submit">Save new password</button>
+</form>
+<p id="authStatus" class="status" role="status" aria-live="polite"></p>
+<div class="notice" style="margin-top:14px"><strong>Privacy:</strong> Your enquiry history is matched only after email verification. The portal never displays staff notes, other customers’ records or private CRM information.</div>
+</section>
+
+<section id="customerApp" class="hidden">
+<div class="panel">
+<div class="welcome"><div><span class="eyebrow">Your account</span><h2 id="welcomeName">Welcome</h2><div class="muted" id="welcomeEmail"></div></div><button id="signOutButton" class="btn outline" type="button">Sign out</button></div>
+<div class="stats"><div class="stat"><b id="statEnquiries">0</b><span>Your enquiries</span></div><div class="stat"><b id="statOpenTickets">0</b><span>Open support requests</span></div><div class="stat"><b id="statClosedTickets">0</b><span>Resolved / closed</span></div></div>
+<div class="tabs" role="tablist" aria-label="Customer centre sections"><button type="button" class="active" data-view="enquiries">My enquiries</button><button type="button" data-view="support">Support requests</button><button type="button" data-view="guides">Guides and help</button></div>
+<section id="viewEnquiries" class="panel">
+<div class="welcome"><div><h2>Enquiry history</h2><p class="muted">Enquiries submitted with this verified email address appear here. Status changes are updated by Koroma Leone Tech staff.</p></div><a class="btn gold" href="./#contact">Make a new enquiry</a></div>
+<div id="enquiryList"></div>
+</section>
+<section id="viewSupport" class="panel hidden">
+<h2>Request customer support</h2><p class="muted">Create a support request or reply to an existing conversation. Do not include passwords, bank details, one-time codes or sensitive identity documents.</p>
+<form id="ticketForm">
+<div class="formgrid">
+<div class="field"><label for="ticketCategory">Support category</label><select id="ticketCategory" required><option value="account_access">Account access</option><option value="billing_payments">Billing and payments</option><option value="technical_issue">Technical issue</option><option value="data_sync">Data synchronisation</option><option value="training">Training and guidance</option><option value="other">Other</option></select></div>
+<div class="field"><label for="ticketSubject">Subject</label><input id="ticketSubject" maxlength="160" minlength="4" required placeholder="What do you need help with?"></div>
+<div class="field full"><label for="ticketDescription">Describe the issue</label><textarea id="ticketDescription" minlength="10" maxlength="5000" required placeholder="Describe what happened, the page or product involved and what you expected to happen."></textarea></div>
+</div><button id="ticketSubmit" class="btn primary" type="submit">Submit support request</button><p id="ticketStatus" class="status" role="status"></p>
+</form>
+<div style="height:1px;background:var(--line);margin:22px 0"></div><h2>Your support conversations</h2><div id="ticketList"></div>
+</section>
+<section id="viewGuides" class="panel hidden">
+<h2>Guides and customer help</h2><p class="muted">Use these resources to get started and resolve common questions.</p>
+<div class="record"><h3>Product selection</h3><p>Compare SME Business OS, Digital Academy, WASSCE Digital Classroom and SLFA League App before opening the application.</p><a href="./products.html">Open product directory →</a></div>
+<div class="record"><h3>Account and workspace access</h3><p>Email verification and workspace approval are separate steps. Confirm the email first, then submit the required workspace application.</p><a href="https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/" target="_blank" rel="noopener noreferrer">Open SME Business OS ↗</a></div>
+<div class="record"><h3>Request a walkthrough</h3><p>Use the website enquiry form to request a product demonstration or a discussion about your organisation’s requirements.</p><a href="./#contact">Request a walkthrough →</a></div>
+<div class="record"><h3>Direct support</h3><p>For urgent account-access matters, use the secure support form or contact the support team.</p><a href="./support.html">Read the Help Centre →</a></div>
+</section>
+<p id="appStatus" class="status" role="status" aria-live="polite"></p>
+</div>
+</section>
+</main>
+<footer><div class="wrap foot"><span>© 2026 Koroma Leone Tech · Freetown, Sierra Leone</span><span><a href="./">Website home</a> · <a href="./products.html">Products</a> · <a href="./privacy.html">Privacy</a> · <a href="./terms.html">Terms</a></span></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./customer-centre.js?v=1" defer></script>
+<script src="./site-update.js?v=5" defer></script>
+</body></html>
