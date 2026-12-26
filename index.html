@@ -109,6 +109,7 @@
   <nav aria-label="Main navigation">
    <ul class="nav-links" id="navLinks">
     <li><a href="./products.html">Products</a></li>
+    <li><a href="./customer-centre.html">Customer Centre</a></li>
     <li><a href="#offers">Pricing</a></li>
     <li><a href="#solutions">Solutions</a></li>
     <li><a href="./education.html">Education</a></li>
@@ -116,6 +117,7 @@
     <li><a href="./security-desk.html">Security desk</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#contact">Contact</a></li>
+    <li class="nav-mobile-action"><a href="./customer-centre.html">Customer Centre</a></li>
     <li class="nav-mobile-action"><a href="./install-centre.html">App Installation Centre</a></li>
     <li class="nav-mobile-action"><a href="./security-desk.html">Security &amp; Remediation Desk</a></li>
     <li class="nav-mobile-action"><a href="https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/" target="_blank" rel="noopener noreferrer">Workspace sign in ↗</a></li>
@@ -453,6 +455,8 @@
       <option value="More than six months">More than six months</option>
       <option value="Exploring options only">Exploring options only</option>
      </select></div>
+     <div class="field"><label for="demoFormat">Preferred walkthrough format</label><select id="demoFormat"><option value="">No preference</option><option value="Online video demonstration">Online video demonstration</option><option value="Phone or WhatsApp call">Phone or WhatsApp call</option><option value="In-person discussion in Freetown">In-person discussion in Freetown</option></select></div>
+     <div class="field"><label for="demoDate">Preferred demonstration date</label><input id="demoDate" type="date"><small>Optional. We will confirm availability before arranging a meeting.</small></div>
      <div class="field full"><label for="message">What are you trying to achieve?</label><textarea id="message" rows="4" maxlength="2000" placeholder="Briefly describe the workflow, users or problem you want to address."></textarea></div>
     </div>
     <div class="honeypot" aria-hidden="true"><label for="website">Leave this field blank</label><input id="website" tabindex="-1" autocomplete="off"></div>
@@ -487,7 +491,7 @@
   <div class="footer-grid">
    <div class="footer-brand"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">KL</span><span>Koroma Leone Tech</span></a><p>Practical software and digital workflow solutions for businesses and institutions. Based in Freetown, Sierra Leone.</p></div>
    <div class="footer-col"><h3>Explore</h3><a href="#platforms">Products</a><a href="#offers">Pricing and payment options</a><a href="#solutions">Solutions</a><a href="./sme-business-os.html">SME Business OS</a><a href="./education.html">Education Hub</a><a href="./digital-academy.html">Digital Academy</a><a href="https://koromaalhajiabu.github.io/koroma-leone-sme-business-os/wassce.html" target="_blank" rel="noopener noreferrer">WASSCE Digital Classroom</a><a href="./slfa-league-app.html">SLFA League App</a></div>
-   <div class="footer-col"><h3>Help</h3><a href="./install-centre.html">App Installation Centre</a><a href="./security-desk.html">Security &amp; Remediation Desk</a><a href="./support.html">Support centre</a><a href="#contact">Make an enquiry</a><a href="mailto:koromaalhajiabu0@gmail.com">Email us</a><a href="https://wa.me/23275075818" target="_blank" rel="noopener noreferrer">WhatsApp</a></div>
+   <div class="footer-col"><h3>Help</h3><a href="./install-centre.html">App Installation Centre</a><a href="./security-desk.html">Security &amp; Remediation Desk</a><a href="./support.html">Support centre</a><a href="./customer-centre.html">Customer Centre</a><a href="#contact">Make an enquiry</a><a href="mailto:koromaalhajiabu0@gmail.com">Email us</a><a href="https://wa.me/23275075818" target="_blank" rel="noopener noreferrer">WhatsApp</a></div>
    <div class="footer-col"><h3>Information</h3><a href="./privacy.html">Privacy notice</a><a href="./terms.html">Website terms</a><a href="tel:+23275075818">+232 75 075 818</a></div>
   </div>
   <div class="footer-bottom"><span>© <span id="year"></span> Koroma Leone Tech. All rights reserved.</span><span>Freetown, Sierra Leone · <a href="mailto:koromaalhajiabu0@gmail.com">koromaalhajiabu0@gmail.com</a></span></div>
@@ -524,6 +528,8 @@ function loadSupabaseClient(){
 }
 const $=id=>document.getElementById(id);
 $("year").textContent=new Date().getFullYear();
+const requestedInterest=new URLSearchParams(location.search).get("interest");
+if(requestedInterest&&$("interest")&&Array.from($("interest").options).some(option=>option.value===requestedInterest))$("interest").value=requestedInterest;
 const enquiryFormElement=$("enquiryForm");
 if(enquiryFormElement&&"IntersectionObserver"in window){
  const enquiryObserver=new IntersectionObserver(entries=>{
@@ -702,7 +708,9 @@ $("enquiryForm").addEventListener("submit",async event=>{
  const extraDetails=[
   ["Deployment scale",$("deploymentScale").value],
   ["Budget readiness",$("budgetApproach").value],
-  ["Expected timeline",$("projectTimeline").value]
+  ["Expected timeline",$("projectTimeline").value],
+  ["Preferred walkthrough format",$("demoFormat").value],
+  ["Preferred demonstration date",$("demoDate").value]
  ].filter(([,value])=>Boolean(value)).map(([label,value])=>label+": "+value);
  const enquiryMessage=[$("message").value.trim(),extraDetails.length?"Project planning details:\n"+extraDetails.join("\n"): ""].filter(Boolean).join("\n\n");
  const payload={full_name:$("fullName").value.trim(),organisation:$("organisation").value.trim()||null,email:$("email").value.trim(),phone:$("phone").value.trim()||null,interest:$("interest").value,message:enquiryMessage||null,source:"koroma_leone_tech_public_website"};
