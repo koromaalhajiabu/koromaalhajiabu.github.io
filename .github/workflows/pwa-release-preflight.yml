@@ -64,15 +64,15 @@ jobs:
               if (bytes.readUInt32BE(16) !== declared[0] || bytes.readUInt32BE(20) !== declared[1]) errors.push('Incorrect icon dimensions: '+iconPath);
             }
           }
-          if (!update.includes('KLT_SKIP_WAITING') || !update.includes('Update now') || !update.includes('Later')) errors.push('Site update coordinator is incomplete.');
+          if (!update.includes('KLT_SKIP_WAITING') || !update.includes('Update now') || !update.includes('Keep browsing')) errors.push('Site update coordinator is incomplete.');
           if (!index.includes('site-update.js?v=5')) errors.push('Main website does not load its update coordinator.');
           if (!index.includes('./security-desk.html')) errors.push('Main website does not link to the Security Desk.');
           if (!sw.includes('"/security-desk.html"')) errors.push('Service worker does not cache the Security Desk page.');
           if (!sw.includes('"/security-cases.html"')) errors.push('Service worker does not cache the private case console shell.');
           if (!sw.includes('"/security-track.html"')) errors.push('Service worker does not cache the reporter tracking page.');
           if (!sw.includes('"/security-repair.html"')) errors.push('Service worker does not cache the private code repair workbench shell.');
-          if (release.release_version !== '2026.12.20.2' || release.service_worker !== 'koroma-leone-tech-site-v44') errors.push('Release metadata does not describe the current release.');
-          if (!index.includes('service-worker.js?v=44') || !update.includes('service-worker.js?v=44')) errors.push('Website worker registrations do not match cache version v42.');
+          if (release.release_version !== '2026.12.26.3' || release.service_worker !== 'koroma-leone-tech-site-v45') errors.push('Release metadata does not describe the current release.');
+          if (!index.includes('service-worker.js?v=45') || !update.includes('service-worker.js?v=45')) errors.push('Website worker registrations do not match cache version v42.');
           if (!security.includes('site-update.js?v=5')) errors.push('Security Desk does not load the site update coordinator.');
           if (!security.includes('https://www.first.org/cvss/calculator/v4-0')) errors.push('Security Desk is missing the official FIRST CVSS v4.0 calculator link.');
           const inlineScripts = [...security.matchAll(/<script>([\s\S]*?)<\/script>/gi)].map(match => match[1]).filter(code => code.trim());
