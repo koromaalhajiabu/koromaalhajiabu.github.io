@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Koroma Leone Tech",
-  "short_name": "Koroma Leone",
-  "description": "Official Koroma Leone Tech website — practical digital platforms and software solutions from Sierra Leone.",
+  "name": "Koroma Leone Tech Official Website",
+  "short_name": "KLT Website",
+  "description": "Official Koroma Leone Tech public website — product information, customer enquiries and digital platform discovery.",
   "lang": "en",
   "start_url": "./index.html?source=pwa",
   "scope": "./",
